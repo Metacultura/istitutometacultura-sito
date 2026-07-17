@@ -4,17 +4,17 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <meta name="description" content="RiteFlow – AI SaaS & Automation HTML Template for startups and tech businesses.">
-        <title>Riteflow - Symfony SaaS, AI Startup & Automation Tech Business Template</title>
+        <meta name="description" content="{% block meta_description %}Istituto Metacultura{% endblock %}">
+        <title>{% block title %}Istituto Metacultura{% endblock %}</title>
         <link rel="icon" href="{{ asset('assets/img/favicon.svg') }}" type="image/svg+xml" sizes="32x32">
 
         <link href="https://cdn.jsdelivr.net/npm/@mdi/font/css/materialdesignicons.min.css" rel="stylesheet">
-        <!-- Fonts -->
+        {# Vendor plugin CSS (Swiper etc.) — frozen static file, loads before our build #}
+        <link rel="stylesheet" href="{{ asset('assets/css/plugin.css') }}">
+        {# Site CSS — built by Encore from assets/styles/ (theme tokens: assets/styles/theme.css) #}
         {% block stylesheets %}
             {{ encore_entry_link_tags('app') }}
         {% endblock %}
-        <link rel="stylesheet" href="{{ asset('assets/css/plugin.css') }}">
-        <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     </head>
     <body class="overflow-hidden">
 
