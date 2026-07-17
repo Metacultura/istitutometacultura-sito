@@ -19,3 +19,7 @@
 npm-debug.log
 yarn-error.log
 ###< symfony/webpack-encore-bundle ###
+
+###> project: local tooling ###
+/composer.phar
+###< project: local tooling ###
