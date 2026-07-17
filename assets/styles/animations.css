@@ -1,0 +1,86 @@
+/*
+ * Custom @keyframes + @property registrations used by components/sections.
+ * Recovered from the vendor's compiled style.css.
+ * NOTE: new keyframes must NOT reuse these names (they are global) —
+ * prefix new ones with `imc-`.
+ */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    -webkit-transform: translate3d(0, -100%, 0);
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes borderRotation {
+  0% {
+    --gradient-angle: 0deg;
+  }
+  100% {
+    --gradient-angle: 360deg;
+  }
+}
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes autoScrollY {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+@keyframes moveBox {
+  0% {
+    top: 0;
+    left: 0;
+  }
+  25% {
+    top: 0;
+    left: calc(100% - 60px);
+  }
+  50% {
+    top: calc(100% - 60px);
+    left: calc(100% - 60px);
+  }
+  75% {
+    top: calc(100% - 60px);
+    left: 0;
+  }
+  100% {
+    top: 0;
+    left: 0;
+    transition-duration: 0s;
+  }
+}
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes gototop {
+  0% {
+    transform: scale(1) rotate(-135deg);
+  }
+  100% {
+    transform: scale(1) rotate(-135deg);
+  }
+}
+@keyframes floatCube {
+  0%, 100% {
+    transform: translateY(0) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotateY(180deg);
+  }
+}

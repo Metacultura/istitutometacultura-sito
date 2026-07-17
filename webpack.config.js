@@ -76,6 +76,12 @@ Encore
     //.autoProvidejQuery()
 
     .enablePostCssLoader()
+
+    // Root-relative URLs (e.g. /assets/fonts/… in assets/styles/fonts.css) point
+    // at files served statically from public/ — don't bundle them.
+    .configureCssLoader((options) => {
+        options.url = { filter: (url) => !url.startsWith('/') };
+    })
 ;
 
 module.exports = Encore.getWebpackConfig();

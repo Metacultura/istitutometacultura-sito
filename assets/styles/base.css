@@ -1,0 +1,188 @@
+/*
+ * Element defaults: body background, heading/typography scale, links, buttons —
+ * plus the custom scrollbar. Merged into Tailwind's `base` layer.
+ * Recovered from the vendor's compiled style.css (lines 2778–2959); the rules
+ * are the compiled expansion of the vendor's original @apply-based source.
+ */
+@layer base {
+  body {
+    background-color: var(--color-secondary);
+    font-family: var(--font-dmSans);
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+    --tw-leading: var(--leading-normal);
+    line-height: var(--leading-normal);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-urbanist);
+    color: var(--color-offWhite);
+  }
+  h1 {
+    font-size: 40px;
+    --tw-tracking: var(--tracking-normal);
+    letter-spacing: var(--tracking-normal);
+    @media (width >= 640px) {
+      font-size: var(--text-5xl);
+      line-height: var(--tw-leading, var(--text-5xl--line-height));
+    }
+    @media (width >= 640px) {
+      --tw-tracking: calc(var(--tracking-tight) * -1);
+      letter-spacing: calc(var(--tracking-tight) * -1);
+    }
+    @media (width >= 769px) {
+      font-size: 52px;
+    }
+    @media (width >= 1025px) {
+      font-size: var(--text-6xl);
+      line-height: var(--tw-leading, var(--text-6xl--line-height));
+    }
+    @media (width >= 1025px) {
+      --tw-tracking: calc(var(--tracking-tighter) * -1);
+      letter-spacing: calc(var(--tracking-tighter) * -1);
+    }
+    @media (width >= 1280px) {
+      font-size: var(--text-7xl);
+      line-height: var(--tw-leading, var(--text-7xl--line-height));
+    }
+    @media (width >= 1280px) {
+      --tw-tracking: -1.2px;
+      letter-spacing: -1.2px;
+    }
+    @media (width >= 1536px) {
+      font-size: 80px;
+    }
+  }
+  h2 {
+    font-size: var(--text-4xl);
+    line-height: var(--tw-leading, var(--text-4xl--line-height));
+    --tw-tracking: var(--tracking-normal);
+    letter-spacing: var(--tracking-normal);
+    @media (width >= 640px) {
+      font-size: 40px;
+    }
+    @media (width >= 769px) {
+      font-size: var(--text-5xl);
+      line-height: var(--tw-leading, var(--text-5xl--line-height));
+    }
+    @media (width >= 1025px) {
+      font-size: 52px;
+    }
+    @media (width >= 1025px) {
+      --tw-tracking: calc(var(--tracking-tight) * -1);
+      letter-spacing: calc(var(--tracking-tight) * -1);
+    }
+    @media (width >= 1280px) {
+      font-size: 64px;
+    }
+    @media (width >= 1280px) {
+      --tw-tracking: calc(var(--tracking-tighter) * -1);
+      letter-spacing: calc(var(--tracking-tighter) * -1);
+    }
+  }
+  h3 {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+    --tw-tracking: var(--tracking-normal);
+    letter-spacing: var(--tracking-normal);
+    @media (width >= 769px) {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+    @media (width >= 1025px) {
+      font-size: 40px;
+    }
+    @media (width >= 1025px) {
+      --tw-tracking: calc(0.0125em * -1);
+      letter-spacing: calc(0.0125em * -1);
+    }
+    @media (width >= 1280px) {
+      font-size: 51px;
+    }
+    @media (width >= 1280px) {
+      --tw-tracking: calc(var(--tracking-tight) * -1);
+      letter-spacing: calc(var(--tracking-tight) * -1);
+    }
+  }
+  h4 {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+    --tw-tracking: var(--tracking-normal);
+    letter-spacing: var(--tracking-normal);
+    @media (width >= 769px) {
+      font-size: var(--text-3xl);
+      line-height: var(--tw-leading, var(--text-3xl--line-height));
+    }
+    @media (width >= 1025px) {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+    @media (width >= 1025px) {
+      --tw-tracking: -0.0125em;
+      letter-spacing: -0.0125em;
+    }
+    @media (width >= 1280px) {
+      font-size: 40px;
+    }
+    @media (width >= 1280px) {
+      --tw-tracking: calc(0.2px * -1);
+      letter-spacing: calc(0.2px * -1);
+    }
+  }
+  h5 {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+    --tw-leading: var(--leading-snug) !important;
+    line-height: var(--leading-snug) !important;
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    @media (width >= 1025px) {
+      font-size: var(--text-3xl);
+      line-height: var(--tw-leading, var(--text-3xl--line-height));
+    }
+    @media (width >= 1280px) {
+      font-size: 32px;
+    }
+  }
+  h6 {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+    --tw-leading: var(--leading-snug) !important;
+    line-height: var(--leading-snug) !important;
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+    @media (width >= 769px) {
+      font-size: var(--text-xl);
+      line-height: var(--tw-leading, var(--text-xl--line-height));
+    }
+    @media (width >= 1025px) {
+      font-size: var(--text-2xl);
+      line-height: var(--tw-leading, var(--text-2xl--line-height));
+    }
+    @media (width >= 1280px) {
+      font-size: 25px;
+    }
+  }
+  ul, ol, p {
+    color: color-mix(in srgb, #fbfbfb 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-offWhite) 80%, transparent);
+    }
+  }
+  a {
+    color: var(--color-primary);
+  }
+  button {
+    cursor: pointer;
+  }
+}
+body::-webkit-scrollbar {
+  width: 6px;
+}
+body::-webkit-scrollbar-track {
+  background-color: #7d76ff88;
+  backdrop-filter: blur(16px);
+}
+body::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #7d76ff88 0%, #2F27B1 50%, #7d76ff88 100%);
+  backdrop-filter: blur(16px);
+}

@@ -1,0 +1,37 @@
+/*
+ * SINGLE SOURCE OF TRUTH for the design tokens (Tailwind v4 CSS-first config).
+ * Change colors, fonts and breakpoints HERE, then rebuild (npm run dev|build).
+ * Every token generates utilities (bg-primary, text-offWhite, font-urbanist, …)
+ * and is consumed via var(--…) by the component CSS, so edits propagate site-wide.
+ *
+ * Values below are the original Riteflow palette (re-theming for Istituto
+ * Metacultura is a future, deliberate step).
+ */
+@theme {
+  /* Fonts — @font-face declarations live in fonts.css */
+  --font-urbanist: "Urbanist", sans-serif;
+  --font-dmSans: "DM Sans", sans-serif;
+  --font-instrument: "Instrument Serif", serif;
+
+  /* Brand palette */
+  --color-primary: #4f46e5;      /* indigo — buttons, links, accents */
+  --color-secondary: #0e1422;    /* near-black navy — page background */
+  --color-tertiary: #a78bfa;     /* light violet — highlights */
+  --color-lineColor: #2d3a57;    /* borders / separators */
+  --color-offWhite: #fbfbfb;     /* body text on dark */
+  --color-platinum: #e3e3e3;     /* muted text */
+  --color-charcoalBlue: #222938; /* card surfaces */
+  --color-slateBlue: #7d76ff;    /* gradients, scrollbar */
+  --color-royalBlue: #2f27b1;    /* gradients */
+  --color-blue: #131732;         /* deep section background */
+
+  /* Breakpoints — the vendor compiled ALL breakpoints as px (not Tailwind's
+   * rem defaults) and deliberately shifted md/lg by 1px from the defaults
+   * (768/1024). Do not "fix" these: every responsive utility in the templates
+   * was designed against exactly these values. */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 769px;
+  --breakpoint-lg: 1025px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}

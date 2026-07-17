@@ -1,2 +1,37 @@
-@import "tailwindcss";
-@source not "../../public";
+/*
+ * Tailwind v4 entry — built by Webpack Encore (npm run dev|watch|build) into
+ * public/build/app.css, loaded by templates/Base/base.html.twig.
+ *
+ * This source tree replaces the vendor's compiled public/assets/css/style.css
+ * (kept as style.legacy.css for reference — never load or edit it).
+ *
+ *   theme.css       ← design tokens: EDIT COLORS/FONTS/BREAKPOINTS HERE
+ *   fonts.css       ← @font-face (self-hosted)
+ *   base.css        ← element defaults (@layer base)
+ *   components.css  ← site chrome (unlayered on purpose)
+ *   sections.css    ← page sections (unlayered on purpose)
+ *   animations.css  ← custom @keyframes / @property
+ */
+@import "./fonts.css";
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@import "./base.css";
+@import "./components.css";
+@import "./sections.css";
+@import "./animations.css";
+
+/* Match the vendor build: hover: variants apply on plain :hover (no
+ * @media (hover: hover) gate), so hover styles also fire on touch devices. */
+@custom-variant hover (&:hover);
+
+/*
+ * Content scanning: explicit allowlist. Twig templates plus the four
+ * hand-written scripts that toggle Tailwind classes at runtime
+ * (e.g. main.js uses border-red-500/border-green-500 that appear in no
+ * template). Never scan vendor bundles (gsap, plugin.js) or public CSS.
+ */
+@source "../../templates";
+@source "../../public/assets/js/main.js";
+@source "../../public/assets/js/contact.js";
+@source "../../public/assets/js/active.js";
+@source "../../public/assets/js/loader.js";
