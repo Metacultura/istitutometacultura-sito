@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <meta name="description" content="RiteFlow – AI SaaS & Automation HTML Template for startups and tech businesses.">
+        <title>Riteflow - Symfony SaaS, AI Startup & Automation Tech Business Template</title>
+        <link rel="icon" href="{{ asset('assets/img/favicon.svg') }}" type="image/svg+xml" sizes="32x32">
+
+        <link href="https://cdn.jsdelivr.net/npm/@mdi/font/css/materialdesignicons.min.css" rel="stylesheet">
+        <!-- Fonts -->
+        {% block stylesheets %}
+            {{ encore_entry_link_tags('app') }}
+        {% endblock %}
+        <link rel="stylesheet" href="{{ asset('assets/css/plugin.css') }}">
+        <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
+    </head>
+    <body class="overflow-hidden">
+
+        <!-- Main Content -->
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <script src="{{ asset('assets/js/gsap-latest-beta.min.js') }}"></script>
+        <script src="{{ asset('assets/js/plugin.js') }}"></script>
+        <script src="{{ asset('assets/js/loader.js') }}"></script>
+        <script src="{{ asset('assets/js/main.js') }}"></script>
+        <script src="{{ asset('assets/js/active.js') }}"></script>
+        <script src="{{ asset('assets/js/contact.js') }}"></script>
+    </body>
+</html>
