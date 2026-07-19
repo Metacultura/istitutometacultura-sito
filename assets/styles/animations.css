@@ -84,3 +84,11 @@
     transform: translateY(-20px) rotateY(180deg);
   }
 }
+
+/* Failsafe for the anti-flash mask (see "html.js body" in sections.css):
+ * reveals the page even if JS dies before stamping .anims-ready. */
+@keyframes imc-antiflash-failsafe {
+  to {
+    opacity: 1;
+  }
+}

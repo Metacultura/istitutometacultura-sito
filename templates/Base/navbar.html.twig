@@ -1,24 +1,24 @@
 <header class="header-area fixed w-full left-0 top-0 right-0 z-[999] border-b border-lineColor " data-smooth-ignore="true">
     <div class="container">
         <div class="border-container">
-            <div class="header-wrapper flex items-center justify-between gap-5 relative py-3 lg:py-0">
+            <div class="header-wrapper flex items-center justify-between gap-5 relative py-[15px] lg:py-0">
                 <a href="{{ path('app_index') }}" class="logo">
-                    <img src="{{ asset('assets/img/logo.svg') }}" alt="RiteFlow company logo">
+                    <img src="{{ asset('assets/img/logo.svg') }}" alt="RiteFlow company logo" style="filter: brightness(0) invert(1);">
                 </a>
                 <div class="main-menu">
                     <ul class="">
                         <li class="relative parent-parent-menu-item">
-                            <button class="home-link flex items-center justify-between gap-3 cursor-pointer w-full megamenu-item-toogle text-base lg:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white">Home</button>
+                            <button class="home-link flex items-center justify-between gap-3 cursor-pointer w-full megamenu-item-toogle text-base lg:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white">Chi siamo</button>
                             <ul class="sub-menu for-menu">
                                 <li><a href="{{ path('app_index') }}" class="sub-menu-item">Home v1</a></li>
                                 <li><a href="{{ path('app_index_2') }}" class="sub-menu-item">Home v2</a></li>
                             </ul>
                         </li>
-                        <li><a href="{{ path('app_about') }}" class="sub-menu-item">About</a></li>
-                        <li><a href="{{ path('app_features') }}" class="sub-menu-item">Features</a></li>
-                        <li><a href="{{ path('app_pricing') }}" class="sub-menu-item">Pricing</a></li>
+                        <li><a href="{{ path('app_about') }}" class="sub-menu-item">La Ricerca</a></li>
+                        <li><a href="{{ path('app_features') }}" class="sub-menu-item">I Progetti</a></li>
+                        <li><a href="{{ path('app_pricing') }}" class="sub-menu-item">Il Portale</a></li>
                         <li class="relative parent-parent-menu-item">
-                            <button class="home-link flex items-center justify-between gap-3 cursor-pointer w-full megamenu-item-toogle text-base lg:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white">All Pages</button>
+                            <button class="home-link flex items-center justify-between gap-3 cursor-pointer w-full megamenu-item-toogle text-base lg:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white">I Servizi</button>
                             <div class="mega-menu">
                                 <div class="w-full flex-1 megamenu-item">
                                     <button class="flex items-center justify-between gap-3 mb-5 cursor-pointer w-full megamenu-item-toogle text-base lg:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white">
@@ -68,9 +68,19 @@
                                 </div>
                             </div>
                         </li>
+                        <li class="block sm:hidden">
+                            <a href="#" class="button-primary inline-flex items-center justify-center px-[22px] py-3 text-white font-medium text-sm leading-normal rounded-[10px] relative z-1 overflow-hidden text-center !justify-center">
+                                Accedi all’Accademia
+                            </a>
+                        </li>
                     </ul>
                 </div>
                 <div class="flex items-center gap-6">
+                    <div class="hidden sm:block">
+                        <a href="#" class="button-primary inline-flex items-center justify-center px-[22px] py-3 text-white font-medium text-sm leading-normal rounded-[10px] relative z-1 overflow-hidden text-center">
+                            Accedi all’Accademia
+                        </a>
+                    </div>
                     <!-- Hamburger -->
                     <button class="menuToggle">
                         <svg class="stroke-current text-white" width="40" viewBox="0 0 100 100">

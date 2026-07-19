@@ -1114,3 +1114,21 @@ input[type="number"] {
   visibility: hidden;
   transform: translateY(-100%);
 }
+
+/* Anti-flash mask (2026-07-19): the whole page stays invisible until the
+ * GSAP animations have applied their hidden start-states — initAnimations()
+ * in main.js runs, then loader.js stamps .anims-ready on <html>. This masks
+ * load-time CLS for EVERY animated section on every page (also when
+ * refreshing mid-page), and keeps working when demo content is replaced —
+ * no per-element selectors to maintain. Scoped to html.js so nothing stays
+ * hidden without JavaScript; the imc-antiflash-failsafe animation
+ * force-reveals after 2.5 s if scripts die before stamping the class. */
+html.js body {
+  opacity: 0;
+  animation: imc-antiflash-failsafe 0.2s ease 2.5s forwards;
+}
+html.js.anims-ready body {
+  opacity: 1;
+  transition: opacity 0.15s ease;
+  animation: none;
+}

@@ -4,9 +4,13 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta http-equiv="X-UA-Compatible" content="ie=edge">
-        <meta name="description" content="{% block meta_description %}Istituto Metacultura{% endblock %}">
-        <title>{% block title %}Istituto Metacultura{% endblock %}</title>
-        <link rel="icon" href="{{ asset('assets/img/favicon.svg') }}" type="image/svg+xml" sizes="32x32">
+        <meta name="description" content="{% block meta_description %}Il sito web ufficiale dell'Istituto MetaCultura - Accademia dell'Arte Narrativa APS{% endblock %}">
+        <title>{% block title %}Istituto MetaCultura{% endblock %}</title>
+        <link rel="icon" href="{{ asset('assets/img/favicon.svg') }}" type="image/svg+xml">
+
+        {# Marks that JS is active: CSS pre-hides the entrance-animated hero
+           elements only under html.js (see assets/styles/sections.css) #}
+        <script>document.documentElement.classList.add('js')</script>
 
         <link href="https://cdn.jsdelivr.net/npm/@mdi/font/css/materialdesignicons.min.css" rel="stylesheet">
         {# Vendor plugin CSS (Swiper etc.) — frozen static file, loads before our build #}
@@ -16,7 +20,7 @@
             {{ encore_entry_link_tags('app') }}
         {% endblock %}
     </head>
-    <body class="overflow-hidden">
+    <body>
 
         <!-- Main Content -->
         <main>

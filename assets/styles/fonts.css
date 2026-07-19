@@ -95,3 +95,51 @@
   font-style: normal;
   font-display: swap;
 }
+
+/* PT Serif (Google Fonts, self-hosted — added 2026-07-19). Latin subset,
+ * covers Italian. Regular/Bold + italics. */
+@font-face {
+  font-family: 'PT Serif';
+  src: url('/assets/fonts/PTSerif-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PT Serif';
+  src: url('/assets/fonts/PTSerif-Italic.woff2') format('woff2');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PT Serif';
+  src: url('/assets/fonts/PTSerif-Bold.woff2') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PT Serif';
+  src: url('/assets/fonts/PTSerif-BoldItalic.woff2') format('woff2');
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Lora (Google Fonts, self-hosted — added 2026-07-19). Variable font:
+ * one file per style covers weights 400–700. Latin subset. */
+@font-face {
+  font-family: 'Lora';
+  src: url('/assets/fonts/Lora-Variable.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Lora';
+  src: url('/assets/fonts/Lora-Italic-Variable.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}

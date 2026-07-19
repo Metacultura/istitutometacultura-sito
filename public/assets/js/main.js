@@ -537,9 +537,9 @@ requestAnimationFrame(raf);
 const smoother = ScrollSmoother.create({
   wrapper: "#smooth-wrapper",
   content: "#smooth-content",
-  smooth: 2,
+  smooth: 0.8,
   effects: true,
-  smoothTouch: 0.8,
+  smoothTouch: 0.1,
 });
 
 
@@ -770,7 +770,7 @@ function initAnimations() {
         if (marquee) {
           tl.fromTo(
             marquee, 
-            { y:100,scale: 0.85,origin: "top", opacity: 0,filter: "blur(16px)" },
+            { y:100,scale: 0.85, opacity: 0,filter: "blur(16px)" },
             { y:0,scale: 1, opacity: 1, duration: 1.2,filter: "blur(0px)" , ease: "power3.out" }, 
             "-=0.8"
           );
@@ -849,7 +849,6 @@ function initAnimations() {
         tl.fromTo(bgShape, {
           ...sharedFrom,
           scale: 0.8,
-          origin: "bottom left",
           y:100
         }, { 
           ...sharedTo,
@@ -919,7 +918,6 @@ function initAnimations() {
         tl.fromTo(thumbnail,{
           ...trailFrom,
           scale: 0.8,
-          origin: "bottom left",
           y:100
         }, {
           ...trailTo,
@@ -1074,7 +1072,7 @@ function initAnimations() {
       }
       if(thumbnail){
         tl.fromTo(thumbnail,{
-          x: 100, opacity: 0, filter: "blur(16px)",scale:0.7,origin:"top right"
+          x: 100, opacity: 0, filter: "blur(16px)",scale:0.7
         }, {
           x: 0, opacity: 1, filter: "blur(0px)",scale:1, duration: 0.8, ease: "back"
         }, "-=0.6");
@@ -1146,7 +1144,7 @@ function initAnimations() {
       }
       if(video){
         tl.fromTo(video,{
-          y: 100, opacity: 0, filter: "blur(100px)",scale:0.8,origin:"bottom left"
+          y: 100, opacity: 0, filter: "blur(100px)",scale:0.8
         }, {
           y: 0, opacity: 1, filter: "blur(0px)",scale:1, duration: 0.8, ease: "power3.out"
         }, "-=1");
@@ -1207,7 +1205,6 @@ function initAnimations() {
         tl.fromTo(thumbnail,{
           ...trailFrom,
           scale: 0.8,
-          origin: "bottom left",
           y:100
         }, {
           ...trailTo,
@@ -1290,7 +1287,6 @@ function initAnimations() {
         tl.fromTo(subtitle,{
           ...trailFrom,
           scale: 0.8,
-          origin: "bottom left",
         }, {
           ...trailTo,
           scale: 1,
@@ -1301,7 +1297,6 @@ function initAnimations() {
         tl.fromTo(title,{
           ...trailFrom,
           scale: 0.8,
-          origin: "bottom left",
           y:100
         }, {
           ...trailTo,
