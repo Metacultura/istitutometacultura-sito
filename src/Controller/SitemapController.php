@@ -9,16 +9,16 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
- * Saving the site map from the editor.
+ * The maps behind the editor.
  *
- * The editor is a static app under public/mappa/. This is the one thing it
- * cannot do on its own: write the map back to public/sitemap/sitemap.json,
- * which is the file every page loads.
+ * The editor is a static app under public/mappa/. These are the two things it
+ * cannot do on its own: list the maps the site holds, and write one back to
+ * public/sitemap/<name>.json, which is what the pages load.
  *
- * Access: the route deliberately sits under /mappa/, because nginx protects
- * that prefix with its own basic auth (location ^~ /mappa/, htpasswd
- * mappa-editor). Keep the route under that prefix or the endpoint becomes
- * public when the site-wide preview password is lifted.
+ * Access: the routes deliberately sit under /mappa/, because nginx protects that
+ * prefix with its own basic auth (location ^~ /mappa/, htpasswd mappa-editor).
+ * Keep them under that prefix or they become public when the site-wide preview
+ * password is lifted.
  */
 final class SitemapController extends AbstractController
 {
@@ -30,8 +30,67 @@ final class SitemapController extends AbstractController
 
     private const KEEP_BACKUPS = 20;
 
+    private const NAME = '[a-z0-9][a-z0-9-]{0,63}';
+
+    #[Route('/mappa/maps', name: 'app_sitemap_list', methods: ['GET'])]
+    public function list(): Response
+    {
+        $maps = [];
+        foreach (glob($this->dir().'/*.json') ?: [] as $file) {
+            $name = basename($file, '.json');
+            if (!preg_match('/^'.self::NAME.'$/', $name)) {
+                continue;
+            }
+            $text = (string) file_get_contents($file);
+            $doc = json_decode($text, true);
+            $maps[] = [
+                'name' => $name,
+                // The hash is what the editor sends back when saving, so a write
+                // can be refused if the file changed in the meantime.
+                'hash' => hash('sha256', $text),
+                'bytes' => \strlen($text),
+                'nodes' => \is_array($doc['roots'] ?? null) ? $this->countNodes($doc['roots']) : 0,
+                'title' => \is_string($doc['title'] ?? null) ? $doc['title'] : null,
+                'modified' => date(\DATE_ATOM, (int) filemtime($file)),
+            ];
+        }
+        usort($maps, static fn (array $a, array $b) => strcmp($a['name'], $b['name']));
+
+        return new JsonResponse(['maps' => $maps]);
+    }
+
+    /**
+     * Read a map for the editor.
+     *
+     * The editor cannot simply fetch /sitemap/<name>.json: that path is behind
+     * the site's own basic auth realm, and a background request to a second
+     * realm has no way to ask for credentials - it just fails. Served from under
+     * /mappa/, it is the same realm the editor itself was opened with. The hash
+     * comes with it, so a later save knows exactly what it started from.
+     */
+    #[Route('/mappa/map/{name}', name: 'app_sitemap_read', methods: ['GET'], requirements: ['name' => self::NAME])]
+    public function read(string $name): Response
+    {
+        $file = $this->dir().'/'.$name.'.json';
+        if (!is_file($file)) {
+            return $this->error(\sprintf('"%s" non esiste.', $name), 404);
+        }
+        $text = (string) file_get_contents($file);
+        $doc = json_decode($text, true);
+        if (!\is_array($doc)) {
+            return $this->error(\sprintf('"%s" non è un JSON valido.', $name), 422);
+        }
+
+        return new JsonResponse([
+            'name' => $name,
+            'hash' => hash('sha256', $text),
+            'doc' => $doc,
+        ]);
+    }
+
     #[Route('/mappa/save', name: 'app_sitemap_save', methods: ['POST'])]
-    public function save(Request $request): Response
+    #[Route('/mappa/save/{name}', name: 'app_sitemap_save_named', methods: ['POST'], requirements: ['name' => self::NAME])]
+    public function save(Request $request, string $name = 'sitemap'): Response
     {
         // Basic auth cannot tell a real request from one a third-party page made
         // with the browser's cached credentials. A custom header can: the browser
@@ -69,24 +128,49 @@ final class SitemapController extends AbstractController
             return $this->error(\sprintf('Troppi nodi (%d).', $nodes), 422);
         }
 
-        $dir = $this->getParameter('kernel.project_dir').'/public/sitemap';
-        $target = $dir.'/sitemap.json';
+        $dir = $this->dir();
+        $target = $dir.'/'.$name.'.json';
         if (!is_dir($dir) && !@mkdir($dir, 0755, true)) {
             return $this->error('Cartella public/sitemap non creabile.', 500);
         }
 
+        $previous = is_file($target) ? (string) file_get_contents($target) : null;
+        $force = 'force' === $request->headers->get('X-Overwrite');
+        if (!$force) {
+            // The editor sends the hash of the version it started from. Anything
+            // else means writing over a map it has not seen - most likely a map
+            // opened from elsewhere about to land on top of a published one.
+            $baseline = (string) $request->headers->get('X-Baseline', '');
+            $current = null === $previous ? 'new' : hash('sha256', $previous);
+            if ($baseline !== $current) {
+                return new JsonResponse([
+                    'ok' => false,
+                    'conflict' => true,
+                    'name' => $name,
+                    'hash' => $current,
+                    'error' => null === $previous
+                        ? \sprintf('"%s" non esiste ancora.', $name)
+                        : \sprintf('"%s" sul sito è diversa da quella che hai aperto.', $name),
+                ], 409);
+            }
+        }
+
         // Pretty-printed, so the file stays readable and diffable in git.
         $text = json_encode($doc, \JSON_PRETTY_PRINT | \JSON_UNESCAPED_SLASHES | \JSON_UNESCAPED_UNICODE)."\n";
-
-        $previous = is_file($target) ? file_get_contents($target) : null;
         if (null !== $previous && $previous === $text) {
-            return new JsonResponse(['ok' => true, 'nodes' => $nodes, 'unchanged' => true]);
+            return new JsonResponse([
+                'ok' => true,
+                'name' => $name,
+                'nodes' => $nodes,
+                'unchanged' => true,
+                'hash' => hash('sha256', $text),
+            ]);
         }
         if (null !== $previous) {
             $backups = $dir.'/backups';
             if (is_dir($backups) || @mkdir($backups, 0755, true)) {
-                @file_put_contents($backups.'/sitemap-'.date('Ymd-His').'.json', $previous);
-                $this->pruneBackups($backups);
+                @file_put_contents($backups.'/'.$name.'-'.date('Ymd-His').'.json', $previous);
+                $this->pruneBackups($backups, $name);
             }
         }
 
@@ -101,11 +185,18 @@ final class SitemapController extends AbstractController
 
         return new JsonResponse([
             'ok' => true,
+            'name' => $name,
             'nodes' => $nodes,
             'bytes' => \strlen($text),
             'links' => \is_array($doc['links'] ?? null) ? \count($doc['links']) : 0,
+            'hash' => hash('sha256', $text),
             'savedAt' => date(\DATE_ATOM),
         ]);
+    }
+
+    private function dir(): string
+    {
+        return $this->getParameter('kernel.project_dir').'/public/sitemap';
     }
 
     private function countNodes(array $nodes): int
@@ -124,10 +215,10 @@ final class SitemapController extends AbstractController
         return $total;
     }
 
-    /** Keep the recent history and no more; this runs on a live site. */
-    private function pruneBackups(string $dir): void
+    /** Keep the recent history of each map and no more; this runs on a live site. */
+    private function pruneBackups(string $dir, string $name): void
     {
-        $files = glob($dir.'/sitemap-*.json') ?: [];
+        $files = glob($dir.'/'.$name.'-*.json') ?: [];
         if (\count($files) <= self::KEEP_BACKUPS) {
             return;
         }
