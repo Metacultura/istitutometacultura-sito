@@ -68,12 +68,17 @@
     transform: rotate(360deg);
   }
 }
-@keyframes gototop {
-  0% {
-    transform: scale(1) rotate(-135deg);
+/* Hero scroll-down arrow: gentle bob hinting there is more below. Animates the
+   `translate` property, not `transform`, so it does not collide with the inline
+   transform GSAP writes on the same element during the hero entrance (the two
+   properties compose). X stays 0 — the button is centred by `margin-inline:
+   auto` in the copy flow, not by a -50% offset. */
+@keyframes imc-hero-scroll-hint {
+  0%, 100% {
+    translate: 0 0;
   }
-  100% {
-    transform: scale(1) rotate(-135deg);
+  50% {
+    translate: 0 6px;
   }
 }
 @keyframes floatCube {

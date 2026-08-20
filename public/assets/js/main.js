@@ -40,6 +40,260 @@ function menuToggle() {
   if (!(menuToggleBtn && mainMenu)) return;
 
   // ---------------------------
+  // Mobile: publish the expanded panel's height so the navbar's background
+  // layer can stretch down and cover it (one surface, no seam).
+  //
+  // PERF: the layer carries a backdrop-filter, so resizing it is expensive.
+  // It must therefore animate ONCE per user action, exactly like the panel it
+  // covers — never track the panel frame by frame. Every height we hand it is a
+  // measured END state, so a single CSS transition does the work. Two rules
+  // that follow from that:
+  //   * the variable lives on .header-area, not :root — a custom property on
+  //     the root invalidates styles for the whole document on every write;
+  //   * the ResizeObserver is only a safety net (font loads, rotation) and
+  //     stays muted while an animation owns the value.
+  // ---------------------------
+  const headerArea = document.querySelector('.header-area');
+  const surface = headerArea || document.documentElement;
+
+  function setMenuHeight(px) {
+    surface.style.setProperty('--menu-height', `${Math.max(0, px)}px`);
+  }
+
+  function syncMenuHeight() {
+    const open = mainMenu.classList.contains('menu-active');
+    setMenuHeight(open ? mainMenu.getBoundingClientRect().height : 0);
+  }
+
+  // Arms the surface's transition duration for one animation window.
+  let menuAnimTimer = null;
+  function animateMenuSurface() {
+    document.body.classList.add('menu-animating');
+    if (menuAnimTimer) clearTimeout(menuAnimTimer);
+    menuAnimTimer = setTimeout(() => {
+      document.body.classList.remove('menu-animating');
+      menuAnimTimer = null;
+    }, PANEL_MS);
+  }
+
+  // Retarget the surface at a panel height we already know is the end state, so
+  // it animates in parallel with the submenu on the same curve.
+  function retargetMenuSurface(finalHeight) {
+    if (!mainMenu.classList.contains('menu-active')) return;
+    animateMenuSurface();
+    setMenuHeight(finalHeight);
+  }
+
+  // Measures the panel height for a hypothetical end state: `expand` shown at
+  // its natural size, everything in `collapse` removed from layout. Must run
+  // BEFORE any animation starts — a panel mid-transition still occupies its old
+  // height, which is what made switching between submenus over-predict.
+  // All inline styles it touches are restored, and nothing is painted in
+  // between, so the measurement is invisible.
+  function measureMenuHeight({ expand = null, collapse = [] } = {}) {
+    const saved = [];
+    const stash = (el) => {
+      saved.push([
+        el,
+        el.style.transition,
+        el.style.display,
+        el.style.height,
+        el.style.paddingTop,
+        el.style.paddingBottom,
+      ]);
+      // Transitions OFF while we pose the hypothetical state. `padding` is a
+      // transitioning property here, so the style flush below would otherwise
+      // kick off a real padding animation towards the measured state and leave
+      // it in flight — that was the bump at the start of an open.
+      el.style.transition = 'none';
+    };
+
+    collapse.forEach((el) => {
+      stash(el);
+      el.style.display = 'none';
+    });
+    if (expand) {
+      stash(expand);
+      expand.style.display = 'block';
+      expand.style.height = 'auto';
+      expand.style.paddingTop = '';
+      expand.style.paddingBottom = '';
+    }
+
+    const height = mainMenu.getBoundingClientRect().height;
+
+    saved.forEach(([el, , display, h, pt, pb]) => {
+      el.style.display = display;
+      el.style.height = h;
+      el.style.paddingTop = pt;
+      el.style.paddingBottom = pb;
+    });
+    void mainMenu.getBoundingClientRect(); // commit the restore, still un-animated
+    saved.forEach(([el, transition]) => {
+      el.style.transition = transition;
+    });
+    return height;
+  }
+
+  // One prediction per click, covering every panel the click will move.
+  function predictMenuSurface(opts) {
+    if (!mainMenu.classList.contains('menu-active')) return;
+    retargetMenuSurface(measureMenuHeight(opts));
+  }
+
+  if (typeof ResizeObserver !== 'undefined') {
+    let queued = false;
+    new ResizeObserver(() => {
+      if (!mainMenu.classList.contains('menu-active')) return;
+      if (document.body.classList.contains('menu-animating')) return;
+      if (queued) return; // coalesce to one write per frame
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        if (
+          mainMenu.classList.contains('menu-active') &&
+          !document.body.classList.contains('menu-animating')
+        ) {
+          syncMenuHeight();
+        }
+      });
+    }).observe(mainMenu);
+  }
+
+  // ---------------------------
+  // Accordion helpers, shared by every submenu path so opening, closing and
+  // switching all animate identically.
+  // Vertical padding is animated together with the height: the panels carry
+  // 20px of their own padding, which would otherwise stay behind as a visible
+  // strip until display:none lands at the end of the transition.
+  // ---------------------------
+  // Must match --menu-anim-duration in components.css.
+  const PANEL_MS = 350;
+
+  function clearPanelTimer(panel) {
+    if (panel._panelTimer) {
+      clearTimeout(panel._panelTimer);
+      panel._panelTimer = null;
+    }
+  }
+
+  // Collapsed, no transition — for initial state and full menu resets.
+  function collapsePanelNow(panel) {
+    clearPanelTimer(panel);
+    panel.style.overflow = 'hidden';
+    panel.style.display = 'none';
+    panel.style.height = '0';
+    panel.style.paddingTop = '0px';
+    panel.style.paddingBottom = '0px';
+  }
+
+  function openPanel(panel) {
+    clearPanelTimer(panel);
+    const prevTransition = panel.style.transition;
+    // Transitions OFF for the measure-then-collapse dance, so the intermediate
+    // expanded state can't seed an animation. Only the final change animates.
+    panel.style.transition = 'none';
+    panel.style.overflow = 'hidden';
+    panel.style.display = 'block';
+    // Measure the natural height. This must be the element's real box
+    // (border-box, sub-pixel), NOT scrollHeight: the timer below releases height
+    // to `auto`, and scrollHeight is rounded and ignores a last child's bottom
+    // margin, so any mismatch snapped at the end of the animation.
+    panel.style.height = 'auto';
+    panel.style.paddingTop = '';
+    panel.style.paddingBottom = '';
+    const target = panel.getBoundingClientRect().height;
+    panel.style.height = '0';
+    panel.style.paddingTop = '0px';
+    panel.style.paddingBottom = '0px';
+    void panel.getBoundingClientRect(); // commit the collapsed baseline
+    panel.style.transition = prevTransition; // transitions back on
+    panel.style.height = target + 'px';
+    panel.style.paddingTop = '';
+    panel.style.paddingBottom = '';
+    panel._panelTimer = setTimeout(() => {
+      panel.style.height = ''; // back to auto so nested panels can grow it
+      panel._panelTimer = null;
+    }, PANEL_MS);
+  }
+
+  function closePanel(panel) {
+    if (getComputedStyle(panel).display === 'none') {
+      collapsePanelNow(panel);
+      return;
+    }
+    clearPanelTimer(panel);
+    const prevTransition = panel.style.transition;
+    panel.style.transition = 'none';
+    panel.style.overflow = 'hidden';
+    // Pin the current height: an open panel sits at height:auto, and auto -> 0
+    // cannot interpolate, which is why switching used to snap instead of
+    // compressing. Same reason as in openPanel, pin the real rendered box.
+    panel.style.height = panel.getBoundingClientRect().height + 'px';
+    panel.style.paddingTop = '';
+    panel.style.paddingBottom = '';
+    void panel.getBoundingClientRect(); // commit the pinned baseline
+    panel.style.transition = prevTransition; // transitions back on
+    panel.style.height = '0';
+    panel.style.paddingTop = '0px';
+    panel.style.paddingBottom = '0px';
+    panel._panelTimer = setTimeout(() => {
+      panel.style.display = 'none';
+      panel._panelTimer = null;
+    }, PANEL_MS);
+  }
+
+  // Hands the panel back to CSS completely.
+  function clearPanelStyles(panel) {
+    clearPanelTimer(panel);
+    ['display', 'height', 'padding-top', 'padding-bottom', 'overflow', 'transition']
+      .forEach((prop) => panel.style.removeProperty(prop));
+  }
+
+  // ---------------------------
+  // Breakpoint guard: an open mobile menu must not survive into desktop layout,
+  // or the bar keeps the expanded panel's height and the page looks broken.
+  // The breakpoint itself is NOT duplicated here — it is read off the
+  // hamburger, which CSS hides at >= lg. Move --breakpoint-lg and this follows.
+  // ---------------------------
+  // Is the mobile nav in play? Derived from the hamburger (CSS hides it at
+  // >= lg), so the breakpoint is never duplicated in JS. EVERY handler that
+  // writes accordion styles must gate on this: on desktop the panels are
+  // `display: flex !important`, so the helpers would happily animate them and
+  // leave inline `padding: 0` behind — which the vendor's desktop rules do NOT
+  // override, flattening the dropdowns for good.
+  function isMobileNav() {
+    return getComputedStyle(menuToggleBtn).display !== 'none';
+  }
+
+  let mobileNav = null;
+  function syncMenuToBreakpoint() {
+    const isMobile = isMobileNav();
+    if (isMobile === mobileNav) return; // not a crossing
+    mobileNav = isMobile;
+    if (isMobile) return; // entering mobile: the CSS defaults close everything
+
+    // Entering desktop: drop the open state...
+    menuToggleBtn.classList.remove('is-active');
+    mainMenu.classList.remove('menu-active');
+    document.body.classList.remove('menu-overlay', 'menu-animating');
+    if (menuAnimTimer) {
+      clearTimeout(menuAnimTimer);
+      menuAnimTimer = null;
+    }
+    setMenuHeight(0);
+    // ...and every inline style the mobile menu left behind. The vendor's
+    // desktop rules force `display` and `height` with !important but NOT
+    // `padding`, so a stale padding:0 would flatten the dropdowns.
+    mainMenu.querySelectorAll('li').forEach((li) => li.classList.remove('active'));
+    mainMenu
+      .querySelectorAll('.sub-menu, .mega-menu, .mega-menu-list')
+      .forEach(clearPanelStyles);
+  }
+
+  window.addEventListener('resize', syncMenuToBreakpoint);
+
+  // ---------------------------
   // Mega-menu inner dropdowns
   // ---------------------------
   function enhanceMegaMenu(mainMenuEl) {
@@ -57,45 +311,46 @@ function menuToggle() {
         if (!btn || !list) return;
 
         // Initial state for smooth accordion
-        list.style.overflow = 'hidden';
         if (!item.classList.contains('active')) {
-          list.style.display = 'none';
-          list.style.height  = '0';
+          collapsePanelNow(list);
         }
 
         btn.addEventListener('click', (e) => {
+          if (!isMobileNav()) return; // desktop shows every list expanded
           e.preventDefault();
           e.stopPropagation();
 
           const isActive = item.classList.contains('active');
 
-          // Close siblings within the same mega container (accordion behavior)
+          const siblingLists = [];
+          items.forEach((sib) => {
+            if (sib === item) return;
+            const sibList = sib.querySelector('.mega-menu-list');
+            if (sibList) siblingLists.push(sibList);
+          });
+
+          // Predict the end state of ALL of them at once, before anything moves.
+          predictMenuSurface({
+            expand: isActive ? null : list,
+            collapse: isActive ? siblingLists.concat(list) : siblingLists,
+          });
+
+          // Close siblings within the same mega container (accordion behavior).
+          // They compress on the same curve as the new one expands.
           items.forEach((sib) => {
             if (sib === item) return;
             sib.classList.remove('active');
             const sibList = sib.querySelector('.mega-menu-list');
-            if (sibList) {
-              sibList.style.height = sibList.scrollHeight + 'px';
-              void sibList.getBoundingClientRect(); // force reflow
-              sibList.style.height = '0';
-              setTimeout(() => { sibList.style.display = 'none'; }, 300);
-            }
+            if (sibList) closePanel(sibList);
           });
 
           // Toggle current
           if (!isActive) {
             item.classList.add('active');
-            list.style.display = 'block';
-            const h = list.scrollHeight + 'px';
-            list.style.height = '0';
-            requestAnimationFrame(() => { list.style.height = h; });
-            setTimeout(() => { list.style.height = ''; }, 300);
+            openPanel(list);
           } else {
             item.classList.remove('active');
-            list.style.height = list.scrollHeight + 'px';
-            void list.getBoundingClientRect();
-            list.style.height = '0';
-            setTimeout(() => { list.style.display = 'none'; }, 300);
+            closePanel(list);
           }
         }, { passive: false });
       });
@@ -113,18 +368,19 @@ function menuToggle() {
     // Reset ALL submenus (top-level + mega siblings)
     mainMenu.querySelectorAll('li').forEach((li) => {
       li.classList.remove('active');
-      const subMenus = li.querySelectorAll('.sub-menu, .mega-menu');
-      subMenus.forEach((sub) => {
-        sub.style.height = '0';
-        setTimeout(() => (sub.style.display = 'none'), 300);
-      });
+      li.querySelectorAll('.sub-menu, .mega-menu, .mega-menu-list')
+        .forEach((sub) => closePanel(sub));
     });
+
+    animateMenuSurface(); // arm the duration BEFORE the height changes
+    syncMenuHeight();
   });
 
   // ---------------------------
   // Top-level submenu delegation (excludes clicks inside .mega-menu)
   // ---------------------------
   mainMenu.addEventListener('click', (e) => {
+    if (!isMobileNav()) return; // desktop opens these on hover, via CSS only
     const li = e.target.closest('li');
     if (!li) return;
 
@@ -136,31 +392,46 @@ function menuToggle() {
       const subMenu = li.querySelector('.sub-menu, .mega-menu');
       if (!subMenu) return;
 
+      const isActive = li.classList.contains('active');
+      const siblings = li.parentElement?.querySelectorAll(':scope > li') || [];
+      const siblingPanels = [];
+      siblings.forEach((item) => {
+        if (item === li) return;
+        item
+          .querySelectorAll(':scope > .sub-menu, :scope > .mega-menu')
+          .forEach((sub) => siblingPanels.push(sub));
+      });
+
+      // Predict the end state of ALL of them at once, before anything moves.
+      predictMenuSurface({
+        expand: isActive ? null : subMenu,
+        collapse: isActive ? siblingPanels.concat(subMenu) : siblingPanels,
+      });
+
       // Toggle current li
-      if (!li.classList.contains('active')) {
+      if (!isActive) {
+        // ORDER MATTERS: openPanel FIRST, then .active. openPanel is what takes
+        // the panel out of `display: none`, and its forced reflow renders the
+        // items once in the closed state — which is the only way their
+        // opacity:0 -> 1 fade has a start value to interpolate from. Adding
+        // .active first (as this did) meant the items' first rendered style was
+        // already opacity:1, so the fade silently did nothing. openPanel leaves
+        // its own height change unflushed, so the height and the fade still
+        // begin in the same style update.
+        openPanel(subMenu);
         li.classList.add('active');
-        subMenu.style.display = 'block';
-        const height = subMenu.scrollHeight + 'px';
-        subMenu.style.height = '0';
-        setTimeout(() => (subMenu.style.height = height), 10);
-        setTimeout(() => (subMenu.style.height = ''), 300);
       } else {
         li.classList.remove('active');
-        subMenu.style.height = subMenu.scrollHeight + 'px';
-        setTimeout(() => (subMenu.style.height = '0'), 10);
-        setTimeout(() => (subMenu.style.display = 'none'), 300);
+        closePanel(subMenu);
       }
 
       // Close other siblings (top-level only)
-      const siblings = li.parentElement?.querySelectorAll(':scope > li') || [];
       siblings.forEach((item) => {
         if (item === li) return;
         item.classList.remove('active');
-        const otherSubMenus = item.querySelectorAll(':scope > .sub-menu, :scope > .mega-menu');
-        otherSubMenus.forEach((sub) => {
-          sub.style.height = '0';
-          setTimeout(() => (sub.style.display = 'none'), 300);
-        });
+        item
+          .querySelectorAll(':scope > .sub-menu, :scope > .mega-menu')
+          .forEach((sub) => closePanel(sub));
       });
     }
   });
@@ -172,6 +443,10 @@ function menuToggle() {
     const clickedInsideMenu = mainMenu.contains(e.target);
     const clickedToggle     = menuToggleBtn.contains(e.target);
     if (clickedInsideMenu || clickedToggle) return;
+    // Desktop has nothing to close (the dropdowns are hover-driven), and
+    // running the reset there flattens their padding — any outside click,
+    // e.g. the back-to-top button, used to do exactly that.
+    if (!isMobileNav()) return;
 
     menuToggleBtn.classList.remove('is-active');
     mainMenu.classList.remove('menu-active');
@@ -180,15 +455,18 @@ function menuToggle() {
     // Reset everything
     mainMenu.querySelectorAll('li').forEach((li) => {
       li.classList.remove('active');
-      const subMenus = li.querySelectorAll('.sub-menu, .mega-menu');
-      subMenus.forEach((sub) => {
-        sub.style.height = '0';
-        setTimeout(() => (sub.style.display = 'none'), 300);
-      });
+      li.querySelectorAll('.sub-menu, .mega-menu, .mega-menu-list')
+        .forEach((sub) => closePanel(sub));
     });
+
+    animateMenuSurface(); // arm the duration BEFORE the height changes
+    syncMenuHeight();
   });
 
   enhanceMegaMenu(mainMenu);
+  // Runs last: on a desktop-width load this strips the collapsed inline styles
+  // enhanceMegaMenu just wrote, so CSS alone drives the desktop dropdowns.
+  syncMenuToBreakpoint();
 }
 menuToggle();
 
@@ -504,6 +782,48 @@ if (marqueeSliderEl) {
   // });
 }
 
+// Only one programmatic page scroll may own the page at a time (the hero arrow
+// and the scroll-to-top button would otherwise fight over the scroll position),
+// and any real user input must win over it.
+let pageScrollTween = null
+
+function killPageScrollTween() {
+  pageScrollTween && pageScrollTween.kill()
+  pageScrollTween = null
+}
+window.addEventListener('wheel', killPageScrollTween, { passive: true })
+window.addEventListener('touchstart', killPageScrollTween, { passive: true })
+window.addEventListener('keydown', killPageScrollTween)
+
+// Travel time in seconds for both buttons, so they feel like the same control.
+const PAGE_SCROLL_DURATION = 1.2
+
+// Animate the NATIVE scroll position — the same channel a real user scroll
+// uses — and let ScrollSmoother lag the content behind it as usual.
+// Two reasons not to hand this to smoother.scrollTo(y, true):
+//  - it has no duration of its own, it borrows the smoother's `smooth` (0.8s)
+//    and, on touch, `smoothTouch` (0.1s), so the same tap was a jump-cut on a
+//    phone and a glide on a laptop;
+//  - tweening smoother.scrollTop instead flags its "jump, don't smooth" path
+//    (pausing the scrub tween and forcing it to its end every frame), which
+//    left the smoother desynced: the next programmatic scroll moved the
+//    scrollbar while the content stayed frozen until a manual scroll.
+function smoothScrollPageTo(y) {
+  killPageScrollTween()
+  const pos = { y: window.scrollY }
+  pageScrollTween = gsap.to(pos, {
+    y,
+    duration: PAGE_SCROLL_DURATION,
+    ease: 'power2.inOut',
+    onUpdate() {
+      window.scrollTo(0, pos.y)
+    },
+    onComplete() {
+      pageScrollTween = null
+    },
+  })
+}
+
 // Scroll To Top Button + Scroll Progress
 function scrollToTop() {
   const progress = document.getElementById('progress')
@@ -511,23 +831,50 @@ function scrollToTop() {
   const targetElement = document.documentElement
 
   progress.addEventListener('click', () => {
-    ScrollSmoother.get().scrollTo(0, true);
+    smoothScrollPageTo(0)
   });
   window.addEventListener('scroll', () => {
     const scrollTop = window.scrollY
     const scrollHeight = targetElement.scrollHeight - window.innerHeight
     const scrollValue = Math.round((scrollTop * 100) / scrollHeight)
 
+    // Colours come from --progress-fill / --progress-track on .progress
+    // (sections.css) so the palette lives in CSS, not here.
     if (scrollTop > 100) {
       scrollProgress.classList.add('setvissible')
-      scrollProgress.style.background = `conic-gradient(#4F46E5 ${scrollValue}% , #fafafa ${scrollValue}%)`
+      scrollProgress.style.background = `conic-gradient(var(--progress-fill) ${scrollValue}% , var(--progress-track) ${scrollValue}%)`
     } else {
       scrollProgress.classList.remove('setvissible')
-      scrollProgress.style.background = `conic-gradient(#4F46E5 0%, #fafafa 0%)`
+      scrollProgress.style.background = `conic-gradient(var(--progress-fill) 0%, var(--progress-track) 0%)`
     }
   })
 }
 scrollToTop()
+
+// Hero arrow -> next section, on the same eased travel as the scroll-to-top
+// button (smoothScrollPageTo above). The target is the hero's next sibling
+// section, not a hardcoded selector, so reordering the home page can't leave
+// this pointing at the wrong thing. The smoother is resolved lazily because
+// ScrollSmoother.create() runs further down this file; by click time it exists.
+function heroScrollNext() {
+  const trigger = document.querySelector('[data-hero-scroll-next]')
+  if (!trigger) return
+
+  const hero = trigger.closest('[data-hero-section]')
+  const next = hero && hero.nextElementSibling
+  if (!next) return
+
+  trigger.addEventListener('click', () => {
+    const smoother = ScrollSmoother.get()
+    if (!smoother) {
+      next.scrollIntoView({ behavior: 'smooth' })
+      return
+    }
+    smoothScrollPageTo(smoother.offset(next, 'top top'))
+  })
+}
+heroScrollNext()
+
 function raf(time) {
   requestAnimationFrame(raf);
 }
@@ -826,6 +1173,7 @@ function initAnimations() {
 
     if (homeV1Hero) {
       const header = document.querySelector('.header-wrapper');
+      const headerShadow = document.querySelector('[data-header-shadow]');
       const bgShape = homeV1Hero.querySelector('[data-bg-shape]');
       const subtitle = homeV1Hero.querySelector('[data-subtitle]');
       const title = homeV1Hero.querySelector('[data-title]');
@@ -835,25 +1183,32 @@ function initAnimations() {
 
       const tl = gsap.timeline({ paused: true });
 
-      if (subtitle) {
-        tl.fromTo(subtitle, 
-          sharedFrom, { ...sharedTo,delay: 0.4 }, 0);
-      }
-      if (title) {
-        tl.fromTo(title, sharedFrom, { ...sharedTo }, "-=0.6");
+      // Both headline lines enter as ONE tween, so they share start, duration
+      // and ease exactly. The vendor ran them as two: [data-subtitle] was a
+      // small badge above the title (position 0 + delay 0.4 => starts at 0.4)
+      // and the title followed at "-=0.6" => 0.6. Now that [data-subtitle] is
+      // the second line of the same headline (an <h2>), that 0.2s offset read
+      // as an unintended stagger. Keeping the 0.4 delay at position 0 leaves the
+      // rest of the chain below (each "-=0.6") landing exactly where it did.
+      const titleLines = [title, subtitle].filter(Boolean);
+      if (titleLines.length) {
+        tl.fromTo(titleLines, sharedFrom, { ...sharedTo, delay: 0.4 }, 0);
       }
       if (excerpt) {
         tl.fromTo(excerpt, sharedFrom, { ...sharedTo }, "-=0.6");
       }
       if (bgShape) {
+        // Zoom IN from full size: never below scale 1 and no y offset, so the
+        // image edges stay outside the section box (no visible borders).
         tl.fromTo(bgShape, {
           ...sharedFrom,
-          scale: 0.8,
-          y:100
-        }, { 
-          ...sharedTo,
           scale: 1,
-          duration:0.8,
+          filter: "blur(24px)",
+          y:0
+        }, {
+          ...sharedTo,
+          scale: 1.05,
+          duration:1.1,
           y:0
         }, "-=0.6");
       }
@@ -864,15 +1219,16 @@ function initAnimations() {
       }
       
       if (thumbnail) {
-        tl.fromTo(thumbnail, sharedFrom, { 
+        tl.fromTo(thumbnail, sharedFrom, {
           ...sharedTo,
         }, "-=0.6");
       }
       if (header) {
+        // The navbar's top shadow travels down together with the menu.
         tl.fromTo(
-          header, 
+          headerShadow ? [header, headerShadow] : header,
           { y: -100, opacity: 0,filter: "blur(16px)"  },
-          { y: 0, opacity: 1, duration: 0.6,filter: "blur(0px)" , ease: "power3.out" }, 
+          { y: 0, opacity: 1, duration: 0.6,filter: "blur(0px)" , ease: "power3.out" },
           "-=0.8"
         );
       }
@@ -1378,8 +1734,33 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!header || !bodyTarget) return;
 
+  // The BAR's height, never `header.offsetHeight`. Below `lg` the .header-area
+  // box is deliberately grown to `--header-height + --menu-height` so it can
+  // clip the expanded menu (see components.css), which makes its own height a
+  // function of this value — measuring it here would feed back on itself, and a
+  // single resize with the menu open (iOS fires one whenever its chrome hides)
+  // was enough to poison the padding and the hero offset. The wrapper is the row
+  // that actually forms the bar, so its bottom edge is the true bar height.
+  // offsetTop/offsetHeight, NOT getBoundingClientRect: the entrance timeline
+  // parks .header-wrapper at y:-100 (§3.1), and rects include that transform —
+  // measuring it at load gave a NEGATIVE header height, which collapsed the
+  // navbar and flipped the hero's `margin-top: calc(-1 * var(--header-height))`
+  // into a downward push (white gap at the top, gone after any resize). Offsets
+  // are layout values, so they ignore transforms entirely.
+  const bar = header.querySelector(".header-wrapper");
+  const barHeight = () =>
+    bar && bar.offsetParent === header
+      ? bar.offsetTop + bar.offsetHeight
+      : header.offsetHeight;
+
   const updatePadding = () => {
-    bodyTarget.style.paddingTop = `${header.offsetHeight}px`;
+    // ceil, not round: this value is now also the height of a CLIPPING box, so
+    // rounding a fractional bar down would shave a pixel off its own content.
+    const h = Math.ceil(barHeight());
+    bodyTarget.style.paddingTop = `${h}px`;
+    // Exposed for CSS: lets a hero section pull itself up under the fixed
+    // navbar (see .hero-bg-under-header in sections.css).
+    document.documentElement.style.setProperty("--header-height", `${h}px`);
   };
 
   updatePadding();

@@ -92,16 +92,8 @@ final class SitemapController extends AbstractController
     #[Route('/mappa/save/{name}', name: 'app_sitemap_save_named', methods: ['POST'], requirements: ['name' => self::NAME])]
     public function save(Request $request, string $name = 'sitemap'): Response
     {
-        // Basic auth cannot tell a real request from one a third-party page made
-        // with the browser's cached credentials. A custom header can: the browser
-        // refuses to send it cross-origin without a successful preflight, and
-        // nothing here answers preflights.
-        if ($request->headers->get('X-Requested-With') !== 'markmap-editor') {
-            return $this->error('Richiesta non riconosciuta.', 403);
-        }
-        $site = $request->headers->get('Sec-Fetch-Site');
-        if (null !== $site && 'same-origin' !== $site) {
-            return $this->error('Richiesta da un\'altra origine.', 403);
+        if ($refusal = $this->refuse($request)) {
+            return $refusal;
         }
 
         $body = $request->getContent();
@@ -192,6 +184,124 @@ final class SitemapController extends AbstractController
             'hash' => hash('sha256', $text),
             'savedAt' => date(\DATE_ATOM),
         ]);
+    }
+
+    #[Route('/mappa/rename/{name}', name: 'app_sitemap_rename', methods: ['POST'], requirements: ['name' => self::NAME])]
+    public function rename(Request $request, string $name): Response
+    {
+        if ($refusal = $this->refuse($request)) {
+            return $refusal;
+        }
+        $payload = json_decode($request->getContent(), true);
+        $to = \is_array($payload) && \is_string($payload['to'] ?? null) ? $payload['to'] : '';
+        if (!preg_match('/^'.self::NAME.'$/', $to)) {
+            return $this->error('Nome non valido: lettere minuscole, numeri e trattini.', 422);
+        }
+        if ($to === $name) {
+            return new JsonResponse(['ok' => true, 'name' => $name, 'unchanged' => true]);
+        }
+
+        $from = $this->dir().'/'.$name.'.json';
+        if (!is_file($from)) {
+            return $this->error(\sprintf('"%s" non esiste.', $name), 404);
+        }
+        if ($conflict = $this->conflict($request, $from, $name)) {
+            return $conflict;
+        }
+        $target = $this->dir().'/'.$to.'.json';
+        if (is_file($target) && 'force' !== $request->headers->get('X-Overwrite')) {
+            return new JsonResponse([
+                'ok' => false,
+                'conflict' => true,
+                'name' => $to,
+                'error' => \sprintf('"%s" esiste già.', $to),
+            ], 409);
+        }
+        if (!@rename($from, $target)) {
+            return $this->error('Rinomina non riuscita: controlla i permessi.', 500);
+        }
+        // The history belongs to the map, not to the name it used to have.
+        foreach (glob($this->dir().'/backups/'.$name.'-*.json') ?: [] as $backup) {
+            @rename($backup, \dirname($backup).'/'.$to.'-'.substr(basename($backup), \strlen($name) + 1));
+        }
+
+        return new JsonResponse([
+            'ok' => true,
+            'name' => $to,
+            'from' => $name,
+            'hash' => hash('sha256', (string) file_get_contents($target)),
+        ]);
+    }
+
+    #[Route('/mappa/delete/{name}', name: 'app_sitemap_delete', methods: ['POST'], requirements: ['name' => self::NAME])]
+    public function delete(Request $request, string $name): Response
+    {
+        if ($refusal = $this->refuse($request)) {
+            return $refusal;
+        }
+        $file = $this->dir().'/'.$name.'.json';
+        if (!is_file($file)) {
+            return $this->error(\sprintf('"%s" non esiste.', $name), 404);
+        }
+        if ($conflict = $this->conflict($request, $file, $name)) {
+            return $conflict;
+        }
+
+        // Never delete without a copy: this is the one action with nothing left
+        // to undo it.
+        $text = (string) file_get_contents($file);
+        $backups = $this->dir().'/backups';
+        if (is_dir($backups) || @mkdir($backups, 0755, true)) {
+            @file_put_contents($backups.'/'.$name.'-'.date('Ymd-His').'-eliminata.json', $text);
+        }
+        if (!@unlink($file)) {
+            return $this->error('Eliminazione non riuscita: controlla i permessi.', 500);
+        }
+
+        return new JsonResponse(['ok' => true, 'name' => $name, 'deleted' => true]);
+    }
+
+    /** The two checks every write shares. */
+    private function refuse(Request $request): ?JsonResponse
+    {
+        // Basic auth cannot tell a real request from one a third-party page made
+        // with the browser's cached credentials. A custom header can: the browser
+        // refuses to send it cross-origin without a successful preflight, and
+        // nothing here answers preflights.
+        if ($request->headers->get('X-Requested-With') !== 'markmap-editor') {
+            return $this->error('Richiesta non riconosciuta.', 403);
+        }
+        $site = $request->headers->get('Sec-Fetch-Site');
+        if (null !== $site && 'same-origin' !== $site) {
+            return $this->error('Richiesta da un\'altra origine.', 403);
+        }
+
+        return null;
+    }
+
+    /**
+     * Refuse to touch a map that is not the version the caller loaded.
+     *
+     * Renaming and deleting deserve this as much as saving does: doing either to
+     * a map someone else has since changed is the same mistake.
+     */
+    private function conflict(Request $request, string $file, string $name): ?JsonResponse
+    {
+        if ('force' === $request->headers->get('X-Overwrite')) {
+            return null;
+        }
+        $current = hash('sha256', (string) file_get_contents($file));
+        if ((string) $request->headers->get('X-Baseline', '') === $current) {
+            return null;
+        }
+
+        return new JsonResponse([
+            'ok' => false,
+            'conflict' => true,
+            'name' => $name,
+            'hash' => $current,
+            'error' => \sprintf('"%s" sul sito è diversa da quella che hai aperto.', $name),
+        ], 409);
     }
 
     private function dir(): string

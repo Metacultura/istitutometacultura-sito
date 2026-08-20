@@ -1,0 +1,98 @@
+/* textstyles.css
+   Text/content styles extracted from the site's global CSS.
+   Covers article paragraphs, inline text links, and images that flow
+   within the text content. Site chrome (menus, header, containers,
+   builder UI) has been intentionally excluded.
+
+   Note: the content uses classes .p1 and .p2, but only .p2 had a
+   dedicated rule in the source — .p1 has no style of its own here. */
+
+
+/* --- Content paragraph typography (matches istitutometacultura.org body text) --- */
+.p1, .p2 {
+    font-size: 21px;
+    line-height: 1.7em;
+    font-weight: 400;
+    padding-bottom: 1em;   /* Divi paragraph spacing */
+    margin-bottom: 0px;
+    margin-top: 0px;
+}
+
+/* --- Links within text --- */
+a:where(:not(.wp-element-button)) {
+    text-decoration: none !important;
+}
+
+/* --- Base WordPress content-image alignment (float + wrap) ---
+   These come from WordPress core; without them .alignleft/.alignright
+   images don't float and text won't wrap around them.
+   The mobile block below overrides these to float: none at <= 980px. */
+img.alignleft,
+img.alignright {
+    max-width: 100%;   /* never overflow the container */
+    height: auto;      /* always keep aspect ratio, ignore HTML height attr */
+}
+img.alignleft {
+    float: left;
+}
+img.alignright {
+    float: right;
+}
+img.aligncenter {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Inline content-image utility classes --- */
+.borderimg {
+    border: 1px solid #6D6D6D;
+    padding: 3px;
+}
+.marginimg-r {
+    margin-left: 15px;
+    margin-bottom: 3px;
+    margin-top: 10px;
+}
+.marginimg-l {
+    margin-right: 15px;
+    margin-bottom: 3px;
+    margin-top: 10px;
+}
+
+/* --- Desktop (>= 981px): floated content images --- */
+@media (min-width: 981px) {
+    img.alignright {
+        border: 1px solid #6D6D6D;
+        padding: 3px;
+        margin-left: 15px;
+        margin-bottom: 3px;
+        margin-top: 10px;
+    }
+    img.alignleft {
+        border: 1px solid #6D6D6D;
+        padding: 3px;
+        margin-right: 15px;
+        margin-bottom: 3px;
+        margin-top: 10px;
+    }
+}
+
+/* --- Mobile (<= 980px): centered content images + paragraph indent --- */
+@media (max-width: 980px) {
+    img.alignleft, img.alignright {
+        border: 1px solid #6D6D6D;
+        padding: 3px;
+        margin-right: auto;
+        margin-left: auto;
+        margin-bottom: 30px;
+        margin-top: 10px;
+        width: 75%;
+        height: auto;   /* preserve aspect ratio; overrides the HTML height attribute */
+        display: block;
+        float: none;
+    }
+    .p2 {
+        padding-left: 20px !important;
+    }
+}

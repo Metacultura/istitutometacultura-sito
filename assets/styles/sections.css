@@ -9,7 +9,7 @@
   @media (width >= 769px) {
     padding-block: calc(var(--spacing) * 20);
   }
-  @media (width >= 1025px) {
+  @media (width >= theme(--breakpoint-lg)) {
     padding-block: calc(var(--spacing) * 24);
   }
   @media (width >= 1280px) {
@@ -41,15 +41,26 @@
   @media (width >= 640px) {
     border-radius: var(--radius-2xl);
   }
-  @media (width >= 1025px) {
+  @media (width >= theme(--breakpoint-lg)) {
     border-radius: 20px;
   }
 }
+/* 1px horizontal separator inside cards and article lists (~30 uses).
+   Vendor shipped a hardcoded indigo gradient whose dark tips matched THEIR dark
+   page; ours fades to transparent instead, so it sits on the warm-white page
+   background AND on the dark `bg-blue` cards (index-2 pricing/feature) without
+   a per-surface override. Peak is --color-lineColor, the same warm hairline the
+   section rules use. Twin of .verticle-gradient-bg — keep the two in step. */
 .gradient-border {
-  background: linear-gradient(90deg, #1D2047 15%, #4F46E5 50%, #1C1F46 85%);
+  background: linear-gradient(90deg, transparent 15%, var(--color-lineColor) 50%, transparent 85%);
 }
+/* 1px vertical rule between mega-menu columns (on the dark navbar panel).
+   Vendor shipped a hardcoded indigo gradient; now it brightens to the
+   terracotta accent in the middle and fades out at both tips, so it works on
+   whatever --color-navbarBackground becomes. Keeps the vendor's 15/50/85
+   stop geometry. */
 .verticle-gradient-bg {
-  background: linear-gradient(0deg, #1D2047 15%, #4F46E5 50%, #1C1F46 85%);
+  background: linear-gradient(0deg, transparent 15%, var(--color-slateBlue) 50%, transparent 85%);
 }
 .text-underline {
   --tw-gradient-position: to top in oklab;
@@ -91,6 +102,150 @@
 .home-banner-dashboard {
   box-shadow: 0px -20px 100px 0px rgba(79, 70, 229, 0.4), 0px -6.38px 31.91px 0px rgba(79, 70, 229, 0.13), 0px -2.41px 12.07px 0px rgba(79, 70, 229, 0.05), 0px -0.8px 3.98px 0px rgba(79, 70, 229, 0.016);
   backdrop-filter: blur(10px);
+}
+/* Hero whose background image must run BEHIND the fixed navbar.
+   Cancels the .header-innerHeight spacer with a negative margin, then gives
+   the space back as padding, so the section box (and its absolutely
+   positioned bg image) starts at the top of the viewport while the content
+   stays visually where it was. --header-height is set by main.js. */
+.hero-bg-under-header {
+  margin-top: calc(-1 * var(--header-height, 0px));
+  padding-top: var(--header-height, 0px);
+  /* Dark backdrop for THIS section only (body stays --color-secondary). The
+     section is `relative z-1`, so it is its own stacking context: this
+     background paints first, then the z-[-1] fresco on top of it. */
+  background-color: var(--color-heroBackground);
+  /* Fit the window on load. This works BECAUSE of the negative margin above:
+     the section's top edge sits at the very top of the viewport, so a
+     viewport-height box ends exactly at the fold. box-sizing is border-box
+     globally, so the padding-top is inside that height, not added to it.
+     min-height, not height: if the copy is ever taller than the window (short
+     landscape phone, large text) the section grows instead of having the text
+     clipped by its own overflow-hidden.
+     svh, not vh or dvh: vh overflows behind mobile browser chrome, and dvh
+     changes when that chrome hides mid-scroll, which would resize the section
+     under ScrollSmoother. The plain vh line is the fallback for both. */
+  min-height: 100vh;
+  min-height: 100svh;
+  /* With the extra height, place the copy in the middle of the space below the
+     navbar (the padding-top above already reserves the bar's height). */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Even veil over the whole fresco, so the light copy keeps its contrast.
+     Done as a layer, NOT as `filter: brightness()` on the <img>: GSAP's
+     entrance tween writes an inline `filter: blur(...)` on that element and
+     would wipe any filter set here. Black is hardcoded, like the navbar's
+     vignette — it is a shadow, so it stays dark whatever the palette becomes.
+     Paint order needs no new z-index: the image is z-[-1] and the copy wrapper
+     is z-1, so this positioned layer at `auto` lands neatly between them.
+     `inset: 0` is the padding box, so the section's bottom border stays clear. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-color: rgb(0 0 0 / 0.3);
+  }
+}
+/* Hero headline face: Baskerville Display PT (see --font-baskerville in
+   theme.css and the Adobe Fonts link in base.html.twig). Scoped to the hero's
+   h1 + h2 rather than set on the h1/h2 elements globally, because the demo
+   pages' headings carry `font-semibold` and this family publishes only a 400
+   weight — they would render faux-bold. Widen the selector when the rest of
+   the site's copy is finalised. */
+[data-hero-section] {
+  /* Optical size correction for that face: its x-height is small, so it reads
+     smaller than the sans it replaced at the same px. Scales BOTH hero
+     headings — the h1 through the shared ladder in base.css, the h2 through
+     .hero-subtitle below — so the two stay in proportion. One knob: change
+     this number, not the ladders. */
+  --heading-scale: 1.15;
+}
+[data-hero-section] :is(h1, h2) {
+  font-family: var(--font-baskerville);
+}
+/* Hero h1 on phones only. The shared ladder in base.css opens at 40px, which
+   lands at 46px once --heading-scale is applied — small for a headline that
+   gets the whole screen here. 48px (≈55px scaled) still fits "Umanistica", the
+   longest word, inside a 375px viewport's gutters. h1 alone: the subtitle keeps
+   its own ladder, and other pages keep the 40px opening step. */
+@media (width < 640px) {
+  [data-hero-section] h1 {
+    font-size: calc(48px * var(--heading-scale, 1));
+  }
+}
+/* Soft shadow under the hero headline — the h1 and the h2 only, not the
+   paragraph — so the light text keeps its edges over the busier parts of the
+   fresco. text-shadow inherits, so this goes on the two elements themselves
+   rather than on their wrapper.
+   Black, like the navbar's top vignette (.header-shadow-inner in
+   components.css) and hardcoded for the same reason: a shadow stays dark
+   whatever the palette becomes. Two layers, both low alpha: a tight one for
+   legibility, a wide one for the glow that lifts the text off the painting. */
+.hero-copy-shadow {
+  text-shadow:
+    0 2px 8px rgb(0 0 0 / 0.5),
+    0 6px 32px rgb(0 0 0 / 0.4);
+}
+/* Hero second title line (index.html.twig `[data-subtitle]`). It needs its own
+   size ladder: the global h2 default in base.css is 24px / 26px (>= 640px) and
+   then stops, because it is tuned for small section headings — while the hero
+   h1 above it keeps climbing to 80px. Same stepped-media-query idiom as those
+   heading defaults, one notch up at each step, so it stays responsive.
+   Nudge these three numbers to retune; nothing else depends on them. */
+.hero-subtitle {
+  font-size: calc(26px * var(--heading-scale, 1));
+  @media (width >= 640px) {
+    font-size: calc(30px * var(--heading-scale, 1));
+  }
+  @media (width >= theme(--breakpoint-lg)) {
+    font-size: calc(36px * var(--heading-scale, 1));
+  }
+}
+/* Hero "scroll to the next section" arrow. It sits in the FLOW of the copy
+   block, right under the subtitle — hence `margin-inline: auto` to centre it
+   rather than the absolute positioning it used when it was pinned to the bottom
+   of the section. Round translucent disc so it reads over the fresco, same
+   family as the scroll-to-top button. The bob keyframe animates the `translate`
+   property, not `transform`: this element carries data-button, so GSAP's
+   entrance tween writes an inline `transform` on it, and the two properties
+   compose instead of overwriting each other. */
+.hero-scroll-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+  /* This gap is what pushes the copy up. The button is inside the centred copy
+     block, so the block grows by (gap + button height) and the text rises by
+     HALF of that — a 24px gap moved it ~32px, which reads as no shift at all.
+     Viewport-relative so the effect holds on a laptop and a tall desktop, with
+     px bounds so it cannot collapse on a short window or run away on a big one.
+     svh for the same reason the section uses it: no resize when mobile browser
+     chrome hides. */
+  margin-top: clamp(40px, 10svh, 120px);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--color-white);
+  background-color: color-mix(in oklab, var(--color-heroBackground) 55%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-lineColor) 40%, transparent);
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  backdrop-filter: blur(var(--blur-md));
+  transition: background-color .3s ease-in-out, border-color .3s ease-in-out;
+  animation: imc-hero-scroll-hint 2.4s cubic-bezier(.65, 0, .35, 1) infinite;
+  &:hover {
+    background-color: color-mix(in oklab, var(--color-heroBackground) 80%, transparent);
+    border-color: color-mix(in oklab, var(--color-lineColor) 70%, transparent);
+  }
+  @media (width >= 640px) {
+    width: 52px;
+    height: 52px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 .logo-auto-slider {
   .swiper-wrapper {
@@ -684,7 +839,7 @@ input[type="number"] {
       font-size: 52px;
     }
   }
-  @media (width >= 1025px) {
+  @media (width >= theme(--breakpoint-lg)) {
     & :is(:where(h1):not(:where([class~="not-prose"],[class~="not-prose"] *))) {
       font-size: var(--text-6xl);
       line-height: var(--tw-leading, var(--text-6xl--line-height));
@@ -724,7 +879,7 @@ input[type="number"] {
       line-height: var(--tw-leading, var(--text-5xl--line-height));
     }
   }
-  @media (width >= 1025px) {
+  @media (width >= theme(--breakpoint-lg)) {
     & :is(:where(h2):not(:where([class~="not-prose"],[class~="not-prose"] *))) {
       font-size: 52px;
     }
@@ -752,7 +907,7 @@ input[type="number"] {
       line-height: var(--tw-leading, var(--text-4xl--line-height));
     }
   }
-  @media (width >= 1025px) {
+  @media (width >= theme(--breakpoint-lg)) {
     & :is(:where(h3):not(:where([class~="not-prose"],[class~="not-prose"] *))) {
       font-size: 40px;
     }
@@ -780,7 +935,7 @@ input[type="number"] {
       line-height: var(--tw-leading, var(--text-3xl--line-height));
     }
   }
-  @media (width >= 1025px) {
+  @media (width >= theme(--breakpoint-lg)) {
     & :is(:where(h4):not(:where([class~="not-prose"],[class~="not-prose"] *))) {
       font-size: var(--text-4xl);
       line-height: var(--tw-leading, var(--text-4xl--line-height));
@@ -803,7 +958,7 @@ input[type="number"] {
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
   }
-  @media (width >= 1025px) {
+  @media (width >= theme(--breakpoint-lg)) {
     & :is(:where(h5):not(:where([class~="not-prose"],[class~="not-prose"] *))) {
       font-size: var(--text-3xl);
       line-height: var(--tw-leading, var(--text-3xl--line-height));
@@ -832,7 +987,7 @@ input[type="number"] {
       line-height: var(--tw-leading, var(--text-xl--line-height));
     }
   }
-  @media (width >= 1025px) {
+  @media (width >= theme(--breakpoint-lg)) {
     & :is(:where(h6):not(:where([class~="not-prose"],[class~="not-prose"] *))) {
       font-size: var(--text-2xl);
       line-height: var(--tw-leading, var(--text-2xl--line-height));
@@ -954,9 +1109,6 @@ input[type="number"] {
     margin-bottom: calc(var(--spacing) * 0);
   }
   & :is(:where(img):not(:where([class~="not-prose"],[class~="not-prose"] *))) {
-    width: 100%;
-  }
-  & :is(:where(img):not(:where([class~="not-prose"],[class~="not-prose"] *))) {
     border-radius: var(--radius-2xl);
   }
   @media (width >= 769px) {
@@ -979,6 +1131,62 @@ input[type="number"] {
     }
   }
 }
+/* ── Imported body-text content styles (old istitutometacultura.org, WordPress/Divi).
+ *    General body-text styles, opt-in via markup classes (class="p1", "alignleft", …).
+ *    Global (not scoped to .article-content) so they're usable anywhere; where they land
+ *    inside .article-content they override the prose defaults by specificity/source-order
+ *    (this block sits after the .article-content rule above). ── */
+
+/* Content paragraph typography */
+.p1, .p2 {
+  line-height: 1.7em;
+  font-weight: 400;
+  padding-bottom: 0.8em;   /* Divi paragraph spacing */
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* WordPress content-image alignment (float + wrap). width:auto / border-radius:0 undo the
+ * theme's prose `img { width:100%; border-radius }` so floats keep their native size. */
+img.alignleft, img.alignright {
+  border-radius: 0;
+}
+img.alignleft  { float: left; }
+img.alignright { float: right; }
+img.aligncenter {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Inline content-image utilities */
+.borderimg { border: 1px solid #6D6D6D; padding: 3px; }
+.marginimg-r { margin-left: 15px;  margin-bottom: 3px; margin-top: 10px; }
+.marginimg-l { margin-right: 15px; margin-bottom: 3px; margin-top: 10px; }
+
+/* Desktop ≥981px: floated images get border + side margins */
+@media (min-width: 981px) {
+  img.alignright { border: 1px solid #6D6D6D; padding: 3px; margin-left: 15px;  margin-bottom: 3px; margin-top: 5px; }
+  img.alignleft  { border: 1px solid #6D6D6D; padding: 3px; margin-right: 15px; margin-bottom: 3px; margin-top: 5px; }
+}
+
+/* Mobile ≤980px: center images, no float, 75% width; indent .p2 */
+@media (max-width: 980px) {
+  img.alignleft, img.alignright {
+    border: 1px solid #6D6D6D;
+    padding: 3px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 30px;
+    margin-top: 10px;
+    width: 75%;
+    height: auto;
+    display: block;
+    float: none;
+  }
+  .p2 { padding-left: 20px !important; }
+}
+
 .integration-button.active {
   border-color: color-mix(in srgb, #2d3a57 70%, transparent);
   @supports (color: color-mix(in lab, red, red)) {
@@ -1055,17 +1263,24 @@ input[type="number"] {
     max-height: 500px;
   }
 }
-.moving-animation svg {
-  animation: gototop 1.2s linear infinite alternate-reverse;
-}
+/* Scroll-to-top button (templates/Base/Home/index/scrollTop.html.twig).
+   Round, not the vendor's 45deg-rotated square — hence no rotation here, no
+   `rotate-90` utility in the template, and no `.moving-animation svg`
+   counter-rotation (that vendor rule's keyframes held a constant -135deg purely
+   to stand the arrow back up).
+   The ring is a conic-gradient written inline by main.js `scrollToTop()`; it
+   only supplies the percentage, and reads these two custom properties for the
+   colours, so the palette stays in CSS. Ring thickness = (outer - inner)/2 = 2px. */
 .progress {
-  transform: translateX(20px) rotate(45deg);
+  --progress-fill: var(--color-tertiary);
+  --progress-track: var(--color-lineColor);
+  transform: translateX(20px);
   transition: .3s ease-in-out;
   opacity: 0;
   visibility: hidden;
 }
 .progress.setvissible {
-  transform: translateX(0px) rotate(45deg);
+  transform: translateX(0px);
   opacity: 1;
   visibility: visible;
 }

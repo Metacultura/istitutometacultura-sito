@@ -1,32 +1,50 @@
-<div class="flex justify-between gap-8 sm:gap-10 flex-col md:flex-row" data-container="trail-section">
-    <div data-video class="md:max-w-[560px] w-full relative rounded-20 overflow-hidden cursor-pointer">
-        <video id="aboutVideoPreview" data-lag="0.2" class="md:absolute top-0 left-0 w-full h-full object-cover rounded-20 min-h-[300px]"
-            src="{{ asset('assets/img/home/about.mp4') }}"
-            autoplay
-            loop
-            muted
-            playsinline>
-        </video>
+<div
+  class="flex justify-between gap-8 sm:gap-10 flex-col md:flex-row"
+  data-container="trail-section"
+>
+  <div class="md:max-w-[575px] w-full md:py-5">
+    <h2
+      data-title
+      class="gradient-text text-3xl sm:text-4xl lg:text-5xl xl:text-[51px] font-semibold -tracking-[0.4px] !leading-[1.1]"
+    >
+      See RiteFlow in Action: Watch Our Tools Shine
+    </h2>
+    <p data-excerpt class="mt-4 md:mt-5 text-offWhite/80">
+      Play the video to see RiteFlow's flagship AI suite turn ideas into
+      results. In under a minute, you'll watch workflows automated, insights
+      revealed, and content created in real time—no coding, no complexity.
+      Imagine what your team achieves when intelligent tools handle the heavy
+      lifting.
+    </p>
+    <img
+      data-line-top
+      class="my-5 lg:my-9"
+      src="{{ asset('assets/img/gradient-border.svg') }}"
+      alt="gradient Border"
+    />
+    <ul data-list class="font-medium text-offWhite/80 space-y-4">
+      <li class="flex items-center gap-3">
+        <img src="{{ asset('assets/img/home/list-check.svg') }}" alt="check" />
+        <span>From $0 to $500,000 in revenue.</span>
+      </li>
+      <li class="flex items-center gap-3">
+        <img src="{{ asset('assets/img/home/list-check.svg') }}" alt="check" />
+        <span>47% growth in new customers.</span>
+      </li>
+    </ul>
+    <img
+      data-line-bottom
+      class="my-5 lg:my-9"
+      src="{{ asset('assets/img/gradient-border.svg') }}"
+      alt="gradient Border"
+    />
+    <div data-button class="">
+      <a
+        href="{{ path('app_get_demo') }}"
+        class="button-primary inline-flex items-center justify-center px-[22px] py-3 text-white font-medium text-sm leading-normal rounded-[10px] relative z-1 overflow-hidden text-center"
+      >
+        Start Your Free Trial
+      </a>
     </div>
-    <div class="md:max-w-[575px] w-full md:py-5">
-        <h2 data-title class="gradient-text text-3xl sm:text-4xl lg:text-5xl xl:text-[51px] font-semibold -tracking-[0.4px] !leading-[1.1]" >See RiteFlow in Action: Watch Our Tools Shine</h2>
-        <p data-excerpt class="mt-4 md:mt-5 text-offWhite/80" >Play the video to see RiteFlow's flagship AI suite turn ideas into results. In under a minute, you'll watch workflows automated, insights revealed, and content created in real time—no coding, no complexity. Imagine what your team achieves when intelligent tools handle the heavy lifting.</p>
-        <img data-line-top class="my-5 lg:my-9" src="{{ asset('assets/img/gradient-border.svg') }}" alt="gradient Border">
-        <ul data-list class="font-medium text-offWhite/80 space-y-4" >
-            <li class="flex items-center gap-3">
-                <img src="{{ asset('assets/img/home/list-check.svg') }}" alt="check">
-                <span>From $0 to $500,000 in revenue.</span>
-            </li>
-            <li class="flex items-center gap-3">
-                <img src="{{ asset('assets/img/home/list-check.svg') }}" alt="check">
-                <span>47% growth in new customers.</span>
-            </li>
-        </ul>
-        <img data-line-bottom class="my-5 lg:my-9" src="{{ asset('assets/img/gradient-border.svg') }}" alt="gradient Border">
-        <div data-button class="" >
-            <a href="{{ path('app_get_demo') }}" class="button-primary inline-flex items-center justify-center px-[22px] py-3 text-white font-medium text-sm leading-normal rounded-[10px] relative z-1 overflow-hidden text-center ">
-                Start Your Free Trial
-            </a>
-        </div>
-    </div>
+  </div>
 </div>

@@ -1,0 +1,1246 @@
+{
+    "title": "L'Accademia Umanistica dell'Arte Narrativa e Compositiva",
+    "source": {
+        "kind": "coggle",
+        "id": "6a50fcd9f145d5c1dcf90c7b",
+        "url": "https://coggle.it/diagram/alD82fFF1cHc-Qx7/t/l'accademia-umanistica-dell'arte-narrativa-e-compositiva/osMbjsOerp-7l5iJbOLjL-_zIBOTLwoaYL7jQTjcNOc"
+    },
+    "options": {
+        "initialExpandLevel": 3,
+        "maxWidth": 320,
+        "spacingRoots": 60,
+        "dir": "right",
+        "scrollForPan": true
+    },
+    "links": [
+        {
+            "from": "621ac854017d3cf3fa80c6d2",
+            "to": "6a50fcd9f145d5c1dcf90c7e",
+            "style": "dashed"
+        },
+        {
+            "from": "908c8047fd40fd0dca282f8e",
+            "to": "5f1fd463c76dcf3a2aebf615",
+            "style": "dotted"
+        }
+    ],
+    "roots": [
+        {
+            "content": "Le Botteghe formano gli editor digitali e creano le nuove edizioni digitali per la Bibliomediateca e formanol gli iperautori e creano gli strumenti epr la Scuola",
+            "payload": {
+                "id": "c0c7646ec2176d0b40cb7083"
+            },
+            "children": []
+        },
+        {
+            "content": "II Circolo fornisce alle Botteghe le risorse di Archivio da editare per la Bibliomediateca e da valorizzare ricavando nuvi strumenti per la Scuola",
+            "payload": {
+                "id": "91ca5dd7df9d95b277a2ce82"
+            },
+            "children": []
+        },
+        {
+            "content": "L'Istituto MetaCultura Accademia dell'Arte Narrativa APS",
+            "payload": {
+                "id": "621ac854017d3cf3fa80c6d2"
+            },
+            "children": [
+                {
+                    "content": "Chi siamo",
+                    "payload": {
+                        "id": "a41bf8b0a46d4f3e5634f080",
+                        "dir": "right"
+                    },
+                    "children": [
+                        {
+                            "content": "L'Accademia",
+                            "payload": {
+                                "id": "6bb5cf7678e096240b943adc"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/chi-siamo/il-team\">Il Team</a>",
+                            "payload": {
+                                "id": "482d69b931030072d2f0e77c",
+                                "href": "/chi-siamo/il-team",
+                                "oldHref": "https://istitutometacultura.org/chi-siamo/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/chi-siamo/la-missione\">La Missione</a>",
+                            "payload": {
+                                "id": "26f6cc2a286b54e9be6de08d",
+                                "href": "/chi-siamo/la-missione",
+                                "oldHref": "https://istitutometacultura.org/la-nostra-missione/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/chi-siamo/la-storia\">La Storia</a>",
+                            "payload": {
+                                "id": "134b81a4b6996cf1641d1f84",
+                                "href": "/chi-siamo/la-storia",
+                                "oldHref": "https://istitutometacultura.org/la-nostra-storia/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/chi-siamo/la-forma-associativa\">La Forma Associativa</a>",
+                            "payload": {
+                                "id": "1ab1e1e3392b4d6462717eec",
+                                "href": "/chi-siamo/la-forma-associativa",
+                                "oldHref": "https://istitutometacultura.org/forma-associativa/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/chi-siamo/perche-siamo-non-profit\">Perché siamo non profit</a>",
+                            "payload": {
+                                "id": "7bbf086c2a12df41278d3fe9",
+                                "href": "/chi-siamo/perche-siamo-non-profit",
+                                "oldHref": "https://istitutometacultura.org/perche-siamo-non-profit/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/chi-siamo/statuto-e-regolamento\">Statuto e Regolamento</a>",
+                            "payload": {
+                                "id": "ca7d2a8fa9709d04236a4ab1",
+                                "href": "/chi-siamo/statuto-e-regolamento",
+                                "oldHref": "https://istitutometacultura.org/statuto-e-regolamento"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "Aministrazione trasparente",
+                            "payload": {
+                                "id": "c9da4d930c737e2673e44065"
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "content": "L'infrastrutttura",
+                    "payload": {
+                        "id": "0d3785161ce3e7866293681f",
+                        "dir": "right"
+                    },
+                    "children": [
+                        {
+                            "content": "<a href=\"/infrastruttura/da-offline-a-online\">Da Offline a Online</a>",
+                            "payload": {
+                                "id": "9da063ca942f5a1003ffebcd",
+                                "href": "/infrastruttura/da-offline-a-online",
+                                "oldHref": "https://istitutometacultura.org/continuita-e-novita/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/infrastruttura/il-portale\">Il Portale</a>",
+                            "payload": {
+                                "id": "6171b67ffab3b5c93eb1b5c6",
+                                "href": "/infrastruttura/il-portale",
+                                "oldHref": "https://istitutometacultura.org/infrastruttura/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/infrastruttura/funzionalita\">Funzionalità</a>",
+                            "payload": {
+                                "id": "454da1fa2ab899864f1810fc",
+                                "href": "/infrastruttura/funzionalita",
+                                "oldHref": "https://istitutometacultura.org/il-nuovo-portale/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/infrastruttura/come-operiamo-online\">Come operiamo Online</a>",
+                            "payload": {
+                                "id": "e189d3cc18a17009ea947109",
+                                "href": "/infrastruttura/come-operiamo-online",
+                                "oldHref": "https://istitutometacultura.org/continuita-e-novita/come-operiamo-online/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/infrastruttura/livelli-di-accesso\">Livelli di accesso</a>",
+                            "payload": {
+                                "id": "8b3d2f98df525ccbb622b16d",
+                                "href": "/infrastruttura/livelli-di-accesso",
+                                "oldHref": "https://istitutometacultura.org/il-nuovo-portale/utenti-e-livelli-di-accesso/"
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "content": "La Ricerca",
+                    "payload": {
+                        "id": "908c8047fd40fd0dca282f8e",
+                        "dir": "right"
+                    },
+                    "children": [
+                        {
+                            "content": "<a href=\"/la-ricerca/la-scienza-segreta-dell-arte-narrativa\">La Scienza Segreta dell'Arte Narrativa</a>",
+                            "payload": {
+                                "id": "43839f96df446c18fa5a3035",
+                                "href": "/la-ricerca/la-scienza-segreta-dell-arte-narrativa",
+                                "oldHref": "https://istitutometacultura.org/il-nuovo-portale/materia-trattata/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/la-ricerca/presupposti-teorici\">I presupposti Teorici</a>",
+                            "payload": {
+                                "id": "9ecfb70eb34dfb0972f21bb5",
+                                "href": "/la-ricerca/presupposti-teorici",
+                                "oldHref": "https://istitutometacultura.org/la-nostra-ricerca/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/la-ricerca/le-aree-di-interesse\">Le Aree di interesse</a>",
+                            "payload": {
+                                "id": "6d7583cdf283561b25487320",
+                                "href": "/la-ricerca/le-aree-di-interesse",
+                                "oldHref": "https://istitutometacultura.org/le-aree-di-interesse/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/la-ricerca/la-nostra-elaborazione-teorica\">La nostra Elaborazione Teorica</a>",
+                            "payload": {
+                                "id": "527c137abb2ac94bdce6438f",
+                                "href": "/la-ricerca/la-nostra-elaborazione-teorica",
+                                "oldHref": "https://istitutometacultura.org/elaborazione-teorica/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/la-ricerca/ricerca-metodologica\">La Ricerca Metodologica</a>",
+                            "payload": {
+                                "id": "b53b4625f6d2ba7d81fc915e",
+                                "href": "/la-ricerca/ricerca-metodologica",
+                                "oldHref": "https://istitutometacultura.org/studio-metodologico/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/la-ricerca/metodologia-e-tecnologia\">Metodologia e Tecnologia</a>",
+                            "payload": {
+                                "id": "a3110fab8a8003c42cdac021",
+                                "href": "/la-ricerca/metodologia-e-tecnologia",
+                                "oldHref": "https://istitutometacultura.org/metodologia-e-tecnologia/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/la-ricerca/la-manualistica-ipermediale\">La Manualistica Ipermediale</a>",
+                            "payload": {
+                                "id": "a85a4b5b6b4f2ded8dd05144",
+                                "href": "/la-ricerca/la-manualistica-ipermediale",
+                                "oldHref": "https://istitutometacultura.org/la-nostra-ricerca/sistemi-di-studio-reticolare/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/la-ricerca/il-sistema-di-studio-reticolare\">Il Sistema di Studio Reticolare</a>",
+                            "payload": {
+                                "id": "cd05b4b238eefd4375f6b2de",
+                                "href": "/la-ricerca/il-sistema-di-studio-reticolare",
+                                "oldHref": "https://istitutometacultura.org/i-nostri-servizi-e-prodotti/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/la-ricerca/esposizione-multimediale\">L'Esposizione Multimediale</a>",
+                            "payload": {
+                                "id": "f5a26bdc908198db7c6e435a",
+                                "href": "/la-ricerca/esposizione-multimediale",
+                                "oldHref": "https://istitutometacultura.org/mostre-multimediali/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/la-ricerca/la-lezione-spettacolo-ipermediale\">La Lezione-Spettacolo Ipermediale</a>",
+                            "payload": {
+                                "id": "02622cbd40f8486018f15d5a",
+                                "href": "/la-ricerca/la-lezione-spettacolo-ipermediale",
+                                "oldHref": "https://istitutometacultura.org/spettacoli/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/la-ricerca/la-didattica-multiprospettica-e-multiplanare\">La Didattica Multiprospettica e Multiplanare</a>",
+                            "payload": {
+                                "id": "e97852ca4d846b65331da96a",
+                                "href": "/la-ricerca/la-didattica-multiprospettica-e-multiplanare",
+                                "oldHref": "https://istitutometacultura.org/cicli-di-lezioni/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "<a href=\"/la-ricerca/editoria-reticolare-online\">L'Editoria Reticolare Online</a>",
+                            "payload": {
+                                "id": "1b31ec2ecc4d0ef3bc29b537",
+                                "href": "/la-ricerca/editoria-reticolare-online",
+                                "oldHref": "https://istitutometacultura.org/pubblicazioni/"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "La valorizzazione degli Archivi Autoriali",
+                            "payload": {
+                                "id": "e7920c4191b59e9f74424dc9"
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "content": "I Progetti",
+                    "payload": {
+                        "id": "154889fc63a2553b4df2ba08",
+                        "dir": "right"
+                    },
+                    "children": [
+                        {
+                            "content": "per l'AccademiaUmanistica dell'Arte Compositiva e Narrativa",
+                            "payload": {
+                                "id": "08731d91fbba21487abf8e28"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "per La Scuola di Narrazione Artistica Poliespressiva",
+                            "payload": {
+                                "id": "e7072b30700a31b043e9ba6d"
+                            },
+                            "children": [
+                                {
+                                    "content": "<a href=\"/cicli-di-lezioni/progetti\">per Cicli di Lezioni In diretta e Podcast</a>",
+                                    "payload": {
+                                        "id": "04f436e24a066e43abdcf248",
+                                        "href": "/cicli-di-lezioni/progetti",
+                                        "oldHref": "https://istitutometacultura.org/cicli-di-lezioni/progetti/",
+                                        "status": "todo"
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "content": "per le Botteghe Umanistiche Online sul modello delle Botteghe Rinascimentali",
+                            "payload": {
+                                "id": "91e21fe10d069a08eadfd9d0"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "per la Bibliomediateca delle Risorse per lo Studio dell'Arte Narrativa in ogni forma espressiva",
+                            "payload": {
+                                "id": "67420e2515d3720cd85e5088"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "per la Casa degli Umanisti",
+                            "payload": {
+                                "id": "b74dff810d05669a11790cf8"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "per il Magazine L'Umanista",
+                            "payload": {
+                                "id": "1aad5e5275970295445c2c5b"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "per il Circolo dei Cercatori di Tesori delal Narrazione Artistica dimenticati",
+                            "payload": {
+                                "id": "8f2f6232c39428bca2f41b83"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "per l'Orchestra Giovanile Barocca",
+                            "payload": {
+                                "id": "a7d3a47949b5f4f89ce48b6e"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "per il Cartellone",
+                            "payload": {
+                                "id": "df25f85920a8b097507f547d"
+                            },
+                            "children": [
+                                {
+                                    "content": "Spettacoli Multimedilali",
+                                    "payload": {
+                                        "id": "9882550ee0b66c7023207add"
+                                    },
+                                    "children": [
+                                        {
+                                            "content": "<a href=\"/spettacoli/storia-di-babar\">Storia di Babar l'Elefantino</a>",
+                                            "payload": {
+                                                "id": "88b76123ee0ca0f6e40ccadb",
+                                                "href": "/spettacoli/storia-di-babar",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/storia-di-babar/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/spettacoli/favole-e-proverbi-in-musica\">Favole e Proverbi in musica, immagini e recitazione: Esopo e l'Arte del Cantastorie</a>",
+                                            "payload": {
+                                                "id": "8cc51c8264cef6292edb2bec",
+                                                "href": "/spettacoli/favole-e-proverbi-in-musica",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/favole-e-proverbi-in-musica/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/spettacoli/le-fiabe-dei-re-alla-corte-dei-re\">Le Fiabe delle Fate e dei Re alla corte dei Re</a>",
+                                            "payload": {
+                                                "id": "6cf82ded9220453427bdac06",
+                                                "href": "/spettacoli/le-fiabe-dei-re-alla-corte-dei-re",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/le-fiabe-dei-re-alla-corte-dei-re/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/spettacoli/peter-pan-e-le-fate\">Peter Pan e le Fate</a>",
+                                            "payload": {
+                                                "id": "25976085d155d63f91705de8",
+                                                "href": "/spettacoli/peter-pan-e-le-fate",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/peter-pan-e-le-fate/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/spettacoli/le-avventure-straordinarie-del-burattino-senza-fili\">Le avventure straordinarie di un burattino senza fili</a>",
+                                            "payload": {
+                                                "id": "943a5142f81617b247f0b5f4",
+                                                "href": "/spettacoli/le-avventure-straordinarie-del-burattino-senza-fili",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/le-avventure-straordinarie-del-burattino-senza-fili/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/spettacoli/era-notte-a-roma-citta-aperta\">Era notte a Roma città aperta</a>",
+                                            "payload": {
+                                                "id": "6a2ff7da601477920fc360e0",
+                                                "href": "/spettacoli/era-notte-a-roma-citta-aperta",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/era-notte-a-roma-citta-aperta/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/spettacoli/la-passione-di-alice-per-i-labirinti\">La passione di Alice per i labirinti</a>",
+                                            "payload": {
+                                                "id": "b3488611c245e2387cd9c861",
+                                                "href": "/spettacoli/la-passione-di-alice-per-i-labirinti",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/la-passione-di-alice-per-i-labirinti/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/spettacoli/pierviolino-e-il-lupo\">Pierviolino e il Lupo</a>",
+                                            "payload": {
+                                                "id": "58e4af2c0277a67b37f28f6e",
+                                                "href": "/spettacoli/pierviolino-e-il-lupo",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/pierviolino-e-il-lupo/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/spettacoli/la-saga-del-vagabondo\">La saga del vagabondo di Charlie Chaplin</a>",
+                                            "payload": {
+                                                "id": "bca6585753a0902bb07264de",
+                                                "href": "/spettacoli/la-saga-del-vagabondo",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/la-saga-del-vagabondo/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/spettacoli/miracoli-e-spiriti-del-natale\">Miracoli e spiriti del Natale: Scrooge e La piccola Fiammiferaia</a>",
+                                            "payload": {
+                                                "id": "b3c465958d3ea51eebb1077c",
+                                                "href": "/spettacoli/miracoli-e-spiriti-del-natale",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/miracoli-e-spiriti-del-natale/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/spettacoli/truffaut-hitchcock\">Truffaut Hitchcock: la conversazione ininterrotte</a>",
+                                            "payload": {
+                                                "id": "9bbeda35cf5ab8b82df5ceac",
+                                                "href": "/spettacoli/truffaut-hitchcock",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/truffaut-hitchcock/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/spettacoli/la-commedia-dell-amore\">La commedia dell'amore: le avventurose imorese della progenie di Don Giovanni</a>",
+                                            "payload": {
+                                                "id": "1d7c46a5edbdd5c0b08537db",
+                                                "href": "/spettacoli/la-commedia-dell-amore",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/la-commedia-dell-amore/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/spettacoli/un-testo-per-tre-autori\">Un testo per tre autori: Cyrano De Bergerac, Edmond Rostand, Orson Welles</a>",
+                                            "payload": {
+                                                "id": "5b7804792b57a9121fff1545",
+                                                "href": "/spettacoli/un-testo-per-tre-autori",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/un-testo-per-tre-autori/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/spettacoli/voci-umane\">Voci Umane: Cocteau, Rossellini, Poulenc</a>",
+                                            "payload": {
+                                                "id": "285c57cf5286f41932d02551",
+                                                "href": "/spettacoli/voci-umane",
+                                                "oldHref": "https://istitutometacultura.org/spettacoli/voci-umane/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "Storie di Santo Francesco e dei suoi fraticelli",
+                                            "payload": {
+                                                "id": "dee5494836e9c8b4cb9a0a7e"
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                },
+                                {
+                                    "content": "Mostre Multimediali",
+                                    "payload": {
+                                        "id": "9c0fdbde5f4574da6921fbc7"
+                                    },
+                                    "children": [
+                                        {
+                                            "content": "<a href=\"/mostre-multimediali/alla-ricerca-di-peter-pan\">Dopo l'orario di Chiusura. Alla ricerca di Peter Pan</a>",
+                                            "payload": {
+                                                "id": "844c511de6d8506a42f5a5f7",
+                                                "href": "/mostre-multimediali/alla-ricerca-di-peter-pan",
+                                                "oldHref": "https://istitutometacultura.org/mostre-multimediali/alla-ricerca-di-peter-pan/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/mostre-multimediali/sogni-di-una-tempesta\">Sogni di una Tempesta: Shalespepeare, Dulac, Rackham</a>",
+                                            "payload": {
+                                                "id": "016deabfb2163b8c5f1a92c6",
+                                                "href": "/mostre-multimediali/sogni-di-una-tempesta",
+                                                "oldHref": "https://istitutometacultura.org/mostre-multimediali/sogni-di-una-tempesta/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/mostre-multimediali/wagner-visivo\">Wagner visivo. Il ciclo dell'anello del Nibelungo interpretato da Franz Stassen e Arthur Rackham</a>",
+                                            "payload": {
+                                                "id": "54bcda250888c0e7c79f6e41",
+                                                "href": "/mostre-multimediali/wagner-visivo",
+                                                "oldHref": "https://istitutometacultura.org/mostre-multimediali/wagner-visivo/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        },
+                                        {
+                                            "content": "<a href=\"/mostre-multimediali/roberto-rossellini-arte-e-scienza-dellumanesimo\">Roberto Rossellini. Arte e Scienza dell'Umanesimo</a>",
+                                            "payload": {
+                                                "id": "35a248dc29e2df8cd9ab95c5",
+                                                "href": "/mostre-multimediali/roberto-rossellini-arte-e-scienza-dellumanesimo",
+                                                "oldHref": "https://istitutometacultura.org/mostre-multimediali/roberto-rossellini-arte-e-scienza-dellumanesimo/",
+                                                "status": "todo"
+                                            },
+                                            "children": []
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "content": "per la Collana di Edizioni Elettroniche",
+                            "payload": {
+                                "id": "ca1e0805ee22a819c4deb593"
+                            },
+                            "children": [
+                                {
+                                    "content": "<a href=\"/pubblicazioni/truffaut-hitchcock-la-conversazione-ininterrotta\">Truffaut - Hitchcock: La conversazione ininterrotta</a>",
+                                    "payload": {
+                                        "id": "a31ccb81b135aa8229ed9f81",
+                                        "href": "/pubblicazioni/truffaut-hitchcock-la-conversazione-ininterrotta",
+                                        "oldHref": "https://istitutometacultura.org/pubblicazioni/truffaut-hitchcock-la-conversazione-ininterrotta/",
+                                        "status": "todo"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "content": "<a href=\"/pubblicazioni/il-ventaglio-di-lady-windermere-o-i-consigli-di-lady-julia\">Oscar Wilde: Il ventaglio di Lady Windermere o i consigli di Lady Julia</a>",
+                                    "payload": {
+                                        "id": "6f0f940b495d001c51e604f9",
+                                        "href": "/pubblicazioni/il-ventaglio-di-lady-windermere-o-i-consigli-di-lady-julia",
+                                        "oldHref": "https://istitutometacultura.org/pubblicazioni/il-ventaglio-di-lady-windermere-o-i-consigli-di-lady-julia/",
+                                        "status": "todo"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "content": "<a href=\"/pubblicazioni/roberto-rossellini-lenciclopedie-al-tempo-di-melies-e-dei-lumiere\">Roberto Rossellini. L’Enciclopédie al tempo di Méliès e dei Lumière</a>",
+                                    "payload": {
+                                        "id": "990e87248fda37f7964d324c",
+                                        "href": "/pubblicazioni/roberto-rossellini-lenciclopedie-al-tempo-di-melies-e-dei-lumiere",
+                                        "oldHref": "https://istitutometacultura.org/pubblicazioni/roberto-rossellini-lenciclopedie-al-tempo-di-melies-e-dei-lumiere/",
+                                        "status": "todo"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "content": "<a href=\"/pubblicazioni/ernst-lubitsch-larte-della-variazione-nel-cinema\">Ernst Lubitsch: l'Arte della Variazione nel Cinema</a>",
+                                    "payload": {
+                                        "id": "a13734c43bdf2115559b510e",
+                                        "href": "/pubblicazioni/ernst-lubitsch-larte-della-variazione-nel-cinema",
+                                        "oldHref": "https://istitutometacultura.org/pubblicazioni/ernst-lubitsch-larte-della-variazione-nel-cinema/",
+                                        "status": "todo"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "content": "<a href=\"/pubblicazioni/roberto-rossellini-cantastorie\">Roberto Rossellini Cantastorie</a>",
+                                    "payload": {
+                                        "id": "37e88d6f99018ae2c168c7f5",
+                                        "href": "/pubblicazioni/roberto-rossellini-cantastorie",
+                                        "oldHref": "https://istitutometacultura.org/pubblicazioni/roberto-rossellini-cantastorie/",
+                                        "status": "todo"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "content": "<a href=\"/pubblicazioni/la-saga-di-babar-lelefantino\">Jean De Brunhoff: la Saga di Babar l'elefantino</a>",
+                                    "payload": {
+                                        "id": "c70b3e9284db672592cbc429",
+                                        "href": "/pubblicazioni/la-saga-di-babar-lelefantino",
+                                        "oldHref": "https://istitutometacultura.org/pubblicazioni/la-saga-di-babar-lelefantino/",
+                                        "status": "todo"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "content": "<a href=\"/pubblicazioni/la-saga-di-peter-pan\">James Barrie: la Saga di Peter Pan, il folletto tra il qua e il là</a>",
+                                    "payload": {
+                                        "id": "c6436df8e6ce9b78a01eaf24",
+                                        "href": "/pubblicazioni/la-saga-di-peter-pan",
+                                        "oldHref": "https://istitutometacultura.org/pubblicazioni/la-saga-di-peter-pan/",
+                                        "status": "todo"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "content": "<a href=\"/pubblicazioni/like-english-gentlemen\">Like English Gentlemen. L'ultima impresa del Capitano Scott</a>",
+                                    "payload": {
+                                        "id": "3ecb05526b8010cfea5c2c79",
+                                        "href": "/pubblicazioni/like-english-gentlemen",
+                                        "oldHref": "https://istitutometacultura.org/pubblicazioni/like-english-gentlemen/",
+                                        "status": "todo"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "content": "<a href=\"/pubblicazioni/antropo-logica\">Antropo-logica. Il Laboratorio di Ricerca di Alberto Mario Cirese</a>",
+                                    "payload": {
+                                        "id": "2fd805983539b6fb3a25b4a6",
+                                        "href": "/pubblicazioni/antropo-logica",
+                                        "oldHref": "https://istitutometacultura.org/pubblicazioni/antropo-logica/",
+                                        "status": "todo"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "content": "<a href=\"/pubblicazioni/xanadu-lutopia-di-una-vera-rete-e-di-una-nuova-editoria\">Theodor Nelson e il Progetto Xanadu: l'Utopia di una vera Rete e di una vera Editoria Digitale</a>",
+                                    "payload": {
+                                        "id": "0c92d216e30121539f8d22d4",
+                                        "href": "/pubblicazioni/xanadu-lutopia-di-una-vera-rete-e-di-una-nuova-editoria",
+                                        "oldHref": "https://istitutometacultura.org/pubblicazioni/xanadu-lutopia-di-una-vera-rete-e-di-una-nuova-editoria/",
+                                        "status": "todo"
+                                    },
+                                    "children": []
+                                },
+                                {
+                                    "content": "<a href=\"/pubblicazioni/le-transizioni-dell-arte-nell-era-digitale\">Le transizioni dell'arte nell'era della Scienza, della Riproducibilità Tecnica, delle nuove Tecnologie elettroniche, e dellìIntelligenza Artificiale</a>",
+                                    "payload": {
+                                        "id": "66d0e0245066fca02688d377",
+                                        "href": "/pubblicazioni/le-transizioni-dell-arte-nell-era-digitale",
+                                        "oldHref": "https://istitutometacultura.org/pubblicazioni/le-transizioni-dell-arte-nell-era-digitale/",
+                                        "status": "todo"
+                                    },
+                                    "children": []
+                                }
+                            ]
+                        },
+                        {
+                            "content": "<a href=\"/progetti/software-ipermediale\">per un nuovo Software Ipermediale</a>",
+                            "payload": {
+                                "id": "836791634900b6ee7c733cfe",
+                                "href": "/progetti/software-ipermediale",
+                                "oldHref": "https://istitutometacultura.org/progetto-software/"
+                            },
+                            "children": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "content": "L'Accademia Umanistica dell'Arte Narrativa e Compositiva",
+            "payload": {
+                "id": "6a50fcd9f145d5c1dcf90c7e",
+                "anchor": {
+                    "of": "621ac854017d3cf3fa80c6d2",
+                    "side": "left"
+                }
+            },
+            "children": [
+                {
+                    "content": "La Scuola di Narrazione Artistica Poliespressiva Charles Dickens",
+                    "payload": {
+                        "id": "33fc29f3ae435f03530832a2",
+                        "dir": "left"
+                    },
+                    "children": [
+                        {
+                            "content": "Ambiente Introduttivo",
+                            "payload": {
+                                "id": "2bc4a9b5706a37823aabfaa8"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "Ambiente Educativo",
+                            "payload": {
+                                "id": "732f4850ae6c128d4150bb47"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "Ambiente Interpretativo",
+                            "payload": {
+                                "id": "7f67f613d37ec414cd0fd19b"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "Ambiente Autoriale",
+                            "payload": {
+                                "id": "622524c02417564945dd28ce"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "Ambiente Iperautoriale",
+                            "payload": {
+                                "id": "b38f44363bb85f3859315dd1"
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "content": "La Bibliomediateca",
+                    "payload": {
+                        "id": "244f59e247fe2c8c152d86a7",
+                        "dir": "left"
+                    },
+                    "children": [
+                        {
+                            "content": "Sherazade. Lo Scrigno dei Capolavori di ogni tempo, luogo, e forma espressiva»",
+                            "payload": {
+                                "id": "91ab7f0187e457e81328cb10"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "L’Edumediateca delle risorse per la didattica dell’Arte Narrativa",
+                            "payload": {
+                                "id": "d7062e275ebbac16a3dea479"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "The Treasures of Cinema Classics",
+                            "payload": {
+                                "id": "5cd9ef0a6959b093fe1685e2"
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "content": "Le Nuove Botteghe Umanistiche",
+                    "payload": {
+                        "id": "b9027138bdd816448c11accf",
+                        "dir": "left"
+                    },
+                    "children": [
+                        {
+                            "content": "RaccontoInCanto",
+                            "payload": {
+                                "id": "198c20f7b625feb49623e659"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "Perché rileggere i Classici",
+                            "payload": {
+                                "id": "7325feca5a082b0f0cc6ff6e"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "NeverNeverLand",
+                            "payload": {
+                                "id": "ff670213360e2139b604eca3"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "Shakespeare &amp; Co",
+                            "payload": {
+                                "id": "3b37384daa5838f80f284cc1"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "AuteurStudio",
+                            "payload": {
+                                "id": "51ff58ca88649fc7c1ace81f"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "Come si diventa Umanisti",
+                            "payload": {
+                                "id": "1f65c44d6a9eb30476a8c0d4"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "L'Attimo Fuggente",
+                            "payload": {
+                                "id": "cd6870e12ccb0e62c0539ea5"
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "content": "Il Magazine L'Umanista",
+                    "payload": {
+                        "id": "c7ecbd41c82875d6be506ef4",
+                        "dir": "left"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "Il Circolo dei Cercatori di risorse artistiche",
+                    "payload": {
+                        "id": "0912ec6d6bb50fb53a609bed",
+                        "dir": "left"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "La Collana Editoriale Elettronica",
+                    "payload": {
+                        "id": "dc771330a7b9eb43045ff816",
+                        "dir": "left"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "La casa degli Umanisti",
+                    "payload": {
+                        "id": "2d4499f346c1e8a86420c9b8",
+                        "dir": "left"
+                    },
+                    "children": [
+                        {
+                            "content": "Il Sito di Roberto Rossellini",
+                            "payload": {
+                                "id": "4a86678d72e4337250a4f62d"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "Il Sito di Alberto Cirese",
+                            "payload": {
+                                "id": "64ca5402458d80be28658781"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "Il Sito di Henri Laborit",
+                            "payload": {
+                                "id": "688575b664cc9eb48f24601d"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "Il Sito di Ernst Lubitsch",
+                            "payload": {
+                                "id": "d4b77a4314662710d38d1094"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "Il Sito di Jordi Savall",
+                            "payload": {
+                                "id": "d4a555c77ac9fc05f9f29746"
+                            },
+                            "children": []
+                        },
+                        {
+                            "content": "Il Sito di James Barrie",
+                            "payload": {
+                                "id": "64f6f19010f444a39395d60a"
+                            },
+                            "children": []
+                        }
+                    ]
+                },
+                {
+                    "content": "L'Orchestra MAiC Music Academy",
+                    "payload": {
+                        "id": "3a4cbc2ed4edc9f2625af8a6",
+                        "dir": "left"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "Il Cartellone degli Spettacoli e delle Mostre",
+                    "payload": {
+                        "id": "3ed2b470d59803680a0ac663",
+                        "dir": "left"
+                    },
+                    "children": []
+                }
+            ]
+        },
+        {
+            "content": "I Contenuti",
+            "payload": {
+                "id": "5f1fd463c76dcf3a2aebf615"
+            },
+            "children": [
+                {
+                    "content": "Le riedizioni digitali dei classici in versioni autoriali",
+                    "payload": {
+                        "id": "18886d44ea87f490f68d5e72",
+                        "dir": "left"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "Le mostre multimediali",
+                    "payload": {
+                        "id": "ca8a38cb73971fa90d7e0431",
+                        "dir": "left"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "Gli Studi",
+                    "payload": {
+                        "id": "2442c8a3aa1b6df19713c820",
+                        "dir": "left"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "Le letture didattiche dei classici",
+                    "payload": {
+                        "id": "495cf78ce7eeee2f739c85fa",
+                        "dir": "left"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "GLi Studi e le Teorie scientifiche",
+                    "payload": {
+                        "id": "3e41d4d620f3956c5f99f8b5",
+                        "dir": "left"
+                    },
+                    "children": []
+                }
+            ]
+        },
+        {
+            "content": "I Progetti",
+            "payload": {
+                "id": "f2169f459b1faf11ce422205"
+            },
+            "children": [
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/favole-e-proverbi\">Favole e Proverbi: Tutta la Saggezza del Mondo</a>",
+                    "payload": {
+                        "id": "aeec5dc7ac640f8abb8c41bf",
+                        "href": "/sistemi-di-studio-reticolare/favole-e-proverbi",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/favole-e-proverbi/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/il-mondo-incantato-delle-grandi-fiabe-di-magia\">Il Mondo Incantato delle Grandi Fiabe di Magia</a>",
+                    "payload": {
+                        "id": "328f0c0ab0d08a876e6aea56",
+                        "href": "/sistemi-di-studio-reticolare/il-mondo-incantato-delle-grandi-fiabe-di-magia",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/il-mondo-incantato-delle-grandi-fiabe-di-magia/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/la-saga-di-babar\">La Saga di Babar l'Elefantino</a>",
+                    "payload": {
+                        "id": "49913df1a36e173fea94ce18",
+                        "href": "/sistemi-di-studio-reticolare/la-saga-di-babar",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/la-saga-di-babar/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/la-saga-di-peter-pan-e-le-fate\">La Saga di Peter Pan e le fate</a>",
+                    "payload": {
+                        "id": "84e81733781c7e940436de2a",
+                        "href": "/sistemi-di-studio-reticolare/la-saga-di-peter-pan-e-le-fate",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/la-saga-di-peter-pan-e-le-fate/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/le-avventure-di-alice-nel-paese-degli-ipertesti\">Le avventure di Alice nel Paese degli Ipertesti</a>",
+                    "payload": {
+                        "id": "3a1d3ad4b808ad68742b328e",
+                        "href": "/sistemi-di-studio-reticolare/le-avventure-di-alice-nel-paese-degli-ipertesti",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/le-avventure-di-alice-nel-paese-degli-ipertesti/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/pinocchio-e-le-storie-di-giocattoli\">Pinocchio e le storie di Giocattoli</a>",
+                    "payload": {
+                        "id": "96ab5f973f0142b9b82c3897",
+                        "href": "/sistemi-di-studio-reticolare/pinocchio-e-le-storie-di-giocattoli",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/pinocchio-e-le-storie-di-giocattoli/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/storie-di-natale\">Storie di Natale: Dickens, Andersen, Britten, Hoffmann</a>",
+                    "payload": {
+                        "id": "84be16e0f4cd5d529e69951c",
+                        "href": "/sistemi-di-studio-reticolare/storie-di-natale",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/storie-di-natale/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/grandi-speranze-o-il-racconto-di-formazione\">Grandi Speranze o Il racconto di formazione</a>",
+                    "payload": {
+                        "id": "7323e9049e6e4f607790e95d",
+                        "href": "/sistemi-di-studio-reticolare/grandi-speranze-o-il-racconto-di-formazione",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/grandi-speranze-o-il-racconto-di-formazione/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/cyrano-rostand-welles\">Cyrano . Rostand - Welles</a>",
+                    "payload": {
+                        "id": "cd07374a47524ffd8cecc283",
+                        "href": "/sistemi-di-studio-reticolare/cyrano-rostand-welles",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/cyrano-rostand-welles/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/wilde-lubitsch-lady-widermeres-fan\">Wilde - Lubitsch: Lady Windermere's Fan</a>",
+                    "payload": {
+                        "id": "970964840d1ad2ba86e974e0",
+                        "href": "/sistemi-di-studio-reticolare/wilde-lubitsch-lady-widermeres-fan",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/wilde-lubitsch-lady-widermeres-fan/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/ernst-lubitsch-o-larte-della-variazione\">Ernst Lubitsch e l'Arte della variazione</a>",
+                    "payload": {
+                        "id": "f8b7e2482b807837da13a60a",
+                        "href": "/sistemi-di-studio-reticolare/ernst-lubitsch-o-larte-della-variazione",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/ernst-lubitsch-o-larte-della-variazione/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/auteurstudio\">Il Segreto Ritrovato: a lezione dagli auteurs per imparare come fare arte con il cinema</a>",
+                    "payload": {
+                        "id": "d74d7618de60cc81cb704f7a",
+                        "href": "/sistemi-di-studio-reticolare/auteurstudio",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/auteurstudio/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/la-conversazione-truffaut-hitchcock\">Truffaut-Hitchcock: Il dialogo ininterrotto di due autori-studiosi, sul cinema e attraverso il cinema</a>",
+                    "payload": {
+                        "id": "1f26840397eb3e3f13d5c007",
+                        "href": "/sistemi-di-studio-reticolare/la-conversazione-truffaut-hitchcock",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/la-conversazione-truffaut-hitchcock/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/la-narrazione-multiespressiva-o-il-teatro-musicale\">La Narrazione Multiespressiva o Il Teatro Musicale</a>",
+                    "payload": {
+                        "id": "9847d08cdbf78fe7c639551f",
+                        "href": "/sistemi-di-studio-reticolare/la-narrazione-multiespressiva-o-il-teatro-musicale",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/la-narrazione-multiespressiva-o-il-teatro-musicale/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/la-tetralogia-dell-anello\">Wagner, Stassen, Rackham e L’Anello del Nibelungo</a>",
+                    "payload": {
+                        "id": "62c8250ec810544e3c0f0aab",
+                        "href": "/sistemi-di-studio-reticolare/la-tetralogia-dell-anello",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/la-tetralogia-dell-anello/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/roberto-rossellini-e-la-polienciclopedia-della-tradizione-umanistica\">Roberto Rossellini e la Polienciclopedia della Tradizione Umanistica</a>",
+                    "payload": {
+                        "id": "d917edc7faa7b89b51748d25",
+                        "href": "/sistemi-di-studio-reticolare/roberto-rossellini-e-la-polienciclopedia-della-tradizione-umanistica",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/roberto-rossellini-e-la-polienciclopedia-della-tradizione-umanistica/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "<a href=\"/sistemi-di-studio-reticolare/antropo-logica\">Antropo-Logica</a>",
+                    "payload": {
+                        "id": "06f4edfe4819f843df5269dc",
+                        "href": "/sistemi-di-studio-reticolare/antropo-logica",
+                        "dir": "left",
+                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/antropo-logica/",
+                        "status": "todo"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "Shakespeare in mind",
+                    "payload": {
+                        "id": "1c170048c60983ae65104090",
+                        "dir": "left"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "le fiabe in lettera di Beatrix Potter",
+                    "payload": {
+                        "id": "7dcb48cffd5d80e5049cc843",
+                        "dir": "left"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "Il regalo più grande o la vita è meravigliosa: Charled Dickens, Philip Van Doren Stern, Frank Capra",
+                    "payload": {
+                        "id": "dfe82ab988242404a12eda7a",
+                        "dir": "left"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "Viaggiare per raccontare, racontare per viaggiare: Antoine De Saint-Exupéry",
+                    "payload": {
+                        "id": "b1c7d8d282d9a1fd003c9714",
+                        "dir": "left"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "Barrie-Scot: la collaborazione tra scrittori ed esploratori",
+                    "payload": {
+                        "id": "c65aec9e60cc0891e8f6cdb3",
+                        "dir": "left"
+                    },
+                    "children": []
+                },
+                {
+                    "content": "La Buona ventura del Signor Bonaventura",
+                    "payload": {
+                        "id": "3b7d583ba3a2b373eb5deb2d",
+                        "dir": "left"
+                    },
+                    "children": []
+                }
+            ]
+        }
+    ]
+}

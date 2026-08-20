@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Editor della mappa</title>
+    <script type="module" crossorigin src="./assets/index-BxeLSEq2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BHHdAbEb.css">
+  </head>
+  <body>
+    <header class="toolbar">
+      <strong class="brand">Mappa</strong>
+
+      <div class="group">
+        <button id="undo" type="button" title="Annulla (Ctrl+Z)">↶</button>
+        <button id="redo" type="button" title="Ripeti (Ctrl+Shift+Z)">↷</button>
+      </div>
+
+      <div class="group">
+        <button id="add-child" type="button" title="Nuovo figlio del nodo selezionato">
+          + Figlio
+        </button>
+        <button id="add-root" type="button" title="Nuova radice">+ Radice</button>
+      </div>
+
+      <div class="group">
+        <label title="Quale mappa del sito stai modificando">Mappa
+          <select id="opt-map"></select>
+        </label>
+        <button id="map-rename" type="button" title="Rinomina questa mappa sul sito">
+          Rinomina
+        </button>
+        <button id="map-delete" type="button" title="Elimina questa mappa dal sito">
+          Elimina
+        </button>
+      </div>
+
+      <div class="group">
+        <label class="file-button" title="Apri un file JSON">
+          Apri… <input id="open" type="file" accept="application/json,.json" hidden />
+        </label>
+        <button id="reload" type="button" title="Scarta la bozza e ricarica dal file">
+          Ricarica dal file
+        </button>
+      </div>
+
+      <div class="group">
+        <button id="publish" type="button">Salva sul sito</button>
+        <button id="save-json" type="button" title="Scarica il file della mappa">
+          Scarica JSON
+        </button>
+        <button id="save-snippet" type="button" title="Scarica il blocco da incollare nel sito">
+          Snippet HTML
+        </button>
+        <button id="save-markdown" type="button">Markdown</button>
+      </div>
+
+      <div class="group options">
+        <label>Lato <select id="opt-dir">
+          <option value="right">tutti a destra</option>
+          <option value="left">tutti a sinistra</option>
+          <option value="auto">bilanciati</option>
+        </select></label>
+        <label>Livelli aperti <input id="opt-expand" type="number" min="-1" max="12" /></label>
+        <label>Largh. max <input id="opt-width" type="number" min="0" step="20" /></label>
+        <label>Spazio radici <input id="opt-roots" type="number" min="0" step="10" /></label>
+        <label title="Come si comporta la rotella del mouse sulla mappa">Rotella <select id="opt-wheel">
+          <option value="pan">sposta (⌘/Ctrl per lo zoom)</option>
+          <option value="zoom">zoom</option>
+        </select></label>
+        <button id="fit" type="button" title="Adatta la mappa alla finestra">Adatta</button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <main>
+      <section class="pane pane-outline">
+        <h2>Struttura</h2>
+        <div id="outline" class="outline" tabindex="0"></div>
+        <p class="keys">
+          Invio: nuovo fratello · Tab / Maiusc+Tab: rientra / esce · F2: rinomina ·
+          Alt+↑↓: sposta · Canc: elimina · trascina per riordinare ·
+          Collegamenti: dal pannello del nodo, poi clicca l'altro nodo (Esc annulla)
+        </p>
+      </section>
+
+      <section class="pane pane-preview">
+        <h2>Anteprima</h2>
+        <div id="preview" class="preview"></div>
+      </section>
+
+      <aside class="pane pane-inspector">
+        <h2>Nodo</h2>
+        <div id="inspector"></div>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <span id="stats"></span>
+      <span id="status" class="status"></span>
+    </footer>
+
+  </body>
+</html>

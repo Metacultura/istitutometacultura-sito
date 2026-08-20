@@ -13,32 +13,69 @@
    * its @font-face + files if self-hosted). The three tokens keep their
    * historical names (urbanist = headings/general, dmSans = menu/body,
    * instrument = serif accents) — templates reference them by these names.
-   * Currently ALL THREE point to Lora (experiment, 2026-07-19).
-   * Also available in fonts.css: "PT Serif".
+   * Currently ALL THREE point to Libre Baskerville (experiment, 2026-07-19).
+   * Also available in fonts.css: "Lora", "PT Serif".
    * Vendor originals: "Urbanist" / "DM Sans" / "Instrument Serif". */
-  --font-urbanist: "Lora", "Urbanist", sans-serif;
-  --font-dmSans: "Lora", "DM Sans", sans-serif;
-  --font-instrument: "Lora", "Instrument Serif", serif;
+  --font-urbanist: "Libre Baskerville", "Urbanist", sans-serif;
+  --font-dmSans: "Libre Baskerville", "DM Sans", sans-serif;
+  --font-instrument: "Libre Baskerville", "Instrument Serif", serif;
+  /* Baskerville Display PT (ParaType) — the hero headline face. Self-hosted
+   * like every other family here (@font-face in fonts.css, files in
+   * public/assets/fonts/) under a purchased web licence. One cut only,
+   * 400 roman, so do not ask this family for bold or italic — it would be
+   * synthesised. Libre Baskerville is the fallback. */
+  --font-baskerville: "Baskerville Display PT", "Libre Baskerville", Baskerville, serif;
 
-  /* Brand palette */
-  --color-primary: #ffffff;      /* indigo — buttons, links, accents */
-  --color-secondary: #0e1422;    /* near-black navy — page background */
-  --color-tertiary: #a78bfa;     /* light violet — highlights */
-  --color-lineColor: #2d3a57;    /* borders / separators */
-  --color-offWhite: #fbfbfb;     /* body text on dark */
-  --color-platinum: #e3e3e3;     /* muted text */
-  --color-charcoalBlue: #222938; /* card surfaces */
-  --color-slateBlue: #7d76ff;    /* gradients, scrollbar */
-  --color-royalBlue: #2f27b1;    /* gradients */
-  --color-blue: #131732;         /* deep section background */
+  /* Brand palette — drawn from the home-v1 hero fresco
+   * (assets/img/home/lorenzodemedici.avif): lime-plaster whites, Medici
+   * terracotta, warm umber. Terracotta is the accent family throughout.
+   * NOTE: the token NAMES are the vendor's and no longer describe the values
+   * (nothing here is blue or violet). Names are referenced by templates and
+   * component CSS, so they stay. Always read the value, never the name.
+   * Every text pairing below is >= WCAG AA 4.5:1 (checked 2026-08-04). */
+  --color-primary: #8a4a32; /* terracotta — links, prose links (5.99:1 on bg) */
+  --color-secondary: #f4f1ea; /* lime-plaster warm white — page background */
+  --color-tertiary: #7a3f2a; /* deep terracotta — badge text/border,
+                              * blockquotes, scrollbar thumb (7.24:1 on bg) */
+  --color-lineColor: #e2d5cb; /* warm hairline — section rules, scrollbar track */
+  --color-offWhite: #2c2823; /* deep umber — body text (12.97:1 on bg) */
+  --color-platinum: #cfc8b8; /* warm stone — desktop menu text on the dark bar */
+  --color-charcoalBlue: #f1e4dc; /* blush plaster — badge background only */
+  /* Button gradient, lightened 2026-08-13 (+6% HSL lightness on both stops).
+   * The light stop is the accessibility floor for every solid button on the
+   * site: its white 14px label needs 4.5:1, and at 4.82:1 this is close to it.
+   * Going another +2% lands on 4.44:1 and fails AA — lighten further only by
+   * darkening the label or enlarging it to 18.66px+ (large-text 3:1). */
+  --color-slateBlue: #ad5c36; /* button gradient, light stop (white 4.82:1) */
+  --color-royalBlue: #85442a; /* button gradient, dark stop (white 7.35:1) */
+  --color-blue: #3a2c25; /* deep umber — active integration button (white 13.4:1) */
+  /* Navbar surface — the sticky bar AND the expanded mobile menu panel share
+   * it, so they always match. Rendered at 80% + backdrop blur. */
+  --color-navbarBackground: #332f29; /* warm umber, not neutral grey, so the bar
+                                      * sits inside the fresco's range */
+  /* Hero backdrop — sits UNDER the home-v1 fresco (.hero-bg-under-header), so
+   * the section reads dark before/while the image loads and wherever the image
+   * cannot cover. Scoped to that one section, never to <body>. Darker than the
+   * navbar bar so the 80%-alpha bar still separates from it. */
+  --color-heroBackground: #241f1b; /* deepest umber of the fresco's shadows */
 
   /* Breakpoints — the vendor compiled ALL breakpoints as px (not Tailwind's
-   * rem defaults) and deliberately shifted md/lg by 1px from the defaults
-   * (768/1024). Do not "fix" these: every responsive utility in the templates
-   * was designed against exactly these values. */
+   * rem defaults) and shifted md by 1px from the default (768). Do not "fix"
+   * sm/md/xl/2xl: the vendor's responsive utilities were designed against
+   * exactly these values, and they are still hardcoded as literal px in the
+   * hand-written media queries of base/components/sections.css.
+   * `lg` is the exception: the vendor's 1025px went to 1200px on 2026-08-04 and
+   * settled at **1100px** on 2026-08-16 (the user's call, and final). Every lg
+   * media query in those files now reads `theme(--breakpoint-lg)`, so this line
+   * is genuinely the only place. It also drives the desktop/mobile navbar split
+   * — the hamburger, the mobile menu panel and the desktop nav all flip here,
+   * which is what makes the value a FIT constraint and not just a taste one:
+   * 1100px is the narrowest width where logo + menu + button still sit in the
+   * bar (~35px of gap each side; at 1025px they overflow by ~3px). If the menu
+   * gains items or longer labels, re-measure before assuming this still fits. */
   --breakpoint-sm: 640px;
   --breakpoint-md: 769px;
-  --breakpoint-lg: 1025px;
+  --breakpoint-lg: 1100px;
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
 }

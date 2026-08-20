@@ -1,147 +1,220 @@
 {% extends 'Base/base.html.twig' %}
 
 {% block content %}
+  {% include 'Base/navbar.html.twig' %}
 
-{% include 'Base/navbar.html.twig' %}
-
-
-<div id="smooth-wrapper">
+  <div id="smooth-wrapper">
     <div id="smooth-content">
-        <div class="header-innerHeight">
-            <div class="container">
-                <div class="border-container"></div>
-            </div>
+      <div class="header-innerHeight">
+        <div class="container">
+          <div class="border-container"></div>
         </div>
-        <!-- Banner Area Start -->
-        <section class="section-bottom-border relative z-1 bg-secondary">
-            <div class="container">
-                <div class="border-container section-spacing-lg" data-sttr-wrapper>
-                <div class="max-w-[600px] w-full mx-auto text-center">
-                        <h1 class="text-3xl md:text-[40px] lg:text-5xl xl:text-6xl font-semibold text-offWhite mb-4 sm:mb-5 lg:mb-6 !leading-tight gradient-text" data-sttr-card>
-                            {% if article.title is not empty %}
-                                {{ article.title }}
-                            {% else %}
-                                How AI Is Transforming the Future of Work
-                            {% endif %}
-                        </h1>
-                        <p class="mt-4 sm:mt-5" data-sttr-card>Artificial Intelligence is no longer just a concept — it's a revolution changing how we work, create, and connect. From automation to decision-making, AI is shaping a smarter, faster, and more efficient world.</p>
-                        <div data-sttr-card>
-                            <div class="flex items-center justify-center gap-4 mt-8">
-                                <img src="{{ asset('assets/img/about/team-01.jpg') }}" alt="client image" class="w-11.5 h-11.5 rounded-full object-cover">
-                                <div class="text-left">
-                                    <h4 class="text-base font-medium text-offWhite">Marvin McKinney</h4>
-                                    <p class="text-sm text-offWhite/80">Content Writer</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                    </div>
-                    <div class="mt-10 md:mt-16 lg:mt-20" data-sttr-card>
-                        <img src="{{ asset(article.img is not empty ? article.img : 'assets/img/blog/blog-details.jpg') }}" alt="blog details image" class="rounded-20 w-full">
-                    </div>
-                    <div class="max-w-[793px] mx-auto mt-10 md:mt-16 lg:mt-20">
-                        <article class="article-content">
-                            <h1>Heading 1</h1>
-                            <h2>Heading 2</h2>
-                            <h3>Heading 3</h3>
-                            <h4>Heading 4</h4>
-                            <h5>Heading 5</h5>
-                            <h6>Heading 6</h6>
-                            <p>Quality Construction: The Backbone of Longevity High-quality construction ensures that buildings are not only visually appealing but also durable and safe for occupants. By prioritizing craftsmanship and using premium materials, construction companies can create structures that stand the test of time. This approach minimizes future maintenance costs and enhances property value. </p>
-                            <p><b>Unordered List</b></p>
-                            <ul>
-                                <li>Time Efficiency: Automate repetitive processes and focus on strategy.</li>
-                                <li>Accuracy: Minimize human error through data-driven decisions.</li>
-                                <li>Scalability: Manage large workloads without sacrificing quality.</li>
-                                <li>Innovation: Free your team to think creatively and explore new ideas.</li>
-                                <li>Personalization: Deliver tailored solutions for every client or user.</li>
-                            </ul>
-                            <p><b>Ordered List</b></p>
-                            <ol>
-                                <li>Time Efficiency: Automate repetitive processes and focus on strategy.</li>
-                                <li>Accuracy: Minimize human error through data-driven decisions.</li>
-                                <li>Scalability: Manage large workloads without sacrificing quality.</li>
-                                <li>Innovation: Free your team to think creatively and explore new ideas.</li>
-                                <li>Personalization: Deliver <strong>tailored solutions</strong> for every client or user.</li>
-                            </ol>
-                            <p>H<sub>2</sub>0</p>
-                            <p>A<sup>2</sup>B<sup>2</sup></p>
-                            <figure>
-                                <a data-fslightbox="gallery" href="{{ asset('assets/img/blog/blog-details.jpg') }}">
-                                    <img src="{{ asset('assets/img/blog/blog-details.jpg') }}" alt="blog details">
-                                </a>
-                                <figcaption>Full Width Image</figcaption>
-                            </figure>
-                            <blockquote>Green building practices not only reduce environmental impact but also contribute to healthier living spaces. Green building practices not only reduce environmental impact but also contribute to healthier</blockquote>
-                             <a data-fslightbox="gallery" href="{{ asset('assets/img/home/about.mp4') }}">
-                                <video 
-                                    src="{{ asset('assets/img/home/about.mp4') }}" 
-                                    autoplay
-                                    loop
-                                    muted
-                                    playsinline>
-                                </video>
-                            </a>
-<pre>
-<code>
-
-const homeBtn = document.querySelector(&quot;.scroll-to-home&quot;);
-homeBtn.addEventListener(&quot;click&quot;, (e) =&gt; {
-  e.preventDefault();
-  const target = document.querySelector(&quot;#home&quot;);
-
-  if (window.ScrollSmoother) {
-    const smoother = ScrollSmoother.get();
-    smoother.scrollTo(target, true, &quot;top top&quot;);
-  } else {
-    target.scrollIntoView({ behavior: &quot;smooth&quot; });
-  }
-});
-
-</code>
-</pre>
-
-                            <figure>
-                                <a data-fslightbox="gallery" href="{{ asset('assets/img/about/banner-thumb.jpg') }}">
-                                    <img src="{{ asset('assets/img/about/banner-thumb.jpg') }}" alt="thumbnial">
-                                </a>
-                                <figcaption>Full Width Image</figcaption>
-                            </figure>
-                        </article>
-                    </div>
-                </div>
+      </div>
+      <!-- Banner Area Start -->
+      <section class="section-bottom-border relative z-1 bg-secondary">
+        <div class="container">
+          <div class="border-container section-spacing-lg" data-sttr-wrapper>
+            <div class="max-w-[1080px] w-full mx-auto">
+              <h2>
+                {% if article.title is not empty %}
+                  {{ article.title }}
+                {% else %}
+                  <em>Cyrano De Bergerac</em>. Del Prestigio e del Prestigiatore
+                {% endif %}
+              </h2>
             </div>
-        </section>
-        <!-- Banner Area End -->
+            <div class="max-w-[1080px] mx-auto mt-10">
+              <article class="article-content">
+                <p class="p1" style="text-align: justify;">
+                  <img
+                    class="borderimg alignleft wp-image-2780"
+                    src="https://istitutometacultura.org/wp-content/uploads/2023/01/2cd7c1a5cad51e62d3dc310e75822e8a.jpg"
+                    alt=""
+                    width="320"
+                    height="445"
+                  />L’interesse per la realizzazione di questo Sistema è nato
+                  anzitutto scoprendo, negli anni, quanti racconti artistici
+                  debbano il loro successo all’implicita riscrittura del
+                  racconto di Edmond Rostand dedicato alle gesta del
+                  poeta-spadaccino Cyrano De Bergerac.
+                </p>
+                <p class="p1" style="text-align: justify;">
+                  Il grande Ernst Lubitsch ad esempio ha creato due varianti
+                  cinematografiche - l’una in forma di<span
+                    class="Apple-converted-space"
+                  >
 
-        <!-- Related Blog Start -->
-        <section class="section-bottom-border relative z-1">
-            <div class="container">
-                <div class="border-container section-spacing-lg" data-sttr-wrapper>
-                    <div class="text-center mb-8 sm:mb-10 md::mb-12 md:mb-[60px]" data-sttr-card> 
-                        <h2 class="gradient-text text-3xl md:text-4xl lg:text-5xl xl:text-[51px] font-semibold -tracking-[0.4px] !leading-tight">Related Blog</h2>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  </span>commedia e l’altra in forma di tragedia - per
+                  sviluppare due aspetti altrettanto interessanti da lui<img
+                    class="borderimgdx alignright wp-image-2781"
+                    src="https://istitutometacultura.org/wp-content/uploads/2023/01/Edmond-Rostand-Cyrano-de-Bergerac-Acte-III-Scene-10-1.jpg"
+                    alt=""
+                    width="365"
+                    height="493"
+                  /> identificati nel modello archetipico creato da Rostand, che da
+                  allora, infatti, è stato capace di ispirare tanto commedie umoristiche
+                  quanto tragedie romantiche.
+                </p>
+                <p class="p1" style="text-align: justify;">
+                  Sono così tanti i capolavori narrativi che condividono ampie
+                  parti del loro progetto con questo archetipo dal perfetto
+                  meccanismo ad orologeria, così tanti da richiedere una
+                  esplorazione e insieme un’investigazione che solo un Sistema
+                  di Studio Reticolare può offrire ai lettori e agli allievi che
+                  vogliano apprendere i preziosi insegnamenti autoriali raccolti
+                  e sviluppati dai più grandi maestri della narrazione artistica
+                  eredi di questo straordinario drammaturgo.
+                </p>
+                <p class="p1" style="text-align: justify;">
+                  Il Sistema è stato pensato anche come complemento di uno
+                  spettacolo e come racconto drammatizzato esso stesso, come un
+                  oratorio a più voci narranti, per far sì che il fruitore possa
+                  scoprire i punti di vista altrettanto sviluppati dei
+                  protagonisti del racconto, e seguire le storie che vi si
+                  intrecciano anche al di là di quelle esplicitamente sviluppate
+                  dalla narrazione di Rostand.
+                </p>
+                <p class="p1" style="text-align: justify;">
+                  <img
+                    class="borderimg alignleft wp-image-2782"
+                    src="https://istitutometacultura.org/wp-content/uploads/2023/01/images-7-topaz-enhance-faceai-e1673339345135.jpeg"
+                    alt=""
+                    width="255"
+                    height="405"
+                  />Inoltre, per esplicitare il labirinto narrativo creato da
+                  Rostand e farne oggetto sia di una narrazione che di uno
+                  studio in forma<span class="Apple-converted-space"></span>poliprospettica,
+                  abbiamo voluto moltiplicare il ruolo di personaggio-autore che
+                  Rostand ha assegnato al suo doppio sulla scena (Cyrano).
+                </p>
+                <p class="p1" style="text-align: justify;">
+                  Abbiamo deciso di mettere in scena anche Edmond Rostand, come
+                  personaggio cantastorie, per<span
+                    class="Apple-converted-space"
+                  >
 
-                        <!-- templates/Base/All-Pages/blog-details/related-blog.html.twig -->
-                        {% include 'Base/All-Pages/blog-details/related-blog.html.twig' %}
+                  </span>esplicitare le strategie da lui suggerite a <img
+                    class="borderimgdx alignright wp-image-2783"
+                    src="https://istitutometacultura.org/wp-content/uploads/2023/01/cyrano-de-bergerac-when-his-nose-mary-evans-picture-library-e1673339473224.jpg"
+                    alt=""
+                    width="273"
+                    height="424"
+                  />Cyrano proprio come quest’ultimo suggerisce le sue al suo
+                  «attore» Cristiano.
+                </p>
+                <p class="p1" style="text-align: justify;">
+                  A queste ragioni, già più che sufficienti per mettere in
+                  cantiere un Sistema dedicato al racconto di Rostand e rivolto
+                  a differenti tipi di utenti (gli appassionati estimatori, gli
+                  educatori, gli autori iscritti alla nostra Scuola di
+                  Narrazione Artistica) se ne è aggiunta una ulteriore e non
+                  meno importante, dovuta al nostro ritrovamento di una
+                  sceneggiatura di Orson Welles<span
+                    class="Apple-converted-space"
+                  >
 
-                    </div>
-                </div>
+                  </span>ritenuta mai scritta o dispersa.
+                </p>
+                <p class="p1" style="text-align: justify;">
+                  Lo script di Welles, elaborato insieme al commediografo Ben
+                  Hecht, si è rivelato un oggetto ideale per espandere e al
+                  contempo illuminare il labirinto narrativo creato da Rostand.
+                </p>
+                <p class="p1" style="text-align: justify;">
+                  Il progetto di Orson Welles ha trovato, nel Sistema, uno
+                  sviluppo in forma di «racconto filosofico», la forma narrativa
+                  più amata da Orson Welles. Anche grazie ad esso abbiamo potuto
+                  distinguere diversi livelli di narrazione, rappresentarli e
+                  studiarli in relazione al progetto di Rostand e a quello di
+                  Welles: dalla narrazione drammatizzata e dialogata a quella in
+                  forma di lungo monologo sulla rappresentazione implicita ed
+                  esplicita del recitare per vivere o del vivere per recitare.
+                </p>
+                <p class="p1" style="text-align: justify;">
+                  <img
+                    class="borderimg alignleft wp-image-2784"
+                    src="https://istitutometacultura.org/wp-content/uploads/2023/01/aeff1749d60404cafecb0adb476aa561.jpg"
+                    alt=""
+                    width="441"
+                    height="250"
+                  />Il Sistema, assumendo a oggetto di studio le strategie
+                  narrative implicite nel racconto - quelle elaborate dai
+                  personaggi e quelle elaborate dell’autore - offre una serie di
+                  lezioni esplicite di narrazione e messa in scena sotto la
+                  guida di un grande drammaturgo e di tutti quegli autori e
+                  interpreti che, a partire da Welles, hanno creato implicite o
+                  esplicite variazioni sul tema e messe in scena per dare una
+                  degna<span class="Apple-converted-space"></span>attuazione del
+                  suo progetto e per sviluppare nuovi progetti a partire dalle
+                  innumerevoli possibilità del modello logico soggiacente.
+                </p>
+                <p class="p1" style="text-align: justify;">
+                  <img
+                    class="borderimgdx alignright wp-image-2785"
+                    src="https://istitutometacultura.org/wp-content/uploads/2023/01/4ea47ca40b60d38d071c557f809f40d7.jpg"
+                    alt=""
+                    width="282"
+                    height="420"
+                  />Gli stereotipi del racconto di genere - del raconto
+                  epistolare, del racconto di travestimento, del triangolo
+                  amoroso - non bastano a spiegare la complessità della
+                  struttura di questo racconto. Anche solo per comprenderlo, e
+                  poi eventualmente per recitarlo o riraccontarlo, esso richiede
+                  una complessità di prospettive di studio, pari a quelle
+                  assunte dall’autore che l’ha creato e da coloro che l’hanno
+                  studiato e poi messo in scena con soluzioni adeguate.
+                </p>
+                <p class="p1" style="text-align: justify;">
+                  Non basta svelare le strategie solo apparentemente esplicite
+                  del poeta spadaccino. Lo<span class="Apple-converted-space">
+
+                  </span>stesso Welles ha sviluppato un progetto per per poter
+                  scoprire e poi spiegare <img
+                    class="borderimg alignleft wp-image-2786"
+                    src="https://istitutometacultura.org/wp-content/uploads/2023/01/constant.jpg"
+                    alt=""
+                    width="298"
+                    height="371"
+                  />quello che non è immediatamente percepibile.
+                </p>
+                <p class="p1" style="text-align: justify;">
+                  Ad esempio, ciò che rende questo testo un parente prossimo -
+                  ma ben celato - dell’<em>Amleto</em> di Shakespeare, può rivelarlo
+                  solo uno studio sistematico e reticolare; uno studio<span
+                    class="Apple-converted-space"
+                  >
+
+                  </span>che faccia emergere lo scambio di ruoli e le
+                  trasformazioni continue che rendono i personaggi non dei
+                  semplici attori o autori sulla scena, ma dei protagonisti di
+                  una partita che cambiano e scambiano strategie sotto gli occhi
+                  miopi del lettore.
+                </p>
+                <p class="p1" style="text-align: justify;">
+                  Grazie alla possibilità di rileggere e riraccontare e poi
+                  studiare la pièce dal punto di vista dei diversi personaggi
+                  coinvolti nel racconto, il fruitore del Sistema può osservare
+                  come ciascuno di essi passi in perfetta continuità dal vivere
+                  passioni al fingere di viverle, mentendo a se stesso, ai suoi
+                  interlocutori e agli spettatori, e finendo per adottare i
+                  ruoli che pensava solo di rappresentare, temporaneamente,
+                  sulla scena della vita.
+                </p>
+              </article>
             </div>
-        </section>
-        <!-- Related Blog End -->
-        
-        <!-- Footer -->
-        {% include 'Base/footer.html.twig' %}
+          </div>
+        </div>
+      </section>
+      <!-- Banner Area End -->
 
+      <!-- Footer -->
+      {% include 'Base/footer.html.twig' %}
     </div>
-</div>
+  </div>
 
-<!-- templates/Base/Home/index/scrollTop.html.twig -->
-{% include 'Base/Home/index/scrollTop.html.twig' %}
+  <!-- templates/Base/Home/index/scrollTop.html.twig -->
+  {% include 'Base/Home/index/scrollTop.html.twig' %}
 
-<!-- templates/Base/Home/index/symbol.html.twig -->
-{% include 'Base/Home/index/symbol.html.twig' %}
-    
+  <!-- templates/Base/Home/index/symbol.html.twig -->
+  {% include 'Base/Home/index/symbol.html.twig' %}
 {% endblock %}

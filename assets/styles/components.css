@@ -12,7 +12,7 @@
   @media (width >= 769px) {
     padding-inline: calc(var(--spacing) * 6);
   }
-  @media (width >= 1025px) {
+  @media (width >= theme(--breakpoint-lg)) {
     padding-inline: calc(var(--spacing) * 12);
   }
   @media (width >= 1280px) {
@@ -32,12 +32,33 @@
   will-change: transform;
 }
 .button-primary {
-  background: linear-gradient(to bottom, #7D76FF 0%, #2F27B1 51%, #7D76FF 100%);
+  background: linear-gradient(
+    to bottom,
+    var(--color-slateBlue) 0%,
+    var(--color-royalBlue) 51%,
+    var(--color-slateBlue) 100%
+  );
   background-size: auto 200%;
-  transition: all .4s ease-in-out;
+  transition: all 0.4s ease-in-out;
   &:hover {
     background-position: bottom right;
   }
+}
+/* Navbar "Accedi all’Accademia" only: the same button, a little translucent, so
+   the blurred navbar surface reads through it instead of sitting on it as a
+   solid slab. Scoped to .header-area on purpose — .button-primary is used in
+   eight other places (about, newsletter, workflow, contact, blog, error,
+   index-2) where it must stay opaque. Covers both copies: the desktop one in
+   .header-actions and the mobile one inside the menu list.
+   Only background-IMAGE is restated, so the base rule's `background-size: auto
+   200%` and its hover background-position shift still drive the hover. */
+.header-area .button-primary {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-slateBlue) 80%, transparent) 0%,
+    color-mix(in srgb, var(--color-royalBlue) 80%, transparent) 51%,
+    color-mix(in srgb, var(--color-slateBlue) 80%, transparent) 100%
+  );
 }
 .button-secondary {
   display: none;
@@ -58,10 +79,12 @@
   --tw-font-weight: var(--font-weight-medium);
   font-weight: var(--font-weight-medium);
   color: var(--color-secondary);
-  box-shadow: 3px 4px 5.3px 0px #0000002e inset, -3px -4px 5.3px 0px #00000026 inset;
+  box-shadow:
+    3px 4px 5.3px 0px #0000002e inset,
+    -3px -4px 5.3px 0px #00000026 inset;
   background: linear-gradient(to bottom, #fbfbfb 0%, #e3e3e3 51%, #fbfbfb 100%);
   background-size: auto 200%;
-  transition: all .4s ease-in-out;
+  transition: all 0.4s ease-in-out;
   &:hover {
     background-position: bottom right;
   }
@@ -81,23 +104,199 @@
   line-height: var(--leading-normal);
   --tw-font-weight: var(--font-weight-medium);
   font-weight: var(--font-weight-medium);
-  --tw-tracking: -.1px;
-  letter-spacing: -.1px;
+  --tw-tracking: -0.1px;
+  letter-spacing: -0.1px;
   color: var(--color-tertiary);
 }
+/* Menu motion, one source of truth. The mobile panel's reveal, the background
+   surface behind it and the submenu accordions all share the easing, so they
+   read as a single movement. easeInOutCubic — a far more pronounced S-curve
+   than the CSS `ease-in-out` keyword, which barely eases out.
+
+   ONE duration for everything, on purpose. An earlier attempt (2026-08-16) gave
+   the accordion and the blurred surface deliberately unequal durations so the
+   surface would always outrun what it has to cover; it never fully worked — the
+   two transitions are committed in different frames, so any ordering still left
+   a trail at one end — and it made the menu feel sluggish. The containment is
+   now GEOMETRIC instead: .header-area is a single clipped box that IS the
+   surface (see its rule below), so the panel cannot paint outside it whatever
+   the frames do. That removed the reason for the extra durations.
+   KEEP IN SYNC: PANEL_MS in main.js must equal the duration in ms. */
+:root {
+  --menu-anim-duration: 0.35s;
+  --menu-anim-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+/* Top-side vignette behind the navbar: darkest at the very top, fully faded by
+   the navbar's bottom edge. It slides in with the menu (animated together with
+   .header-wrapper in main.js).
+   Deliberately hardcoded BLACK, not a palette token — this is a shadow, so it
+   must stay dark no matter what the site colors become. Height is capped at the
+   navbar height so nothing leaks out below the bar once it turns sticky. */
+.header-shadow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height, 80px);
+  pointer-events: none;
+}
+/* The gradient sits on an inner layer on purpose: main.js animates the wrapper
+   (inline opacity/y/blur), so state-driven fades need their own element rather
+   than fighting GSAP's inline style. */
+.header-shadow-inner {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.4s ease-in-out;
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.75) 0%,
+    rgb(0 0 0 / 0.45) 45%,
+    rgb(0 0 0 / 0.15) 75%,
+    transparent 100%
+  );
+}
+/* Once the bar has its own background — sticky, or mobile menu expanded — the
+   vignette has nothing left to do, so it fades out. */
+.header-area.sticky-header .header-shadow-inner,
+body.menu-overlay .header-shadow-inner {
+  opacity: 0;
+}
+/* THE mobile menu containment rule (2026-08-16). The bar and the expanded panel
+   are ONE box: .header-area is given the combined height and clips to it, so the
+   panel — absolutely positioned at top:100% inside it — physically cannot be
+   drawn outside the blurred surface. This replaced a scheme that tried to keep
+   the surface ahead of the accordion with staggered durations; that could not
+   work, because the two transitions are committed in different frames, so
+   whichever end you fixed, the other end trailed.
+   Consequences to keep in mind:
+   * `< lg` ONLY. On desktop the dropdowns hang below the bar and `overflow:
+     hidden` here would cut every one of them off.
+   * --header-height must NOT be measured from this element any more — its
+     offsetHeight now includes the open menu. main.js measures .header-wrapper
+     instead; a resize with the menu open used to be enough to poison it.
+   * The height still needs its transition gated to the animation window
+     (--menu-surface-duration is 0s at rest) so the ResizeObserver's corrections
+     stay instant instead of animating. */
+@media (width < theme(--breakpoint-lg)) {
+  .header-area {
+    /* Height is set at ALL times, not only while the menu is open: a transition
+       cannot interpolate from `auto` to a length, so a box that only gets its
+       height with the menu class would snap open instead of animating. With the
+       menu closed --menu-height is 0, so this just restates the bar's own
+       height. */
+    height: calc(var(--header-height, 80px) + var(--menu-height, 0px));
+    transition: height var(--menu-surface-duration, 0s) var(--menu-anim-ease);
+  }
+  /* The clip itself, however, is ONLY on while the menu is open or animating.
+     At rest it must be off: the entrance timeline parks .header-wrapper at
+     y:-100 and slides it down (main.js §3.1), and a permanent `overflow: hidden`
+     here cropped the navbar off during that. `menu-overlay` covers open and
+     opening, `menu-animating` covers the closing window after `menu-overlay` is
+     already gone; `overflow` does not animate, so toggling it costs nothing. */
+  body.menu-overlay .header-area,
+  body.menu-animating .header-area {
+    overflow: hidden;
+  }
+}
 .header-area {
+  /* The sticky bar's background lives on its own layer so it can crossfade in
+     AND out: opacity interpolates cleanly, whereas background-color +
+     backdrop-filter toggled by a class would pop in instantly. */
+  &::before {
+    content: "";
+    position: absolute;
+    /* ONE blurred surface for the bar and the expanded mobile panel together.
+       Two separate backdrop-filter layers each blur their own backdrop, so they
+       never blend and leave a seam even in the same colour — hence the panel
+       has no background of its own.
+       `inset: 0`, NOT its own height (changed 2026-08-16): the surface is now
+       simply the whole .header-area box, which is what grows by --menu-height
+       and clips the panel. Sizing this layer separately is what allowed the two
+       to disagree for a frame and let submenu items paint outside the bar. */
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity 0.4s ease-in-out,
+      box-shadow 0.4s ease-in-out;
+    background-color: color-mix(
+      in oklab,
+      var(--color-navbarBackground) 80%,
+      transparent
+    );
+    box-shadow:
+      0 4px 6px -1px rgb(0 0 0 / 0.1),
+      0 2px 4px -2px rgb(0 0 0 / 0.1);
+    -webkit-backdrop-filter: blur(var(--blur-md));
+    backdrop-filter: blur(var(--blur-md));
+  }
   &.sticky-header {
     pointer-events: visible !important;
     z-index: 99999;
-    background-color: color-mix(in srgb, #0e1422 80%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-secondary) 80%, transparent);
+    &::before {
+      opacity: 1;
     }
-    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-    --tw-backdrop-blur: blur(var(--blur-md));
-    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
-    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+}
+/* The menu must never shrink or wrap once it is the desktop row (below `lg` it
+   is absolutely positioned and takes no part in this row). The two sides give
+   way instead. */
+@media (width >= theme(--breakpoint-lg)) {
+  .header-wrapper > .main-menu {
+    flex: 0 0 auto;
+  }
+}
+/* Wide desktop only: keep the menu on the bar's centre line no matter how wide
+   the logo or the right-hand actions are. `justify-between` alone can't do that
+   — it only distributes leftover space, so the middle lands off-centre as soon
+   as the two sides differ. Giving both sides an equal share (flex-basis 0,
+   grow 1) makes them mirror each other, so the middle is always centred.
+   No `min-width: 0`: the sides must not shrink below their content (preflight
+   gives images `max-width: 100%`, so the logo would scale down). If a side ever
+   outgrows half the free space, centring degrades instead of breaking.
+
+   `xl`, NOT `lg` (moved 2026-08-16): centring is not free — it makes each side
+   pay half the free space, so the WIDER side loses. The logo SVG is 280px and
+   the "Accedi ai Servizi" button ~162px, so the logo side eats that 118px
+   difference. Measured logo->menu gap when centred (menu block = 492px: four
+   items, all four with chevrons, 24px gaps): 50px at 1280, 26px at 1200, −24px
+   at 1100. Below `xl` the row therefore falls back to the vendor's stock
+   `justify-between` on .header-wrapper, which splits the free space evenly and
+   gives ~35px each side at 1100 (= `lg`, the narrowest this row ever renders).
+   If the logo, the button or the menu copy changes width materially, re-check
+   where this boundary belongs — it is a fit threshold, not a design
+   breakpoint. */
+@media (width >= theme(--breakpoint-xl)) {
+  .header-wrapper {
+    > .logo,
+    > .header-actions {
+      flex: 1 1 0;
+    }
+    > .header-actions {
+      justify-content: flex-end;
+    }
+  }
+}
+/* Mobile: expanding the hamburger must give the BAR itself the same blurred
+   surface as the panel below it, whether or not the page is sticky. */
+body.menu-overlay .header-area::before {
+  opacity: 1;
+}
+/* Set only for the duration of one menu/submenu animation — see the ::before
+   comment. Outside that window the surface tracks its target instantly.
+   Growing is the fast one so the surface is never behind the accordion it has
+   to cover; shrinking matches the accordion so it is never ahead of it. main.js
+   picks the direction (setMenuHeight) before each animation window. */
+body.menu-animating {
+  --menu-surface-duration: var(--menu-anim-duration);
+}
+/* …and its drop shadow has to go, or it draws a seam right where the panel
+   unfolds. Faded via alpha rather than `none` so it interpolates. */
+@media (width < theme(--breakpoint-lg)) {
+  body.menu-overlay .header-area::before {
+    box-shadow:
+      0 4px 6px -1px rgb(0 0 0 / 0),
+      0 2px 4px -2px rgb(0 0 0 / 0);
   }
 }
 .menuToggle {
@@ -110,13 +309,15 @@
   @media (width >= 640px) {
     margin-left: calc(var(--spacing) * -3);
   }
-  @media (width >= 1025px) {
+  @media (width >= theme(--breakpoint-lg)) {
     display: none;
   }
   .line {
     fill: none;
     stroke-width: 4;
-    transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1), stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+      stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
+      stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
   }
   .line1 {
     stroke-dasharray: 60 207;
@@ -142,17 +343,30 @@
     }
   }
 }
-@media screen and (min-width: 1024px) {
+@media (width >= theme(--breakpoint-lg)) {
   .main-menu {
     > ul {
       display: flex;
       align-items: center;
-      @media (width >= 1025px) {
-        gap: calc(var(--spacing) * 6);
-      }
+      /* The vendor's 24px. Careful enlarging it: this gap is spent from the
+         same budget as the logo's breathing room. Four items = three gaps, so
+         every +1px here costs 3px of menu width and ~1.5px of the logo→menu gap
+         at `lg` (1100px), where the row is tightest — 24px gives 35px there,
+         28px would give 29px, 36px only 17px.
+         (The vendor nested a second `>= lg` query here, identical to the one
+         this block already sits in; dropped as a no-op.) */
+      gap: calc(var(--spacing) * 6);
       > li {
         padding-block: 25px;
-        > button, > a {
+        /* Desktop only (>= `lg`): slightly more headroom above the menu items
+           than below. Tablet/mobile keep the vendor's 25px — and below `lg` the
+           mobile block's own `ul li` padding wins anyway. */
+        @media (width >= theme(--breakpoint-lg)) {
+          padding-top: 26px;
+          padding-bottom: 24px;
+        }
+        > button,
+        > a {
           display: flex;
           align-items: center;
           gap: calc(var(--spacing) * 2);
@@ -164,11 +378,20 @@
           font-weight: var(--font-weight-normal);
           color: color-mix(in srgb, #fbfbfb 80%, transparent);
           @supports (color: color-mix(in lab, red, red)) {
-            color: color-mix(in oklab, var(--color-offWhite) 80%, transparent);
+            color: var(--color-platinum);
           }
-          transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
-          transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-          transition-duration: var(--tw-duration, var(--default-transition-duration));
+          transition-property:
+            color, background-color, border-color, outline-color,
+            text-decoration-color, fill, stroke, --tw-gradient-from,
+            --tw-gradient-via, --tw-gradient-to;
+          transition-timing-function: var(
+            --tw-ease,
+            var(--default-transition-timing-function)
+          );
+          transition-duration: var(
+            --tw-duration,
+            var(--default-transition-duration)
+          );
           --tw-duration: 300ms;
           transition-duration: 300ms;
           svg {
@@ -184,18 +407,54 @@
           z-index: 9999;
           display: flex !important;
           height: fit-content !important;
-          width: calc(var(--spacing) * 32);
+          /* Was a flat 128px (spacing × 32), sized for the vendor's one-word
+             English demo items; every real Italian label wrapped
+             ("Amministrazione trasparente" took three lines). Content-driven
+             instead of a per-menu magic number: `max-content` is the widest
+             item on ONE line, floored at 120px so a two-item menu still reads
+             as a panel, capped at 260px so the panel can't get gangly.
+             Item widths in "Chi siamo" (text + 10px item padding + 10px panel
+             padding, per side, at 14px Libre Baskerville): the longest,
+             "Amministrazione trasparente", needs 251px — under the cap, so the
+             menu resolves to 251px and NOTHING wraps. The cap was briefly 220px
+             precisely to force that one label onto two lines; a no-wrap panel
+             is the later, deliberate choice. If you want the wrap back, the cap
+             has to go below 251, not merely near it.
+             The cap tracks the paddings: each +1px of padding adds 4px to every
+             item (twice per side, panel + item), so the vendor's 8px/8px needed
+             250px and today's 10px/10px needs 260px.
+             navbar2's demo menu (Home v1/v2) is ~106px of content, so it takes
+             the 120px floor. */
+          width: max-content;
+          min-width: 120px;
+          max-width: 260px;
           --tw-translate-y: calc(var(--spacing) * 8);
           translate: var(--tw-translate-x) var(--tw-translate-y);
           flex-direction: column;
-          gap: calc(var(--spacing) * 1);
+          /* 8px, was the vendor's 4px (widened 2026-08-16). Adjacent item texts
+             end up 20px apart: 6px `a` padding-block + this gap + 6px again.
+             Widen HERE, not via the items' padding-block — that padding is the
+             hover pill (the sliding `::before`), so growing it fattens the
+             highlight instead of separating the items. Free to enlarge: the
+             panel only grows downward, unlike the top-level row's gap. */
+          gap: calc(var(--spacing) * 2);
           overflow: hidden;
           border-radius: var(--radius-md);
-          background-color: #222938;
-          padding: calc(var(--spacing) * 2);
+          /* Was a hardcoded vendor navy (#222938) that never followed the
+             re-theme. Matches the bar it drops out of. */
+          background-color: var(--color-navbarBackground);
+          /* 10px, vendor 8px (2026-08-16). Panel inset on all four sides; the
+             items add their own. Changing it moves the width the panel needs —
+             keep `max-width` above in step. */
+          padding: calc(var(--spacing) * 2.5);
           opacity: 0%;
-          --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-          box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+          --tw-shadow:
+            0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+            0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+          box-shadow:
+            var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+            var(--tw-ring-offset-shadow), var(--tw-ring-shadow),
+            var(--tw-shadow);
           li {
             a {
               position: relative;
@@ -204,13 +463,20 @@
               width: 100%;
               overflow: hidden;
               border-radius: var(--radius-md);
-              padding-inline: calc(var(--spacing) * 2);
-              padding-block: calc(var(--spacing) * 1);
+              /* 10px / 6px, vendor 8px / 4px (2026-08-16). This padding IS the
+                 hover pill — the sliding `::before` fills the <a> box — so it
+                 sets how much room the highlight gives the text, while the
+                 panel's `gap` above sets the distance between pills. The inline
+                 half also widens the panel: keep `max-width` in step. */
+              padding-inline: calc(var(--spacing) * 2.5);
+              padding-block: calc(var(--spacing) * 1.5);
               font-size: var(--text-sm);
               line-height: var(--tw-leading, var(--text-sm--line-height));
               --tw-font-weight: var(--font-weight-normal);
               font-weight: var(--font-weight-normal);
-              color: var(--color-offWhite);
+              /* Light: these items sit on the dark dropdown, not on the page.
+                 offWhite is the near-black body-text token (1.01:1 here). */
+              color: var(--color-platinum);
               &::before {
                 position: absolute;
                 top: calc(var(--spacing) * 0);
@@ -219,10 +485,16 @@
                 height: 100%;
                 width: calc(var(--spacing) * 0);
                 border-radius: var(--radius-md);
-                background-color: var(--color-primary);
+                background-color: var(--color-slateBlue);
                 transition-property: all;
-                transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-                transition-duration: var(--tw-duration, var(--default-transition-duration));
+                transition-timing-function: var(
+                  --tw-ease,
+                  var(--default-transition-timing-function)
+                );
+                transition-duration: var(
+                  --tw-duration,
+                  var(--default-transition-duration)
+                );
                 --tw-duration: 300ms;
                 transition-duration: 300ms;
                 --tw-content: "";
@@ -231,6 +503,9 @@
             }
             &:hover {
               > a {
+                /* The terracotta fill slides in behind the text, so the text
+                   has to lighten with it (platinum on it is only 3.62:1). */
+                color: var(--color-secondary);
                 &::before {
                   width: 100%;
                 }
@@ -242,7 +517,7 @@
           visibility: hidden;
           position: absolute;
           top: 100%;
-          left: calc(1/2 * 100%);
+          left: calc(1 / 2 * 100%);
           z-index: 9999;
           display: flex !important;
           height: unset !important;
@@ -250,16 +525,24 @@
           --tw-translate-x: calc(calc(1/2 * 100%) * -1);
           --tw-translate-y: calc(var(--spacing) * 8);
           translate: var(--tw-translate-x) var(--tw-translate-y);
-          transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+          transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,)
+            var(--tw-skew-x,) var(--tw-skew-y,);
           justify-content: space-between;
           gap: calc(var(--spacing) * 5);
           overflow: hidden;
           border-radius: 10px;
-          background-color: #222938;
+          /* Was a hardcoded vendor navy (#222938) that never followed the
+             re-theme. Matches the bar it drops out of. */
+          background-color: var(--color-navbarBackground);
           padding: calc(var(--spacing) * 4);
           opacity: 0%;
-          --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-          box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+          --tw-shadow:
+            0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)),
+            0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+          box-shadow:
+            var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+            var(--tw-ring-offset-shadow), var(--tw-ring-shadow),
+            var(--tw-shadow);
           ul {
             display: flex;
             flex-direction: column;
@@ -279,7 +562,9 @@
               line-height: var(--tw-leading, var(--text-sm--line-height));
               --tw-font-weight: var(--font-weight-normal);
               font-weight: var(--font-weight-normal);
-              color: var(--color-offWhite);
+              /* Light: these items sit on the dark dropdown, not on the page.
+                 offWhite is the near-black body-text token (1.01:1 here). */
+              color: var(--color-platinum);
               &::before {
                 position: absolute;
                 top: calc(var(--spacing) * 0);
@@ -288,10 +573,16 @@
                 height: 100%;
                 width: calc(var(--spacing) * 0);
                 border-radius: var(--radius-md);
-                background-color: var(--color-primary);
+                background-color: var(--color-slateBlue);
                 transition-property: all;
-                transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-                transition-duration: var(--tw-duration, var(--default-transition-duration));
+                transition-timing-function: var(
+                  --tw-ease,
+                  var(--default-transition-timing-function)
+                );
+                transition-duration: var(
+                  --tw-duration,
+                  var(--default-transition-duration)
+                );
                 --tw-duration: 300ms;
                 transition-duration: 300ms;
                 --tw-content: "";
@@ -300,6 +591,9 @@
             }
             &:hover {
               > a {
+                /* The terracotta fill slides in behind the text, so the text
+                   has to lighten with it (platinum on it is only 3.62:1). */
+                color: var(--color-secondary);
                 &::before {
                   width: 100%;
                 }
@@ -314,7 +608,8 @@
               transform: rotateX(180deg);
             }
           }
-          .mega-menu, .sub-menu {
+          .mega-menu,
+          .sub-menu {
             visibility: visible;
             --tw-translate-y: calc(var(--spacing) * 0);
             translate: var(--tw-translate-x) var(--tw-translate-y);
@@ -337,14 +632,13 @@
       }
     }
   }
-
 }
-@media screen and (min-width: 1025px) {
+@media screen and (min-width: theme(--breakpoint-lg)) {
   .menuToggle {
     display: none;
   }
 }
-@media screen and (max-width: 1024px) {
+@media (width < theme(--breakpoint-lg)) {
   body {
     position: relative;
     &::before {
@@ -383,7 +677,11 @@
       content: var(--tw-content);
       background-color: color-mix(in srgb, #0e1422 30%, transparent);
       @supports (color: color-mix(in lab, red, red)) {
-        background-color: color-mix(in oklab, var(--color-secondary) 30%, transparent);
+        background-color: color-mix(
+          in oklab,
+          var(--color-secondary) 30%,
+          transparent
+        );
       }
     }
     &::before {
@@ -393,14 +691,28 @@
     &::before {
       content: var(--tw-content);
       --tw-backdrop-blur: blur(3px);
-      -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
-      backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+      -webkit-backdrop-filter: var(--tw-backdrop-blur,)
+        var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,)
+        var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,)
+        var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,)
+        var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+      backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,)
+        var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,)
+        var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,)
+        var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,)
+        var(--tw-backdrop-sepia,);
     }
     &::before {
       content: var(--tw-content);
       transition-property: all;
-      transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-      transition-duration: var(--tw-duration, var(--default-transition-duration));
+      transition-timing-function: var(
+        --tw-ease,
+        var(--default-transition-timing-function)
+      );
+      transition-duration: var(
+        --tw-duration,
+        var(--default-transition-duration)
+      );
     }
     &::before {
       content: var(--tw-content);
@@ -424,17 +736,34 @@
     left: 0;
     width: 100%;
     top: 100%;
-    background-color: #222938;
-    box-shadow: 0px 50px 70px -15px rgba(0, 0, 0, 0.25);
+    /* No background/blur of its own on purpose: the navbar's .header-area
+       ::before layer stretches down behind this panel (see --menu-height), so
+       bar + menu are a single seamless surface at full viewport width. */
     box-shadow: none;
     padding: 30px;
     z-index: 99999;
-    max-height: calc(100vh - 80px);
+    /* `svh` and the real header height, NOT `100vh - 80px` (fixed 2026-08-16).
+       iOS reports `vh` against the LARGE viewport — the height the page would
+       have with the browser chrome hidden — so `100vh - 80px` let this panel be
+       taller than the screen actually is. It then never overflowed, `overflow:
+       auto` gave it no scrollbar, and with the body scroll-locked the last
+       items and the "Accedi ai Servizi" button were simply unreachable.
+       `svh` is the SMALL viewport (chrome visible), i.e. the worst case, so the
+       bottom is always in reach; `dvh` would resize the panel mid-scroll as the
+       chrome hides. Desktop browsers' device-emulation modes use a fixed
+       viewport with no dynamic chrome, so they cannot reproduce this — test the
+       real phone. `--header-height` is published by main.js (updatePadding). */
+    max-height: calc(100svh - var(--header-height, 80px));
     overflow: auto;
-    border-radius: 0px 0px 10px 10px;
+    /* iOS: keep the last item clear of the home indicator. */
+    padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px));
     clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
     visibility: hidden;
-    transition: all 0.3s ease-in-out;
+    /* Narrowed from `all`: only these two actually animate, and `all` made the
+       browser evaluate every property on a blurred, resizing subtree. */
+    transition:
+      clip-path var(--menu-anim-duration) var(--menu-anim-ease),
+      visibility var(--menu-anim-duration);
     &.menu-active {
       visibility: visible;
       clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
@@ -443,14 +772,14 @@
       width: 4px;
     }
     &::-webkit-scrollbar-thumb {
-      background-color: #4f46e5;
+      background-color: var(--color-tertiary); /* was vendor indigo #4f46e5 */
       border-radius: 20px;
     }
     ul {
       flex-direction: column;
       align-items: flex-start;
       li {
-        padding: 10px 0px;
+        padding: 15px 0px;
         width: 100%;
         &:first-child {
           padding-top: 0;
@@ -470,12 +799,26 @@
             transition: transform 0.3s ease-in-out;
           }
         }
-        .sub-menu, .mega-menu {
+        .sub-menu,
+        .mega-menu {
           display: none;
           overflow: hidden;
-          transition: height 0.3s ease;
-          padding: 20px 20px 0px;
+          /* Padding transitions with the height: main.js zeroes both so the
+             panel's own padding can't linger as a strip while it collapses.
+             The surface does not need to be staggered against this: it clips
+             the panel, so it cannot be outrun. */
+          transition:
+            height var(--menu-anim-duration) var(--menu-anim-ease),
+            padding var(--menu-anim-duration) var(--menu-anim-ease);
+          padding: 30px 20px 0px;
+          /* Items fade with the panel instead of being revealed at full
+             strength. The height animation alone uncovers the FIRST items
+             instantly — there is no travel behind them yet — so they popped in.
+             This is the closed/leaving state: fading OUT is quicker and starts
+             at once, so nothing lingers while the panel collapses. */
           li {
+            opacity: 0;
+            transition: opacity 0.2s var(--menu-anim-ease);
             a {
               font-size: 16px;
             }
@@ -488,11 +831,33 @@
               transform: rotateX(180deg);
             }
           }
+          /* Open state: held back briefly so the panel is already moving before
+             the text arrives, then landing exactly with it (0.1 + 0.25 = the
+             0.35s panel duration). It was briefly 0.4s, but only because the
+             fade was not running at all at the time (see the ORDER note in
+             main.js) — that was a symptom, not a reason to slow it down. */
+          > .sub-menu li,
+          > .mega-menu li {
+            opacity: 1;
+            transition-duration: 0.25s;
+            transition-delay: 0.1s;
+          }
+        }
+        /* Top-level items that open a submenu are <button>, not <a>, so the
+           rule above never reached them and their arrow stayed put. Desktop
+           flips `> button svg` on :hover — this is the mobile counterpart,
+           driven by the .active class main.js toggles. */
+        > button svg {
+          transform: rotate(0);
+          transition: transform 0.3s ease-in-out;
+        }
+        &.active > button svg {
+          transform: rotateX(180deg);
         }
       }
     }
     .megamenu-item {
-      margin-bottom: 20px;
+      margin-bottom: 30px;
       &:last-child {
         margin-bottom: 0px;
       }
@@ -500,8 +865,12 @@
     .mega-menu-list {
       display: none;
       overflow: hidden;
-      padding: 20px;
-      transition: height .3s ease;
+      padding: 30px 20px 0px 20px;
+      /* Same duration as the .sub-menu accordion above: these nest inside it,
+         so a different one would make the two edges cross. */
+      transition:
+        height var(--menu-anim-duration) var(--menu-anim-ease),
+        padding var(--menu-anim-duration) var(--menu-anim-ease);
       &:last-child {
         padding-bottom: 0;
       }
@@ -509,7 +878,7 @@
     .megamenu-item-toogle {
       margin-bottom: 0;
       svg {
-        transition: all .3s ease-in-out;
+        transition: all 0.3s ease-in-out;
         transform: rotate(0deg);
       }
     }
@@ -538,21 +907,25 @@
     @media (width >= 640px) {
       padding-block: calc(var(--spacing) * 3);
     }
-    @media (width >= 1025px) {
+    @media (width >= theme(--breakpoint-lg)) {
       border-radius: 20px;
     }
-    @media (width >= 1025px) {
+    @media (width >= theme(--breakpoint-lg)) {
       padding-inline: calc(var(--spacing) * 3.5);
     }
-    @media (width >= 1025px) {
+    @media (width >= theme(--breakpoint-lg)) {
       padding-block: calc(var(--spacing) * 0);
     }
-    background: linear-gradient(180deg, rgba(125, 118, 255, 0.2) 0%, rgba(47, 39, 177, 0.2) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(125, 118, 255, 0.2) 0%,
+      rgba(47, 39, 177, 0.2) 100%
+    );
     .main-menu {
       border-radius: 12px;
       > ul {
         > li {
-          @media (width >= 1025px) {
+          @media (width >= theme(--breakpoint-lg)) {
             padding-block: calc(var(--spacing) * 5.5);
           }
         }
@@ -563,15 +936,20 @@
 
 /* Menu active state + contact-form feedback. Recovered from rules the vendor
  * hand-appended to the compiled style.css after building it (lines 5086–5111). */
+/* Menu hover/active sits on the DARK navbar surface, so it cannot share
+   --color-primary with body links, which sit on the light page: one value can't
+   serve both (white was unreadable as a link, terracotta is unreadable here).
+   Hence its own token, defaulting to the plaster white. */
 .main-menu ul li:hover > button,
 .main-menu ul li > button.active {
-    color: var(--color-primary) !important;
+  color: var(--color-menuHover, var(--color-secondary)) !important;
 }
-.main-menu ul li > a.active{
-    color: var(--color-primary) !important;
+.main-menu ul li > a.active {
+  color: var(--color-menuHover, var(--color-secondary)) !important;
 }
 
-.error_message, #success_page {
+.error_message,
+#success_page {
   margin-bottom: 20px;
   border-radius: 8px;
   padding: 15px;

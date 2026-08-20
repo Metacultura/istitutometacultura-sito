@@ -143,3 +143,49 @@
   font-style: italic;
   font-display: swap;
 }
+
+/* Libre Baskerville (Fontsource, self-hosted — added 2026-07-19). Latin
+ * subset. Four styles: Regular 400, Italic 400, Bold 700, Bold Italic 700. */
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url('/assets/fonts/LibreBaskerville-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url('/assets/fonts/LibreBaskerville-Italic.woff2') format('woff2');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url('/assets/fonts/LibreBaskerville-Bold.woff2') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Libre Baskerville';
+  src: url('/assets/fonts/LibreBaskerville-BoldItalic.woff2') format('woff2');
+  font-weight: bold;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Baskerville Display PT (ParaType) — hero headline face, self-hosted under a
+   purchased web licence (kit + EULA in assets/Baskerville-Display-PT-Display.web,
+   which sits outside the docroot, so neither is publicly downloadable).
+   The kit ships a single Display cut: regular, 400, roman only — ask this
+   family for bold or italic and the browser will synthesise it.
+   Consumed via --font-baskerville (theme.css). Replaced the Adobe Fonts CDN
+   copy on 2026-08-13; the family name here is ours, not Adobe's slug. */
+@font-face {
+  font-family: 'Baskerville Display PT';
+  src: url('/assets/fonts/BaskervilleDisplayPT-Regular.woff2') format('woff2'), url('/assets/fonts/BaskervilleDisplayPT-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

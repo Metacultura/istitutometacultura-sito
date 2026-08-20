@@ -12,36 +12,49 @@
     line-height: var(--tw-leading, var(--text-base--line-height));
     --tw-leading: var(--leading-normal);
     line-height: var(--leading-normal);
+    /* Thinner, cleaner strokes for our light-on-dark text (matches how
+     * Fontsource/most sites preview webfonts). macOS/WebKit only; no effect
+     * on Windows/Linux. Added 2026-07-19. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-urbanist);
     color: var(--color-offWhite);
   }
+  /* --heading-scale is an optical-size hook, default 1 (no change anywhere).
+     A section can set it to grow its headings without restating this whole
+     ladder — used by the hero, whose Baskerville Display PT has a small
+     x-height and so reads smaller at the same px. See [data-hero-section] in
+     sections.css. */
   h1 {
-    font-size: 40px;
+    font-size: calc(40px * var(--heading-scale, 1));
     --tw-tracking: var(--tracking-normal);
     letter-spacing: var(--tracking-normal);
     @media (width >= 640px) {
-      font-size: var(--text-5xl);
+      font-size: calc(var(--text-5xl) * var(--heading-scale, 1));
       line-height: var(--tw-leading, var(--text-5xl--line-height));
     }
     @media (width >= 640px) {
       --tw-tracking: calc(var(--tracking-tight) * -1);
-      letter-spacing: calc(var(--tracking-tight) * -1);
     }
     @media (width >= 769px) {
-      font-size: 52px;
+      font-size: calc(52px * var(--heading-scale, 1));
     }
-    @media (width >= 1025px) {
-      font-size: var(--text-6xl);
+    @media (width >= theme(--breakpoint-lg)) {
+      font-size: calc(var(--text-6xl) * var(--heading-scale, 1));
       line-height: var(--tw-leading, var(--text-6xl--line-height));
     }
-    @media (width >= 1025px) {
+    @media (width >= theme(--breakpoint-lg)) {
       --tw-tracking: calc(var(--tracking-tighter) * -1);
-      letter-spacing: calc(var(--tracking-tighter) * -1);
     }
     @media (width >= 1280px) {
-      font-size: var(--text-7xl);
+      font-size: calc(var(--text-7xl) * var(--heading-scale, 1));
       line-height: var(--tw-leading, var(--text-7xl--line-height));
     }
     @media (width >= 1280px) {
@@ -49,34 +62,16 @@
       letter-spacing: -1.2px;
     }
     @media (width >= 1536px) {
-      font-size: 80px;
+      font-size: calc(80px * var(--heading-scale, 1));
     }
   }
   h2 {
-    font-size: var(--text-4xl);
+    font-size: 24px;
     line-height: var(--tw-leading, var(--text-4xl--line-height));
     --tw-tracking: var(--tracking-normal);
     letter-spacing: var(--tracking-normal);
     @media (width >= 640px) {
-      font-size: 40px;
-    }
-    @media (width >= 769px) {
-      font-size: var(--text-5xl);
-      line-height: var(--tw-leading, var(--text-5xl--line-height));
-    }
-    @media (width >= 1025px) {
-      font-size: 52px;
-    }
-    @media (width >= 1025px) {
-      --tw-tracking: calc(var(--tracking-tight) * -1);
-      letter-spacing: calc(var(--tracking-tight) * -1);
-    }
-    @media (width >= 1280px) {
-      font-size: 64px;
-    }
-    @media (width >= 1280px) {
-      --tw-tracking: calc(var(--tracking-tighter) * -1);
-      letter-spacing: calc(var(--tracking-tighter) * -1);
+      font-size: 26px;
     }
   }
   h3 {
@@ -88,10 +83,10 @@
       font-size: var(--text-4xl);
       line-height: var(--tw-leading, var(--text-4xl--line-height));
     }
-    @media (width >= 1025px) {
+    @media (width >= theme(--breakpoint-lg)) {
       font-size: 40px;
     }
-    @media (width >= 1025px) {
+    @media (width >= theme(--breakpoint-lg)) {
       --tw-tracking: calc(0.0125em * -1);
       letter-spacing: calc(0.0125em * -1);
     }
@@ -112,11 +107,11 @@
       font-size: var(--text-3xl);
       line-height: var(--tw-leading, var(--text-3xl--line-height));
     }
-    @media (width >= 1025px) {
+    @media (width >= theme(--breakpoint-lg)) {
       font-size: var(--text-4xl);
       line-height: var(--tw-leading, var(--text-4xl--line-height));
     }
-    @media (width >= 1025px) {
+    @media (width >= theme(--breakpoint-lg)) {
       --tw-tracking: -0.0125em;
       letter-spacing: -0.0125em;
     }
@@ -135,7 +130,7 @@
     line-height: var(--leading-snug) !important;
     --tw-font-weight: var(--font-weight-medium);
     font-weight: var(--font-weight-medium);
-    @media (width >= 1025px) {
+    @media (width >= theme(--breakpoint-lg)) {
       font-size: var(--text-3xl);
       line-height: var(--tw-leading, var(--text-3xl--line-height));
     }
@@ -154,7 +149,7 @@
       font-size: var(--text-xl);
       line-height: var(--tw-leading, var(--text-xl--line-height));
     }
-    @media (width >= 1025px) {
+    @media (width >= theme(--breakpoint-lg)) {
       font-size: var(--text-2xl);
       line-height: var(--tw-leading, var(--text-2xl--line-height));
     }
@@ -162,14 +157,21 @@
       font-size: 25px;
     }
   }
-  ul, ol, p {
-    color: color-mix(in srgb, #fbfbfb 80%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-offWhite) 80%, transparent);
-    }
+  ul,
+  ol,
+  p {
+    /* Full-strength body text. The vendor rendered this at 80% (mixed with
+     * transparent) for light-on-dark; our light theme wants the token solid. */
+    color: var(--color-offWhite);
   }
   a {
     color: var(--color-primary);
+  }
+  /* Imported from old istitutometacultura.org (WordPress/Divi): no underline on
+   * text links site-wide. `.wp-element-button` never exists here, so this is
+   * effectively `a { text-decoration: none }` — kept verbatim. */
+  a:where(:not(.wp-element-button)) {
+    text-decoration: none !important;
   }
   button {
     cursor: pointer;
@@ -179,10 +181,10 @@ body::-webkit-scrollbar {
   width: 6px;
 }
 body::-webkit-scrollbar-track {
-  background-color: #7d76ff88;
+  background-color: var(--color-lineColor);
   backdrop-filter: blur(16px);
 }
 body::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #7d76ff88 0%, #2F27B1 50%, #7d76ff88 100%);
+  background-color: var(--color-tertiary);
   backdrop-filter: blur(16px);
 }
