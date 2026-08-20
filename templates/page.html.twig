@@ -1,0 +1,46 @@
+{# Shared model for pages migrated from the old WordPress site.
+   One template for every text page: PageController resolves the slug to a
+   title + content partial (templates/pages/<slug>.html.twig) — no duplicated
+   chrome. Layout mirrors the approved experiment (blog-details). #}
+{% extends 'Base/base.html.twig' %}
+
+{% block title %}{{ page.title }} | Istituto MetaCultura{% endblock %}
+
+{% block content %}
+  {% include 'Base/navbar.html.twig' %}
+
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <div class="header-innerHeight">
+        <div class="container">
+          <div class="border-container"></div>
+        </div>
+      </div>
+      <!-- Article Area Start -->
+      <section class="section-bottom-border relative z-1 bg-secondary">
+        <div class="container">
+          <div class="border-container section-spacing-lg" data-sttr-wrapper>
+            <div class="max-w-[1080px] w-full mx-auto">
+              <h2>{{ page.title }}</h2>
+            </div>
+            <div class="max-w-[1080px] mx-auto mt-10">
+              {# The <article class="article-content"> wrapper lives inside each partial,
+                 so the partials open correctly styled in Pinegrow. #}
+              {% include page.template %}
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Article Area End -->
+
+      <!-- Footer -->
+      {% include 'Base/footer.html.twig' %}
+    </div>
+  </div>
+
+  <!-- templates/Base/Home/index/scrollTop.html.twig -->
+  {% include 'Base/Home/index/scrollTop.html.twig' %}
+
+  <!-- templates/Base/Home/index/symbol.html.twig -->
+  {% include 'Base/Home/index/symbol.html.twig' %}
+{% endblock %}
