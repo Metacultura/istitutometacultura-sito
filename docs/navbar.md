@@ -8,7 +8,7 @@ Icon") injects a chevron `<svg>` into every menu `<button>` whose `<li>` has a
 `.sub-menu`/`.mega-menu`. So the arrows are NOT in `navbar.html.twig` — never
 conclude an element is missing from grepping templates alone. (Adding one by hand
 gives two arrows.) The three inner mega-menu arrows *are* in the template
-(`#menuIcon` sprite from `Base/Home/index/symbol.html.twig`, `block lg:hidden`).
+(`#menuIcon` sprite from `Base/Home/index/symbol.html.twig`, `block navbar:hidden`).
 
 - **The real navbar has NO mega-menu any more** (as of 2026-08-16): all four
   top-level items — "Chi siamo", "L'Infrastruttura", "La Ricerca", "I Progetti" —
@@ -43,13 +43,13 @@ gives two arrows.) The three inner mega-menu arrows *are* in the template
   `.main-menu`'s transition is narrowed to `clip-path` + `visibility`; `all` made
   the browser evaluate every property on a blurred, resizing subtree each frame.
 - **The bar and the expanded mobile panel are ONE clipped box** (2026-08-16, the
-  fix for submenu items flashing outside the navbar). Below `lg`, `.header-area`
+  fix for submenu items flashing outside the navbar). Below `navbar`, `.header-area`
   is given `height: calc(var(--header-height) + var(--menu-height))` +
   `overflow: hidden`, and `.header-area::before` is simply `inset: 0`. The panel
   is `position: absolute; top: 100%` **inside** that box, so it physically cannot
   paint outside the blurred surface no matter how the two animations interleave.
   Four things this constrains:
-  * **`< lg` only.** On desktop the dropdowns hang below the bar; `overflow:
+  * **`< navbar` only.** On desktop the dropdowns hang below the bar; `overflow:
     hidden` there would cut off every one of them.
   * **The height is permanent, the clip is not.** `height` is declared at all
     times (with the menu closed `--menu-height` is 0, so it just restates the bar
@@ -124,10 +124,14 @@ gives two arrows.) The three inner mega-menu arrows *are* in the template
 - **Menu spacing: three different gaps, only one of them free.**
   * Desktop **top-level** row = `.main-menu > ul { gap: 24px }` (the vendor's).
     **Constrained** — it is spent from the same width budget as the logo's
-    breathing room: four items = three gaps, so every +1px costs 3px of menu
-    width and ~1.5px of the logo→menu gap at `lg` (1100px), where the row is
-    tightest. 24px → 35px there, 28px → 29px, 32px → 23px, 36px → 17px. Menu
-    items alone (no gaps) are 420px. Re-measure before enlarging.
+    breathing room. Since 2026-09-05 the row holds **six** things, not four:
+    five menu items plus the CTA, i.e. five gaps, so every +1px here costs 5px of
+    menu width and comes straight out of the logo→menu gap. At `navbar` (1200px),
+    where the row is now tightest, 24px leaves **30.8px** of that gap — so there
+    is room for roughly +6px and no more before the logo starts shrinking again.
+    Menu items alone (no gaps, CTA included) are 673.2px. The older figures for
+    the four-item row (24px → 35px at 1100, 28px → 29px, …) are superseded.
+    Re-measure with the recipe above before enlarging.
   * Desktop **dropdown**, all widened 2026-08-16: `.sub-menu { gap: 8px }`
     (vendor 4px) + `padding: 10px` on the panel (vendor 8px) + `10px / 6px`
     padding-inline/block on each `a` (vendor `8px / 4px`), giving 20px between
@@ -141,20 +145,103 @@ gives two arrows.) The three inner mega-menu arrows *are* in the template
     to 260px. Keep them in step or the longest label starts wrapping.
   * Mobile = `padding: 15px 0` per `li`, i.e. 30px between items (the user's own
     change; vendor was 10px/20px).
-- **The centred desktop menu starts at `xl`, not `lg`** (`components.css`,
-  changed 2026-08-16). Centring gives `.logo` and `.header-actions` an equal
-  share of the free space (`flex: 1 1 0`), so the WIDER side pays for it: the
-  logo SVG is 280px, the "Accedi ai Servizi" button ~162px, and that 118px
-  difference comes out of the logo's gap. Measured logo→menu gap when centred
-  (menu block = 492px — four items, all four carrying chevrons, 24px gaps): 50px
-  at 1280, 26px at 1200, −24px (overlap) at 1100. Below `xl` the row falls back
-  to the vendor's stock `justify-between`, splitting the free space evenly —
-  ~35px each side at 1100, i.e. at `lg`, the narrowest this row ever renders.
-  `.main-menu` keeps `flex: 0 0 auto` from `lg` up so it can never shrink or
-  wrap. This boundary is a **fit threshold, not a design decision** — re-measure
-  it if the logo, the button or the menu copy changes width. Padding is NOT an alternative fix:
-  there is no spare space to redistribute at those widths, and padding on
-  `.logo` would scale the SVG down (preflight gives it `max-width: 100%`).
+- **The desktop row is RIGHT-ALIGNED, and the CTA is part of the menu**
+  (2026-09-05, the user's call; it replaced the `xl` centring rule that used to
+  live here). `.header-wrapper > .main-menu` gets `margin-left: auto` from
+  `navbar` up, and `.header-wrapper > .header-actions` gets `display: none` at
+  the same width. The `display: none` is not tidiness: both of that box's
+  children are already hidden at this width, but an empty flex ITEM still takes
+  the wrapper's `gap-5`, which pushed the menu 20px off the right edge.
+  "Accedi ai Servizi" now exists in **three** copies, and they are not
+  interchangeable:
+  * `<li class="hidden navbar:block">`, last item of the menu row — the desktop
+    one. Compact (`px-3 py-2`, `rounded-[12px]`), so it reads as a button but
+    takes the room of a menu item.
+  * `.header-actions > div.hidden sm:block`, next to the hamburger — the tablet
+    one, from `sm` to `navbar`. **Same measurements as the desktop copy**, by
+    the user's decision; keep the two in step.
+  * `<li class="block sm:hidden">` inside the panel — the mobile one, still the
+    full-size button. It is the last row of an open menu and has no neighbours
+    to match, so it was deliberately left alone.
+- **A menu item that is a button needs its `transition` restated.** The generic
+  desktop rule `.main-menu > ul > li > a` declares an explicit transition-PROPERTY
+  list (colour, background-color, border-color, fill, stroke, gradient stops) and
+  beats `.button-primary` (0,1,3 vs 0,1,0). `background-position` is not on that
+  list — and that is the only thing `.button-primary` animates, since its
+  gradient is `background-size: auto 200%` sliding to `bottom right` on hover. So
+  the CTA did not merely change speed when it moved into the row: **its hover
+  stopped animating at all and jumped in one frame** (reported as "scattoso",
+  2026-09-05). Fixed by restating `transition: all 0.4s ease-in-out` on
+  `.main-menu > ul > li > a.button-primary` (0,2,3, so no `!important`). Any
+  further property given to that button falls into the same hole.
+- **The desktop/mobile split is `--breakpoint-navbar` (1200px), NOT `lg` any
+  more** (2026-09-05). It used to be `lg`, and `lg` was moved off this job rather
+  than moved in value, because the two constraints had come apart: `lg` (1100px)
+  is settled for the CONTENT — heading ladders, section layouts, the `.container`
+  gutter, every `lg:` utility in the page templates — while the BAR needs
+  whatever width logo + menu + CTA actually occupy, which changes with the copy.
+  What moved: the 12 navbar media queries in `components.css` (the 13th, the
+  `.container` gutter, deliberately stayed on `lg`) and the `lg:` utilities in
+  `navbar.html.twig` / `navbar2.html.twig`, which are now the `navbar:` variant
+  the token generates. **`main.js` needed no change at all**: `isMobileNav()`
+  reads `getComputedStyle(menuToggleBtn).display`, so it follows whatever the CSS
+  says — which is exactly why the breakpoint must never be hardcoded in JS.
+  Verified complementary with no ambiguous pixel: at 1199 the menu is
+  `position: absolute` with the hamburger `flex`, at 1200 it is `static` with the
+  hamburger `none`.
+  One thing deliberately NOT moved: `public/assets/js/sitemap.js` still reads
+  `--breakpoint-lg` to pick the site-map modal's entrance. That is a question
+  about the page (has the hero finished?), not about the bar, so it keeps the
+  content breakpoint. Between 1100 and 1199 the site map therefore uses its
+  desktop entrance while the navbar is already in hamburger mode — intended, not
+  an oversight.
+- **How to re-measure the bar** (the recipe that produced the numbers above, and
+  the one to repeat whenever the logo, the CTA or the menu copy changes width —
+  the estimate-by-character-count method is not good enough, it was out by ~10%).
+  Chromium is installed on this box, and the 8080 block is auth-free:
+
+  ```bash
+  # una pagina che rende la home e vi appende le misure
+  cat > public/_measure.php <<'EOF'
+  <?php
+  $ctx = stream_context_create(['http' => ['header' => "Host: se.istitutometacultura.org
+"]]);
+  echo str_replace('</body>', '<script>window.addEventListener("load",()=>setTimeout(()=>{
+    const w=document.querySelector(".header-wrapper"), m=document.querySelector(".main-menu"),
+          l=document.querySelector(".logo");
+    const out={vw:innerWidth, cont:w.parentElement.getBoundingClientRect().width,
+      logo:l.getBoundingClientRect().width, menu:m.getBoundingClientRect().width,
+      gap:m.getBoundingClientRect().left-l.getBoundingClientRect().right};
+    const p=document.createElement("pre"); p.textContent="M:"+JSON.stringify(out);
+    document.documentElement.appendChild(p);},800))</script></body>',
+    file_get_contents('http://127.0.0.1:8080/', false, $ctx));
+  EOF
+
+  chromium --headless --disable-gpu --no-sandbox --window-size=1200,900 \
+    --virtual-time-budget=8000 \
+    --host-resolver-rules="MAP se.istitutometacultura.org 127.0.0.1:8080" \
+    --dump-dom http://se.istitutometacultura.org/_measure.php 2>&1 | grep -o 'M:{[^<]*'
+  ```
+
+  Three things that cost time the first time round: `--dump-dom` writes to
+  **stderr** here, not stdout (`2>&1`, or you get nothing and think the page
+  failed); `--virtual-time-budget` is what makes the `setTimeout` fire before the
+  dump; and a plain `--screenshot` of the bar comes out **blank or blurred**,
+  because the entrance timeline parks `.header-wrapper` at `y:-100` and animates
+  a `filter: blur()` — for a picture, inject
+  `.header-wrapper, .header-area, .header-wrapper * { transform: none !important;
+  opacity: 1 !important; filter: none !important; }` first.
+  **Delete `public/_measure.php` afterwards.**
+- **The measurements as of 2026-09-05** (five items, compact CTA, 48px container
+  gutter): logo 280 + menu 793.2 = 1073.2px of content, where the menu is 5 items
+  (531.2: Accademia 113.1, Chi siamo 95.4, Infrastruttura 135, La Ricerca 97.9,
+  I Progetti 89.8) + CTA 142 + five 24px gaps (120). Viewport 1200 leaves a
+  30.8px logo→menu gap; 1280 leaves 78.8; at 1100 it was **75px short**, and the
+  overflow went into the logo — a shrinkable flex item, which collapsed from 280
+  to 191px rather than overflowing visibly. That silent failure mode is worth
+  remembering: **the bar does not break when it stops fitting, the logo just
+  quietly gets smaller.**
+
 - **Desktop dropdown width is content-driven** (`.sub-menu` in `components.css`,
   changed 2026-08-16): `width: max-content` + `min-width: 120px` +
   `max-width: 260px`. The vendor's flat 128px was sized for its one-word English
@@ -169,7 +256,7 @@ gives two arrows.) The three inner mega-menu arrows *are* in the template
   later, deliberate choice — to bring the wrap back the cap must go below 251,
   not merely near it. **The cap tracks the paddings** (see the spacing bullet
   above): change one, re-measure the other. Desktop only: the rule lives inside
-  `@media (width >= lg)`; the mobile accordion sizes those same `<ul>`s itself.
+  `@media (width >= navbar)`; the mobile accordion sizes those same `<ul>`s itself.
 - **`public/assets/js/active.js` marks the current page in the menu** — and it
   must skip placeholder links. It compares `new URL(item.href).pathname` to
   `location.pathname`, but `item.href` is the RESOLVED url, so the browser turns
@@ -182,7 +269,7 @@ gives two arrows.) The three inner mega-menu arrows *are* in the template
   original `new URL()` comparison untouched, so nothing about path resolution
   changed. Prefer `#` over `""` for a placeholder: an empty href reloads the page
   when clicked.
-- **Mobile submenu items fade with their panel** (`< lg`, added 2026-08-16).
+- **Mobile submenu items fade with their panel** (`< navbar`, added 2026-08-16).
   `.sub-menu`/`.mega-menu` `li` sit at `opacity: 0` and the parent top-level
   `li.active` lifts them to 1. Reason: the height animation alone uncovers the
   FIRST items instantly (nothing has travelled behind them yet), so they popped
@@ -245,7 +332,7 @@ gives two arrows.) The three inner mega-menu arrows *are* in the template
   desktop — the back-to-top button (`#progress`) was the obvious one, since its
   click bubbles to `document`. Fix by gating or by handing panels back to CSS,
   never by adding more `!important`.
-- **Crossing the `lg` breakpoint must reset the mobile menu**
+- **Crossing the `navbar` breakpoint must reset the mobile menu**
   (`syncMenuToBreakpoint()`, bound to `resize` and run once at init). Without it,
   opening the menu narrow and then widening left `--menu-height` at the panel's
   measured height (bar stayed thick), plus `body.menu-overlay` (background forced

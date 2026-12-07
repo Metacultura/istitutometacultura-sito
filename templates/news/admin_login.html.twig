@@ -1,0 +1,19 @@
+{% extends 'news/admin_base.html.twig' %}
+{% block title %}Accesso — Gestione News{% endblock %}
+{% block body %}
+<header class="barra"><strong>Gestione News</strong></header>
+<main style="max-width: 460px;">
+  <h1>Accesso</h1>
+  <p class="guida">Serve la password del pannello. È diversa da quella del sito in costruzione.</p>
+
+  {% if error %}<div class="avviso errore">{{ error }}</div>{% endif %}
+
+  <form method="post" class="principale">
+    <input type="hidden" name="_action" value="login">
+    <input type="hidden" name="_token" value="{{ csrf_token('news_admin') }}">
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" autofocus required>
+    <div class="azioni-modulo"><button type="submit">Entra</button></div>
+  </form>
+</main>
+{% endblock %}

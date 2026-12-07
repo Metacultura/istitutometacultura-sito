@@ -1,0 +1,50 @@
+{# Site-map modal — floating bottom-left twin of scrollTop.html.twig.
+   Include it OUTSIDE #smooth-wrapper (next to the scroll-to-top button), so
+   ScrollSmoother never transforms it.
+   The map is drawn by public/sitemap/embed.js into [data-markmap]; `data-active`
+   tells it which page we are on, and it marks that node `.markmap-active`, its
+   ancestors `.markmap-active-ancestor` and the links up to it `.markmap-link-active`.
+   Styling: `.sitemap-*` in assets/styles/components.css. Behaviour: public/assets/js/sitemap.js. #}
+<link rel="stylesheet" href="{{ asset('sitemap/style.css') }}">
+
+<!-- Site Map Button Start -->
+<button type="button" class="sitemap-toggle" data-sitemap-open
+        aria-haspopup="dialog" aria-expanded="false" aria-controls="sitemapModal"
+        aria-label="Apri la mappa del sito" title="Mappa del sito">
+    <span class="sitemap-toggle-face">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="2" width="6" height="5" rx="1" />
+            <rect x="1.5" y="17" width="6" height="5" rx="1" />
+            <rect x="16.5" y="17" width="6" height="5" rx="1" />
+            <path d="M12 7v5M4.5 17v-5h15v5" />
+        </svg>
+    </span>
+</button>
+<!-- Site Map Button End -->
+
+<!-- Site Map Modal Start -->
+<div class="sitemap-modal" id="sitemapModal" data-sitemap-modal
+     role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mappa del sito">
+    <div class="sitemap-modal-panel">
+        <div class="sitemap-modal-head">
+            <p class="sitemap-modal-title">Mappa del sito</p>
+            <button type="button" class="sitemap-close" data-sitemap-close
+                    aria-label="Chiudi la mappa del sito" title="Chiudi">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M5 5l14 14M19 5L5 19" />
+                </svg>
+            </button>
+        </div>
+        {# The box must have a height — the map fills it. .sitemap-modal-body is the flex child that provides it. #}
+        <div class="sitemap-modal-body markmap-embed" data-markmap
+             data-src="{{ asset('sitemap/sitemap.json') }}"
+             data-focus="auto"
+             data-active="{{ app.request.pathInfo }}"></div>
+    </div>
+</div>
+<!-- Site Map Modal End -->
+
+<script src="{{ asset('sitemap/embed.js') }}" defer></script>
+<script src="{{ asset('assets/js/sitemap.js') }}" defer></script>

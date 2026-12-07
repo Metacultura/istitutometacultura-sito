@@ -23,3 +23,13 @@ yarn-error.log
 ###> project: local tooling ###
 /composer.phar
 ###< project: local tooling ###
+
+###> imc: fuori da git (7 dic 2026) ###
+/.rapid-scan-db/
+/public/progetto_babar/
+/public/club-narrazione/
+/public/10GB.bin
+/public/.imunify_patch_id
+/public/.myimunify_id
+/public/sitemap/backups/
+###< imc ###

@@ -153,7 +153,10 @@
    h1 + h2 rather than set on the h1/h2 elements globally, because the demo
    pages' headings carry `font-semibold` and this family publishes only a 400
    weight — they would render faux-bold. Widen the selector when the rest of
-   the site's copy is finalised. */
+   the site's copy is finalised.
+   NOT the only user any more: `.page-banner-title` (further down this file)
+   applies the same family to the page-banner heading since 7 set 2026, with its
+   own explicit `font-weight: 400` for exactly the reason above. */
 [data-hero-section] {
   /* Optical size correction for that face: its x-height is small, so it reads
      smaller than the sans it replaced at the same px. Scales BOTH hero
@@ -1187,6 +1190,107 @@ img.aligncenter {
   .p2 { padding-left: 20px !important; }
 }
 
+/* ── Play-button overlay on a content image ──
+ * Opt-in per image: give an <img> in a page partial
+ * `data-video-popup="/assets/img/home/about.mp4"` and main.js (§ light box
+ * popup) wraps it in .imc-video-thumb and injects the button; clicking either
+ * opens #videoModal (templates/Base/Home/index/popup.html.twig) on that file.
+ * The WRAPPER takes over the float and the outer margins from the
+ * img.alignleft/alignright rules above (the img keeps its border + padding),
+ * so the absolutely-positioned button lands on the picture and the text still
+ * wraps around it. Both here and there, ≥981px / ≤980px mirror those rules. */
+.imc-video-thumb {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+.imc-video-thumb > img {
+  float: none;
+  margin: 0;
+}
+.imc-video-thumb[data-align="aligncenter"] {
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 981px) {
+  .imc-video-thumb[data-align="alignleft"]  { float: left;  margin: 5px 15px 3px 0; }
+  .imc-video-thumb[data-align="alignright"] { float: right; margin: 5px 0 3px 15px; }
+}
+
+@media (max-width: 980px) {
+  .imc-video-thumb {
+    display: block;
+    float: none;
+    width: 75%;
+    margin: 10px auto 30px;
+  }
+  .imc-video-thumb > img { width: 100%; height: auto; }
+}
+
+/* Optional corner placement (data-video-popup-pos on the img, copied to the
+ * button by main.js as data-pos). Default stays centered. */
+.imc-video-thumb-btn[data-pos="top-left"]     { top: 10px;  left: 10px;  right: auto; bottom: auto; translate: none; }
+.imc-video-thumb-btn[data-pos="top-right"]    { top: 10px;  left: auto;  right: 10px; bottom: auto; translate: none; }
+.imc-video-thumb-btn[data-pos="bottom-left"]  { top: auto;  left: 10px;  right: auto; bottom: 10px; translate: none; }
+.imc-video-thumb-btn[data-pos="bottom-right"] { top: auto;  left: auto;  right: 10px; bottom: 10px; translate: none; }
+
+/* No disc behind it: the icon itself IS the button. */
+.imc-video-thumb-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: scale 0.25s ease, filter 0.25s ease;
+}
+/* The source SVG is dark (#141124), so it is recoloured to white with a filter
+ * rather than shipped in a second colour, plus a black drop-shadow so it reads
+ * on any picture (appended to the chain: it applies to the already-white
+ * shape). `margin: 0` is REQUIRED — the prose `img` rules inside
+ * .article-content give every image vertical margins, and they were pushing
+ * the icon ~43px below the centre of the button. */
+.imc-video-thumb-btn > img {
+  display: block;
+  width: 80px;
+  height: 80px;
+  margin: 0;
+  border-radius: 0;   /* undo the prose img rules */
+  pointer-events: none;
+  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%)
+    hue-rotate(82deg) brightness(105%) contrast(105%)
+    drop-shadow(0 2px 6px rgb(0 0 0 / 0.65));
+}
+.imc-video-thumb:hover .imc-video-thumb-btn,
+.imc-video-thumb-btn:focus-visible {
+  scale: 1.08;
+}
+.imc-video-thumb:hover .imc-video-thumb-btn > img,
+.imc-video-thumb-btn:focus-visible > img {
+  filter: brightness(0) saturate(100%) invert(100%) sepia(0%) saturate(0%)
+    hue-rotate(82deg) brightness(105%) contrast(105%)
+    drop-shadow(0 3px 9px rgb(0 0 0 / 0.8));
+}
+.imc-video-thumb-btn:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imc-video-thumb-btn { transition: none; }
+  .imc-video-thumb:hover .imc-video-thumb-btn,
+  .imc-video-thumb-btn:focus-visible { scale: 1; }
+}
+
 .integration-button.active {
   border-color: color-mix(in srgb, #2d3a57 70%, transparent);
   @supports (color: color-mix(in lab, red, red)) {
@@ -1270,17 +1374,21 @@ img.aligncenter {
    to stand the arrow back up).
    The ring is a conic-gradient written inline by main.js `scrollToTop()`; it
    only supplies the percentage, and reads these two custom properties for the
-   colours, so the palette stays in CSS. Ring thickness = (outer - inner)/2 = 2px. */
+   colours, so the palette stays in CSS. Ring thickness = (outer - inner)/2 = 2px.
+   It enters upward, NOT sideways (the vendor's `translateX`): below `lg` this
+   button and the site-map button (`.sitemap-toggle`, components.css) reveal on
+   the same scroll, at the same height, one in each bottom corner — two different
+   slide directions there read as a glitch. Keep the two in step. */
 .progress {
   --progress-fill: var(--color-tertiary);
   --progress-track: var(--color-lineColor);
-  transform: translateX(20px);
+  transform: translateY(20px);
   transition: .3s ease-in-out;
   opacity: 0;
   visibility: hidden;
 }
 .progress.setvissible {
-  transform: translateX(0px);
+  transform: translateY(0);
   opacity: 1;
   visibility: visible;
 }
@@ -1346,4 +1454,231 @@ html.js.anims-ready body {
   opacity: 1;
   transition: opacity 0.15s ease;
   animation: none;
+}
+
+/* Fregio in cima alle pagine di testo e alle News (6 set 2026).
+   Vedi templates/Base/banner.html.twig per il perché sta fuori da .container. */
+.page-banner {
+  /* ALTEZZA FISSA, e fissa vuol dire indipendente dalla larghezza della
+     finestra: la banda è alta 240px a 400px di viewport come a 2000 (era 288 il
+     6 set 2026, poi 250, ora 240 su richiesta del committente il 7 set). È
+     l'unico numero da cambiare per alzarla o abbassarla, e non c'è più alcun
+     limite inferiore oltre il buon senso: nulla viene tagliato in verticale a
+     nessuna altezza (vedi object-fit sull'immagine). */
+  --banner-height: 240px;
+  height: var(--banner-height);
+  /* La banda sale FIN SOTTO la barra fissa e comincia nella stessa posizione:
+     il bordo superiore è a y=0, la barra le si appoggia sopra e — essendo
+     translucida con la sua ombra sfumata — il fregio le si intravede dietro.
+     Stessa tecnica dell'apertura in home (.hero-bg-under-header): annulla lo
+     spaziatore .header-innerHeight che la precede con un margine negativo.
+     --header-height la pubblica main.js (updatePadding); il fallback 0px fa
+     degradare la cosa a una banda che comincia sotto la barra, senza rompersi.
+     Conseguenza da tenere presente: dei 288px, i primi ~70 stanno dietro la
+     barra, quindi quelli che si vedono davvero sono ~218. */
+  margin-top: calc(-1 * var(--header-height, 0px));
+  overflow: hidden;
+  /* Contesto di posizionamento per l'immagine (assoluta, sotto tutto) e per il
+     velo scuro; e colonna flex che spinge il titolo in fondo alla banda —
+     "allineato verso il basso", 7 set 2026. In alto non ci starebbe: i primi
+     ~70px dei 240 sono dietro la barra del menu. */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* Il verde di fondo del fregio, campionato dal file (#587869): copre la banda
+     mentre l'immagine arriva, e su una finestra più larga del file (>4096px)
+     evita che ai lati compaia un vuoto. */
+  background-color: #587869;
+}
+.page-banner-image {
+  /* Fuori dal flusso, così l'unico elemento che la banda impagina è il titolo.
+     `inset: 0` + height 100% le fa coprire tutta la banda, barra compresa. */
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* `none`, NON `cover` né `contain`: nessuna scalatura, mai. L'immagine sta al
+     suo passo naturale (4096x288) e la finestra decide soltanto quanta se ne
+     veda. `cover` la ridimensionerebbe, che è esattamente ciò che non si vuole. */
+  /* `cover`, e NON `none`. Ci sono passato per `none` (6 set) pensando che
+     "altezza fissa senza scalature" volesse dire mostrare l'immagine al suo
+     passo nativo: con la banda più bassa dei 288px del file, però, `none` non
+     può che TAGLIARE in verticale, e il taglio ha decapitato le teste del
+     fregio (segnalato dal committente il 7 set 2026).
+
+     La misura che mi aveva tratto in inganno: contando per ogni RIGA quanti
+     pixel differiscono dal verde di fondo, il bordo alto sembrava vuoto (0%
+     alla prima riga, 3,7% alla decima). Ma una testa occupa poche colonne, e
+     nella media di 4096 pixel di larghezza scompare. Contando invece per
+     COLONNA dove comincia il disegno, il 29% delle colonne parte sopra la riga
+     38, e la prima parte dalla riga 6. **Su un disegno figurativo la media per
+     riga non dice nulla: va guardato il profilo per colonna.**
+
+     `cover` risolve senza rinunciare a niente di ciò che serviva:
+     - l'altezza della banda resta fissa;
+     - il fregio si vede TUTTO in altezza, teste comprese;
+     - la scala è **costante a ogni larghezza reale** — `cover` scala per
+       max(vw/4096, 240/288), e vw/4096 supera 0,833 solo oltre i 3413px di
+       viewport, quindi sotto quella soglia il fattore è sempre 0,833 e
+       ridimensionando la finestra il fregio non cresce né rimpicciolisce: si
+       scopre o si copre, che era la richiesta;
+     - lo 0,833 di riduzione è una volta sola e non si nota; su schermi a doppia
+       densità aiuta perfino la nitidezza.
+     `contain` invece no: rimpicciolirebbe il fregio per farlo stare tutto in
+     larghezza, cioè esattamente ciò che non si vuole. */
+  object-fit: cover;
+  object-position: center;
+}
+/* Velo scuro che sale dal basso, dietro al titolo. Non è decorazione: il fregio
+   ha zone chiare (i tralci in ocra, le carni delle teste) e la porzione che
+   capita sotto il titolo cambia con la larghezza della finestra, quindi la
+   leggibilità non si può verificare una volta per tutte. Il velo la rende
+   indipendente da cosa c'è dietro. Stessa idea dell'::after che scurisce
+   l'affresco dell'apertura in home.
+   Nero esplicito e non un token di palette: è un'ombra, e deve restare scura
+   qualunque cosa diventi la palette (vale la regola già annotata in CLAUDE.md
+   per .header-shadow). */
+.page-banner::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  /* Corto e leggero: a 62% di altezza e 0,5 di nero sbiancava la metà
+     inferiore del fregio, cioè la parte che si deve vedere (provato e scartato,
+     7 set 2026). Il grosso della leggibilità lo fa già il text-shadow di
+     .hero-copy-shadow: questo velo serve solo per i punti in cui dietro il
+     titolo capita un tralcio in ocra chiara. Se il titolo diventasse più grande
+     o più chiaro, alzare 0,34 prima di allungare il 42%. */
+  height: 42%;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.34), rgb(0 0 0 / 0));
+  pointer-events: none;
+}
+/* Lo stacco fra la banda e il contenuto che la segue.
+   `.section-spacing-lg` da sola mette 56/80/96/100px per lato, pensati per una
+   sezione che comincia con la propria intestazione. Da quando il titolo è
+   salito nella banda quei 100px lasciavano l'articolo staccato, e la misura
+   giusta l'ha data il committente (7 set 2026): **lo spazio sotto la banda deve
+   essere uguale a quello fra il titolo e il fondo della banda.**
+
+   Quello spazio va misurato sull'INCHIOSTRO, non sui riquadri: con interlinea
+   1,15 il riquadro del titolo è più alto delle lettere, quindi i 22px di
+   padding-bottom di .page-banner-copy non sono ciò che si vede. Misurato con le
+   metriche del font (canvas measureText, actualBoundingBox*), lo spazio reale
+   fra il fondo delle lettere del titolo e il bordo della banda è **30,8px a
+   30px di corpo, 32,2 a 36, 34,2 a 42**.
+
+   Da qui il valore: il residuo fra il padding e la prima riga di testo — mezza
+   interlinea più la differenza fra ascendente del font e altezza effettiva
+   delle lettere — vale ~5px, quindi il padding sta ~5px sotto il bersaglio. Un
+   numero solo per tutte le larghezze, invece di quattro scalini da tenere
+   allineati: lo scarto residuo resta entro 3px, che a queste misure non si
+   vedono. Verificato contando i pixel dello screenshot, non le metriche del
+   font — il perché è nella nota di CLAUDE.md.
+   28 -> 33px il 7 set 2026, insieme ai 22 -> 27 di .page-banner-copy: il
+   committente ha chiesto +5px per lato. **I due valori vanno mossi insieme.**
+
+   Solo padding-TOP: sotto, la sezione deve continuare a chiudere come tutte le
+   altre. Selettore a due classi (0,2,0) e non una, così vince su
+   `.section-spacing-lg` senza dipendere dall'ordine nel file e senza
+   `!important` — e senza sperare in una utility, che qui perderebbe: questo
+   foglio è deliberatamente fuori dai layer di Tailwind. */
+.section-spacing-lg.section-spacing-after-banner {
+  /* 33px, era 28. Sempre in coppia con il padding-bottom di
+     .page-banner-copy: vedi lì. */
+  padding-top: 33px;
+}
+/* …e il primo blocco non porta il proprio margine superiore.
+   È la riga che rende SIGNIFICATIVO il 28px qui sopra. `.article-content p` ha
+   `margin-top: 1.25em`, cioè 16px o 20px secondo la fascia, e siccome
+   .border-container ha un padding quel margine non collassa: si SOMMA. Senza
+   questa riga il padding andrebbe messo a ~9px per compensare — un numero che
+   funziona solo per coincidenza, e che si romperebbe in silenzio se cambiassero
+   le regole della prosa o se un partial cominciasse con qualcosa che ha margini
+   diversi da un <p>. Azzerato il margine, il padding È la distanza.
+   Solo il PRIMO blocco: i paragrafi successivi tengono il loro 1.25em. */
+.section-spacing-after-banner .article-content > :first-child {
+  margin-top: 0;
+}
+.page-banner-copy {
+  /* Sopra immagine e velo. z-index sul contenuto, non sul velo, così l'ordine
+     non dipende da quanti strati si aggiungono sotto. */
+  position: relative;
+  z-index: 1;
+  /* 27px, era 22 (7 set 2026: "un po' troppo attaccati, +5px ciascuno").
+     Va tenuto in coppia con il padding-top di .section-spacing-after-banner:
+     i due formano lo spazio simmetrico attorno al bordo della banda, e
+     muoverne uno solo rompe l'uguaglianza. Misurato sui pixel resi, questi due
+     valori danno 39px sopra e 39px sotto. */
+  padding-bottom: 27px;
+}
+/* Titoli in Baskerville Display PT. Esiste come classe, e non come dichiarazione
+   ripetuta caso per caso, perché la faccia e il peso vanno decisi in UN posto:
+   la famiglia pubblica una sola incisione, 400 roman, e chiederle del grassetto
+   la fa sintetizzare dal browser. Chi applica questa classe eredita anche il
+   `font-weight: 400` che la mette in sicurezza — e deve TOGLIERE dall'elemento
+   le eventuali utility di peso (`font-semibold` e simili): essendo utility
+   perderebbero comunque contro questo foglio non layerizzato, ma resterebbero
+   lì a raccontare una bugia a chi legge il template.
+   Perché non sta sugli h1-h6 globali: i titoli delle pagine demo portano
+   `font-semibold`, e diventerebbero tutti finti-grassetti.
+   NB — il default di TUTTI i titoli del sito resta Libre Baskerville, perché
+   base.css assegna agli h1-h6 `var(--font-urbanist)`, che in questa palette
+   vale Libre Baskerville (i nomi dei token sono del fornitore, i valori no).
+   Questa classe e la regola dell'hero sono i due soli modi di scostarsene.
+   Vedi docs/hero.md e il commento di --font-baskerville in theme.css. */
+.display-heading {
+  font-family: var(--font-baskerville);
+  font-weight: 400;
+}
+.page-banner-title {
+  /* La calce chiara della palette sul verde del fregio dà 4,37:1 — sopra il 3:1
+     che WCAG chiede a un testo grande, e il text-shadow di .hero-copy-shadow
+     copre i punti in cui dietro capita un tralcio chiaro. Il colore di default
+     degli h2 è --color-offWhite, cioè umbra scura: qui sarebbe illeggibile. */
+  color: var(--color-secondary);
+  margin: 0;
+  /* Baskerville Display PT, la stessa faccia dei titoli dell'apertura in home
+     (richiesta del committente, 7 set 2026). Il token porta con sé il ripiego su
+     Libre Baskerville, quindi se il file non arriva la pagina non resta scoperta.
+
+     PESO 400 ESPLICITO, e non è pedanteria: questa famiglia pubblica UNA SOLA
+     incisione, 400 roman. Qualunque cosa le chieda del grassetto — una utility
+     `font-semibold` come quelle delle pagine demo, o un `<strong>` dentro il
+     titolo — la fa sintetizzare dal browser, che la sporca. È lo stesso motivo
+     per cui in home il font è legato a `[data-hero-section] :is(h1, h2)` e non
+     agli h1/h2 di tutto il sito.
+     Faccia e peso arrivano da .display-heading, che l'elemento porta accanto a
+     questa classe: qui resta solo ciò che è specifico della banda. */
+  /* "Leggermente più grande", con la correzione ottica dentro il conto. La
+     faccia ha l'occhio medio piccolo e allo stesso corpo legge più piccola
+     della precedente: il progetto ha già fissato 1,15 come fattore (vedi
+     --heading-scale in sections.css per l'hero e docs/hero.md). Quindi i 24/26px
+     dell'h2 di base.css sarebbero diventati 30/34. Il committente ha poi chiesto
+     **42px** (7 set 2026), che è la misura da `lg` in su.
+
+     42px NON possono valere a ogni larghezza, ed è una questione di capienza,
+     non di gusto: la banda ha altezza fissa e non cresce, e a 42px con
+     interlinea 1,15 ogni riga costa 48px. Lo spazio utile sotto la barra è ~170px
+     meno i 22 di respiro dal fondo, cioè ~148px: tre righe (145px) sono il
+     massimo che ci sta. Su un telefono da 390px un titolo come "Il Sistema dei
+     Servizi Educativi e Formativi" a 42px andrebbe a QUATTRO righe (193px) e
+     verrebbe tagliato in alto da `overflow: hidden`.
+     Quindi una scala a tre scalini, con l'idioma già usato dalle scale di
+     base.css: 30 -> 36 -> 42. Alzando ancora il valore di `lg`, va rifatto il
+     conto delle righe — o alzata --banner-height.
+     Numeri scritti per esteso e non `calc()` su --heading-scale: quel token lo
+     leggono solo la scala h1 e .hero-subtitle, non l'h2, quindi qui sarebbe un
+     moltiplicatore finto. */
+  font-size: 30px;
+  @media (width >= 640px) {
+    font-size: 36px;
+  }
+  @media (width >= theme(--breakpoint-lg)) {
+    font-size: 42px;
+  }
+  /* Più stretta della scala di base: a 34px una faccia da display vuole meno
+     interlinea, e i titoli lunghi vanno a capo dentro una banda che NON cresce
+     (vedi il conto dello spazio in CLAUDE.md). */
+  line-height: 1.15;
 }

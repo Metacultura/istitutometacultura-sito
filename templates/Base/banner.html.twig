@@ -1,0 +1,44 @@
+{# Fregio a grottesche in cima alle pagine di testo e alle News, con il titolo
+   della pagina dentro (6-7 set 2026).
+
+   Si aspetta una variabile `title`; senza, stampa la sola banda:
+     {% include 'Base/banner.html.twig' with {title: page.title} %}
+
+   POSIZIONE. Occupa la stessa posizione della barra del menu: il bordo
+   superiore è a y=0, la barra le si appoggia sopra, e siccome è translucida
+   (80% di --color-navbarBackground più blur) con la sua ombra sfumata, il fregio
+   le si intravede dietro. Il margine negativo che lo ottiene sta in
+   `.page-banner` (sections.css) e annulla lo spaziatore .header-innerHeight
+   scritto subito sopra nel template: è la stessa tecnica di
+   .hero-bg-under-header in home.
+
+   Sta FUORI da .container di proposito — il disegno non ha estremi, i motivi
+   sono già tagliati ai bordi del file, quindi va a filo pagina — ma il TITOLO
+   dentro sì: ripete container / border-container / max-w-[1080px] come i
+   template che lo includono, così cade esattamente sulla verticale del testo
+   della pagina. Se cambia la colonna del testo, va cambiata anche qui.
+
+   Il titolo è ancorato in basso (`justify-content: flex-end` sulla banda): i
+   primi ~70px dei 240 stanno dietro la barra, quindi in alto non ci starebbe.
+
+   alt="" e nessun aria-hidden sull'involucro: l'immagine è decorazione, ma il
+   titolo NON lo è — aria-hidden sul contenitore lo nasconderebbe ai lettori di
+   schermo, che si troverebbero una pagina senza intestazione. #}
+<div class="page-banner">
+  <img
+    class="page-banner-image"
+    src="{{ asset('assets/img/banner.avif') }}"
+    alt=""
+    fetchpriority="high"
+    decoding="async"
+  />
+  {% if title is defined and title %}
+    <div class="page-banner-copy container">
+      <div class="border-container">
+        <div class="max-w-[1080px] w-full mx-auto">
+          <h2 class="page-banner-title display-heading hero-copy-shadow">{{ title }}</h2>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>

@@ -19,11 +19,19 @@
   --font-urbanist: "Libre Baskerville", "Urbanist", sans-serif;
   --font-dmSans: "Libre Baskerville", "DM Sans", sans-serif;
   --font-instrument: "Libre Baskerville", "Instrument Serif", serif;
-  /* Baskerville Display PT (ParaType) — the hero headline face. Self-hosted
+  /* Baskerville Display PT (ParaType) — the display headline face. Self-hosted
    * like every other family here (@font-face in fonts.css, files in
    * public/assets/fonts/) under a purchased web licence. One cut only,
    * 400 roman, so do not ask this family for bold or italic — it would be
-   * synthesised. Libre Baskerville is the fallback. */
+   * synthesised. Libre Baskerville is the fallback.
+   * TWO users, both narrowly scoped on purpose (never set on h1-h6 globally —
+   * the demo pages' headings carry `font-semibold` and would render faux-bold):
+   * the home hero (`[data-hero-section] :is(h1, h2)`) and, since 7 set 2026,
+   * the page-banner title (`.page-banner-title`), i.e. every text page and
+   * every News page. **That second user changed the licence arithmetic**: the
+   * ParaType tier is capped on PAGEVIEWS summed across all the organisation's
+   * sites, and until then the face was downloaded on the home page only. Now
+   * practically every pageview of this site counts against it. */
   --font-baskerville: "Baskerville Display PT", "Libre Baskerville", Baskerville, serif;
 
   /* Brand palette — drawn from the home-v1 hero fresco
@@ -67,15 +75,41 @@
    * `lg` is the exception: the vendor's 1025px went to 1200px on 2026-08-04 and
    * settled at **1100px** on 2026-08-16 (the user's call, and final). Every lg
    * media query in those files now reads `theme(--breakpoint-lg)`, so this line
-   * is genuinely the only place. It also drives the desktop/mobile navbar split
-   * — the hamburger, the mobile menu panel and the desktop nav all flip here,
-   * which is what makes the value a FIT constraint and not just a taste one:
-   * 1100px is the narrowest width where logo + menu + button still sit in the
-   * bar (~35px of gap each side; at 1025px they overflow by ~3px). If the menu
-   * gains items or longer labels, re-measure before assuming this still fits. */
+   * is genuinely the only place.
+   *
+   * `lg` USED to double as the desktop/mobile navbar split. It does not any
+   * more — see `--breakpoint-navbar` below (2026-09-05). `lg` is now purely a
+   * content breakpoint (heading ladders in base.css, section layouts in
+   * sections.css, the `.container` gutter, every `lg:` utility in the page
+   * templates) and moving it no longer risks breaking the bar. */
   --breakpoint-sm: 640px;
   --breakpoint-md: 769px;
   --breakpoint-lg: 1100px;
   --breakpoint-xl: 1280px;
   --breakpoint-2xl: 1536px;
+
+  /* The desktop/mobile NAVBAR split, and nothing else (added 2026-09-05).
+   * The hamburger, the mobile menu panel, the desktop nav row and the
+   * arrow-flip rules all flip here; every navbar media query in components.css
+   * reads `theme(--breakpoint-navbar)` and the two navbar templates use the
+   * `navbar:` utility variant this token generates, so this line is the only
+   * place. It is a FIT constraint, not a taste one — measured with Chromium
+   * headless on 2026-09-05, at the container gutter of 48px that `lg` gives
+   * between 1100 and 1279px:
+   *
+   *   logo 280 + menu 793.2 = 1073.2px of content.
+   *   menu 793.2 = 5 voci (531.2) + "Accedi ai Servizi" compatto (142)
+   *                + 5 gaps of 24 (120).
+   *   viewport 1200 -> container 1104 -> 30.8px of logo->menu gap. Fits.
+   *   viewport 1100 -> container 998  -> -75px. The logo, a shrinkable flex
+   *                    item, absorbed it and collapsed from 280 to 191px.
+   *
+   * That overflow is why the split was moved off `lg` (1100) to 1200 when the
+   * menu gained "L'Accademia" and swallowed the CTA button: the user's call was
+   * an always-intact logo over a wider desktop row. Re-measure this value
+   * whenever the logo, the CTA or the menu copy changes width — the recipe is
+   * in docs/navbar.md. Keep it BELOW `xl` (1280): at `xl` the container gutter
+   * widens to 64px, so a split placed there would be measuring a different
+   * container than the one it has to fit in. */
+  --breakpoint-navbar: 1200px;
 }

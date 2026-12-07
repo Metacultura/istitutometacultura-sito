@@ -1,5 +1,11 @@
 {% extends 'Base/base.html.twig' %}
 
+{# Questa pagina apre immagini con data-fslightbox: la libreria sta qui,
+   non nel layout, perché la usano solo quattro pagine. #}
+{% block vendor_scripts %}
+    <script src="{{ asset('assets/js/plugin-lightbox.js') }}" defer></script>
+{% endblock %}
+
 {% block content %}
 
 {% include 'Base/navbar.html.twig' %}
@@ -111,6 +117,9 @@ homeBtn.addEventListener(&quot;click&quot;, (e) =&gt; {
 
 <!-- templates/Base/Home/index/scrollTop.html.twig -->
 {% include 'Base/Home/index/scrollTop.html.twig' %}
+
+<!-- templates/Base/Home/index/siteMap.html.twig -->
+{% include 'Base/Home/index/siteMap.html.twig' %}
 
 <!-- templates/Base/Home/index/symbol.html.twig -->
 {% include 'Base/Home/index/symbol.html.twig' %}

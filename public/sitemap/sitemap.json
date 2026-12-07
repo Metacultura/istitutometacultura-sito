@@ -21,21 +21,7 @@
     ],
     "roots": [
         {
-            "content": "Le Botteghe formano gli editor digitali e creano le nuove edizioni digitali per la Bibliomediateca e formanol gli iperautori e creano gli strumenti epr la Scuola",
-            "payload": {
-                "id": "c0c7646ec2176d0b40cb7083"
-            },
-            "children": []
-        },
-        {
-            "content": "II Circolo fornisce alle Botteghe le risorse di Archivio da editare per la Bibliomediateca e da valorizzare ricavando nuvi strumenti per la Scuola",
-            "payload": {
-                "id": "91ca5dd7df9d95b277a2ce82"
-            },
-            "children": []
-        },
-        {
-            "content": "L'Istituto MetaCultura Accademia dell'Arte Narrativa APS",
+            "content": "L’Istituto MetaCultura Accademia dell’Arte Narrativa APS",
             "payload": {
                 "id": "621ac854017d3cf3fa80c6d2"
             },
@@ -48,9 +34,10 @@
                     },
                     "children": [
                         {
-                            "content": "L'Accademia",
+                            "content": "<a href=\"/\">L'Accademia</a>",
                             "payload": {
-                                "id": "6bb5cf7678e096240b943adc"
+                                "id": "6bb5cf7678e096240b943adc",
+                                "href": "/"
                             },
                             "children": []
                         },
@@ -118,7 +105,7 @@
                     ]
                 },
                 {
-                    "content": "L'infrastrutttura",
+                    "content": "L’Infrastrutttura",
                     "payload": {
                         "id": "0d3785161ce3e7866293681f",
                         "dir": "right"
@@ -712,7 +699,7 @@
             ]
         },
         {
-            "content": "L'Accademia Umanistica dell'Arte Narrativa e Compositiva",
+            "content": "L’Accademia Umanistica dell’Arte Narrativa e Compositiva",
             "payload": {
                 "id": "6a50fcd9f145d5c1dcf90c7e",
                 "anchor": {
@@ -854,7 +841,7 @@
                     ]
                 },
                 {
-                    "content": "Il Magazine L'Umanista",
+                    "content": "Il Magazine L’Umanista",
                     "payload": {
                         "id": "c7ecbd41c82875d6be506ef4",
                         "dir": "left"
@@ -929,7 +916,7 @@
                     ]
                 },
                 {
-                    "content": "L'Orchestra MAiC Music Academy",
+                    "content": "L’Orchestra MAiC Music Academy",
                     "payload": {
                         "id": "3a4cbc2ed4edc9f2625af8a6",
                         "dir": "left"
@@ -940,297 +927,6 @@
                     "content": "Il Cartellone degli Spettacoli e delle Mostre",
                     "payload": {
                         "id": "3ed2b470d59803680a0ac663",
-                        "dir": "left"
-                    },
-                    "children": []
-                }
-            ]
-        },
-        {
-            "content": "I Contenuti",
-            "payload": {
-                "id": "5f1fd463c76dcf3a2aebf615"
-            },
-            "children": [
-                {
-                    "content": "Le riedizioni digitali dei classici in versioni autoriali",
-                    "payload": {
-                        "id": "18886d44ea87f490f68d5e72",
-                        "dir": "left"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "Le mostre multimediali",
-                    "payload": {
-                        "id": "ca8a38cb73971fa90d7e0431",
-                        "dir": "left"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "Gli Studi",
-                    "payload": {
-                        "id": "2442c8a3aa1b6df19713c820",
-                        "dir": "left"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "Le letture didattiche dei classici",
-                    "payload": {
-                        "id": "495cf78ce7eeee2f739c85fa",
-                        "dir": "left"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "GLi Studi e le Teorie scientifiche",
-                    "payload": {
-                        "id": "3e41d4d620f3956c5f99f8b5",
-                        "dir": "left"
-                    },
-                    "children": []
-                }
-            ]
-        },
-        {
-            "content": "I Progetti",
-            "payload": {
-                "id": "f2169f459b1faf11ce422205"
-            },
-            "children": [
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/favole-e-proverbi\">Favole e Proverbi: Tutta la Saggezza del Mondo</a>",
-                    "payload": {
-                        "id": "aeec5dc7ac640f8abb8c41bf",
-                        "href": "/sistemi-di-studio-reticolare/favole-e-proverbi",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/favole-e-proverbi/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/il-mondo-incantato-delle-grandi-fiabe-di-magia\">Il Mondo Incantato delle Grandi Fiabe di Magia</a>",
-                    "payload": {
-                        "id": "328f0c0ab0d08a876e6aea56",
-                        "href": "/sistemi-di-studio-reticolare/il-mondo-incantato-delle-grandi-fiabe-di-magia",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/il-mondo-incantato-delle-grandi-fiabe-di-magia/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/la-saga-di-babar\">La Saga di Babar l'Elefantino</a>",
-                    "payload": {
-                        "id": "49913df1a36e173fea94ce18",
-                        "href": "/sistemi-di-studio-reticolare/la-saga-di-babar",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/la-saga-di-babar/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/la-saga-di-peter-pan-e-le-fate\">La Saga di Peter Pan e le fate</a>",
-                    "payload": {
-                        "id": "84e81733781c7e940436de2a",
-                        "href": "/sistemi-di-studio-reticolare/la-saga-di-peter-pan-e-le-fate",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/la-saga-di-peter-pan-e-le-fate/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/le-avventure-di-alice-nel-paese-degli-ipertesti\">Le avventure di Alice nel Paese degli Ipertesti</a>",
-                    "payload": {
-                        "id": "3a1d3ad4b808ad68742b328e",
-                        "href": "/sistemi-di-studio-reticolare/le-avventure-di-alice-nel-paese-degli-ipertesti",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/le-avventure-di-alice-nel-paese-degli-ipertesti/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/pinocchio-e-le-storie-di-giocattoli\">Pinocchio e le storie di Giocattoli</a>",
-                    "payload": {
-                        "id": "96ab5f973f0142b9b82c3897",
-                        "href": "/sistemi-di-studio-reticolare/pinocchio-e-le-storie-di-giocattoli",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/pinocchio-e-le-storie-di-giocattoli/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/storie-di-natale\">Storie di Natale: Dickens, Andersen, Britten, Hoffmann</a>",
-                    "payload": {
-                        "id": "84be16e0f4cd5d529e69951c",
-                        "href": "/sistemi-di-studio-reticolare/storie-di-natale",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/storie-di-natale/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/grandi-speranze-o-il-racconto-di-formazione\">Grandi Speranze o Il racconto di formazione</a>",
-                    "payload": {
-                        "id": "7323e9049e6e4f607790e95d",
-                        "href": "/sistemi-di-studio-reticolare/grandi-speranze-o-il-racconto-di-formazione",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/grandi-speranze-o-il-racconto-di-formazione/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/cyrano-rostand-welles\">Cyrano . Rostand - Welles</a>",
-                    "payload": {
-                        "id": "cd07374a47524ffd8cecc283",
-                        "href": "/sistemi-di-studio-reticolare/cyrano-rostand-welles",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/cyrano-rostand-welles/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/wilde-lubitsch-lady-widermeres-fan\">Wilde - Lubitsch: Lady Windermere's Fan</a>",
-                    "payload": {
-                        "id": "970964840d1ad2ba86e974e0",
-                        "href": "/sistemi-di-studio-reticolare/wilde-lubitsch-lady-widermeres-fan",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/wilde-lubitsch-lady-widermeres-fan/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/ernst-lubitsch-o-larte-della-variazione\">Ernst Lubitsch e l'Arte della variazione</a>",
-                    "payload": {
-                        "id": "f8b7e2482b807837da13a60a",
-                        "href": "/sistemi-di-studio-reticolare/ernst-lubitsch-o-larte-della-variazione",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/ernst-lubitsch-o-larte-della-variazione/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/auteurstudio\">Il Segreto Ritrovato: a lezione dagli auteurs per imparare come fare arte con il cinema</a>",
-                    "payload": {
-                        "id": "d74d7618de60cc81cb704f7a",
-                        "href": "/sistemi-di-studio-reticolare/auteurstudio",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/auteurstudio/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/la-conversazione-truffaut-hitchcock\">Truffaut-Hitchcock: Il dialogo ininterrotto di due autori-studiosi, sul cinema e attraverso il cinema</a>",
-                    "payload": {
-                        "id": "1f26840397eb3e3f13d5c007",
-                        "href": "/sistemi-di-studio-reticolare/la-conversazione-truffaut-hitchcock",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/la-conversazione-truffaut-hitchcock/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/la-narrazione-multiespressiva-o-il-teatro-musicale\">La Narrazione Multiespressiva o Il Teatro Musicale</a>",
-                    "payload": {
-                        "id": "9847d08cdbf78fe7c639551f",
-                        "href": "/sistemi-di-studio-reticolare/la-narrazione-multiespressiva-o-il-teatro-musicale",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/la-narrazione-multiespressiva-o-il-teatro-musicale/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/la-tetralogia-dell-anello\">Wagner, Stassen, Rackham e L’Anello del Nibelungo</a>",
-                    "payload": {
-                        "id": "62c8250ec810544e3c0f0aab",
-                        "href": "/sistemi-di-studio-reticolare/la-tetralogia-dell-anello",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/la-tetralogia-dell-anello/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/roberto-rossellini-e-la-polienciclopedia-della-tradizione-umanistica\">Roberto Rossellini e la Polienciclopedia della Tradizione Umanistica</a>",
-                    "payload": {
-                        "id": "d917edc7faa7b89b51748d25",
-                        "href": "/sistemi-di-studio-reticolare/roberto-rossellini-e-la-polienciclopedia-della-tradizione-umanistica",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/roberto-rossellini-e-la-polienciclopedia-della-tradizione-umanistica/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "<a href=\"/sistemi-di-studio-reticolare/antropo-logica\">Antropo-Logica</a>",
-                    "payload": {
-                        "id": "06f4edfe4819f843df5269dc",
-                        "href": "/sistemi-di-studio-reticolare/antropo-logica",
-                        "dir": "left",
-                        "oldHref": "https://istitutometacultura.org/sistemi-di-studio-reticolare/antropo-logica/",
-                        "status": "todo"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "Shakespeare in mind",
-                    "payload": {
-                        "id": "1c170048c60983ae65104090",
-                        "dir": "left"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "le fiabe in lettera di Beatrix Potter",
-                    "payload": {
-                        "id": "7dcb48cffd5d80e5049cc843",
-                        "dir": "left"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "Il regalo più grande o la vita è meravigliosa: Charled Dickens, Philip Van Doren Stern, Frank Capra",
-                    "payload": {
-                        "id": "dfe82ab988242404a12eda7a",
-                        "dir": "left"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "Viaggiare per raccontare, racontare per viaggiare: Antoine De Saint-Exupéry",
-                    "payload": {
-                        "id": "b1c7d8d282d9a1fd003c9714",
-                        "dir": "left"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "Barrie-Scot: la collaborazione tra scrittori ed esploratori",
-                    "payload": {
-                        "id": "c65aec9e60cc0891e8f6cdb3",
-                        "dir": "left"
-                    },
-                    "children": []
-                },
-                {
-                    "content": "La Buona ventura del Signor Bonaventura",
-                    "payload": {
-                        "id": "3b7d583ba3a2b373eb5deb2d",
                         "dir": "left"
                     },
                     "children": []

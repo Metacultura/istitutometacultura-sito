@@ -16,14 +16,16 @@
           <div class="border-container"></div>
         </div>
       </div>
+
+      <!-- templates/Base/banner.html.twig -->
+      {% include 'Base/banner.html.twig' with {title: page.title} %}
       <!-- Article Area Start -->
       <section class="section-bottom-border relative z-1 bg-secondary">
         <div class="container">
-          <div class="border-container section-spacing-lg" data-sttr-wrapper>
-            <div class="max-w-[1080px] w-full mx-auto">
-              <h2>{{ page.title }}</h2>
-            </div>
-            <div class="max-w-[1080px] mx-auto mt-10">
+          <div class="border-container section-spacing-lg section-spacing-after-banner" data-sttr-wrapper>
+            {# Il titolo della pagina è dentro la banda del fregio qui sopra
+               (7 set 2026), non più in testa all'articolo. #}
+            <div class="max-w-[1080px] mx-auto">
               {# The <article class="article-content"> wrapper lives inside each partial,
                  so the partials open correctly styled in Pinegrow. #}
               {% include page.template %}
@@ -38,8 +40,14 @@
     </div>
   </div>
 
+  <!-- templates/Base/Home/index/popup.html.twig -->
+  {% include 'Base/Home/index/popup.html.twig' %}
+
   <!-- templates/Base/Home/index/scrollTop.html.twig -->
   {% include 'Base/Home/index/scrollTop.html.twig' %}
+
+  <!-- templates/Base/Home/index/siteMap.html.twig -->
+  {% include 'Base/Home/index/siteMap.html.twig' %}
 
   <!-- templates/Base/Home/index/symbol.html.twig -->
   {% include 'Base/Home/index/symbol.html.twig' %}

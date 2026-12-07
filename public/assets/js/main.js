@@ -472,6 +472,12 @@ menuToggle();
 
 // Client Logo Slider
 function initLogoSlider(selector, options = {}) {
+  // Stessa ragione della guardia sul testimonial-slider: Swiper lo carica solo
+  // la pagina che ha uno slider, e questa funzione viene chiamata comunque
+  // (in fondo al file, su '.logo-auto-slider'). Senza questa riga, su ogni
+  // pagina senza Swiper parte un ReferenceError.
+  if (typeof Swiper === 'undefined' || !document.querySelector(selector)) return null;
+
   const defaults = {
     spaceBetween: 50,
     centeredSlides: true,
@@ -686,34 +692,40 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 // Home V2 Testimonial Sider
-new Swiper('.testimonial-slider', {
-  loop: true,
-  speed: 1000,
-  autoplay: {
-    delay: 2000,
-    disableOnInteraction: false,
-    pauseOnMouseEnter: true,
-  },
-  slidesPerView: 3,
-  paginationClickable: true,
-  spaceBetween: 20,
-  autoHeight: true,
-  breakpoints: {
-    1920: {
-      slidesPerView: 3,
+// Swiper non sta più nel layout: lo carica solo la pagina che ha davvero uno
+// slider (blocco `vendor_scripts` in index-2.html.twig). Senza questa guardia,
+// su ogni altra pagina qui partirebbe un ReferenceError che fermerebbe main.js
+// a metà, e con lui tutto ciò che viene dopo — menu del footer compreso.
+if (typeof Swiper !== 'undefined' && document.querySelector('.testimonial-slider')) {
+  new Swiper('.testimonial-slider', {
+    loop: true,
+    speed: 1000,
+    autoplay: {
+      delay: 2000,
+      disableOnInteraction: false,
+      pauseOnMouseEnter: true,
     },
-    1028: {
-      slidesPerView: 2,
+    slidesPerView: 3,
+    paginationClickable: true,
+    spaceBetween: 20,
+    autoHeight: true,
+    breakpoints: {
+      1920: {
+        slidesPerView: 3,
+      },
+      1028: {
+        slidesPerView: 2,
+      },
+      640: {
+        slidesPerView: 1,
+      }
     },
-    640: {
-      slidesPerView: 1,
-    }
-  },
-  navigation: {
-    nextEl: ".tmnl-slider-next",
-    prevEl: ".tmnl-slider-prev",
-  },
-});
+    navigation: {
+      nextEl: ".tmnl-slider-next",
+      prevEl: ".tmnl-slider-prev",
+    },
+  });
+}
 
 
 // Footer Menu
@@ -1230,6 +1242,25 @@ function initAnimations() {
           { y: -100, opacity: 0,filter: "blur(16px)"  },
           { y: 0, opacity: 1, duration: 0.6,filter: "blur(0px)" , ease: "power3.out" },
           "-=0.8"
+        );
+      }
+      // The site-map button (templates/Base/Home/index/siteMap.html.twig) is
+      // page chrome living outside the hero, but on THIS page it must not pop
+      // onto the black fresco while the entrance is still running — so it rides
+      // up with the navbar above, on the same duration and ease. Appended at the
+      // end of the timeline, so it shifts nothing before it.
+      // The attribute, not the button, is the selector: sitemap.js stamps it
+      // only when the hero should own the entrance (desktop widths). Below lg
+      // the button waits for the first scroll instead, and stamping nothing here
+      // is what leaves it alone — so the breakpoint is never restated in this
+      // file. These inline styles are also what suppress the .is-ready class.
+      const siteMapToggle = document.querySelector('[data-sitemap-hero-entrance]');
+      if (siteMapToggle) {
+        tl.fromTo(
+          siteMapToggle,
+          { autoAlpha: 0, y: 20 },
+          { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out" },
+          "-=0.6"
         );
       }
       // ScrollTrigger attached separately to timeline
@@ -1785,40 +1816,415 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // light box popup script
 document.addEventListener("DOMContentLoaded", () => {
-  const preview = document.getElementById("aboutVideoPreview");
   const modal = document.getElementById("videoModal");
   const closeBtn = document.getElementById("closeVideoModal");
   const modalVideo = document.getElementById("modalVideo");
 
-  if (preview) {
-    preview.addEventListener("click", () => {
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      modalVideo.play(); // play on open
-      document.body.style.overflow = "hidden"; // prevent scroll
-    });
+  if (!modal || !closeBtn || !modalVideo) return;
+
+  function lockScroll(locked) {
+    // ScrollSmoother transforms #smooth-content, so body{overflow:hidden}
+    // alone does not freeze the page — pause the smoother too (same as
+    // sitemap.js lockScroll(); see docs/scrolling.md).
+    const smoother = window.ScrollSmoother && window.ScrollSmoother.get();
+    if (smoother) smoother.paused(locked);
+    document.body.style.overflow = locked ? "hidden" : "";
   }
 
-  if (closeBtn) {
-    closeBtn.addEventListener("click", () => {
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      modalVideo.pause();
-      modalVideo.currentTime = 0;
-      document.body.style.overflow = ""; // restore scroll
-    });
+  function openModal(src) {
+    // A `src` attribute wins over the <source> child, so this switches the
+    // popup to whatever file the trigger asked for.
+    if (src && modalVideo.getAttribute("src") !== src) {
+      modalVideo.setAttribute("src", src);
+    }
+    // .is-open is the whole open/close animation (components.css #videoModal);
+    // do not reintroduce Tailwind's `hidden` here — it would kill the fade.
+    modal.classList.add("is-open");
+    const played = modalVideo.play(); // play on open
+    if (played && played.catch) played.catch(() => {});
+    lockScroll(true);
   }
+
+  function closeModal() {
+    if (!modal.classList.contains("is-open")) return;
+    modal.classList.remove("is-open");
+    modalVideo.pause();
+    modalVideo.currentTime = 0;
+    lockScroll(false);
+  }
+
+  // Home v2: the autoplaying preview IS the trigger.
+  const preview = document.getElementById("aboutVideoPreview");
+  if (preview) {
+    preview.addEventListener("click", () => openModal(""));
+  }
+
+  // Content pages: any <img data-video-popup="…/file.mp4"> gets a play button
+  // overlaid on it (.imc-video-thumb* in sections.css). Built here rather than
+  // written into templates/pages/*.html.twig so the partials stay plain text +
+  // images for the owner's external editor (docs/text-editor-app.md) — the
+  // attribute on the <img> is the whole opt-in.
+  document.querySelectorAll("img[data-video-popup]").forEach((img) => {
+    const src = img.getAttribute("data-video-popup");
+
+    const wrap = document.createElement("span");
+    wrap.className = "imc-video-thumb";
+    // Hand the float to the wrapper; the img keeps its class for border/padding.
+    const align = ["alignleft", "alignright", "aligncenter"].find((c) =>
+      img.classList.contains(c)
+    );
+    if (align) wrap.dataset.align = align;
+    img.parentNode.insertBefore(wrap, img);
+    wrap.appendChild(img);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "imc-video-thumb-btn";
+    // Optional corner placement, written by HyperEdit:
+    // data-video-popup-pos="top-left|top-right|bottom-left|bottom-right"
+    const pos = img.getAttribute("data-video-popup-pos");
+    if (pos) btn.dataset.pos = pos;
+    btn.setAttribute(
+      "aria-label",
+      img.getAttribute("data-video-label") || "Riproduci il video"
+    );
+    const icon = document.createElement("img");
+    icon.src = "/assets/img/play-button-simple.svg";
+    icon.alt = "";
+    icon.width = 80;
+    icon.height = 80;
+    btn.appendChild(icon);
+    wrap.appendChild(btn);
+
+    // The picture is part of the hit area, like the home preview video.
+    wrap.style.cursor = "pointer";
+    wrap.addEventListener("click", () => openModal(src));
+  });
+
+  // No download: the native menu item is dropped by controlslist in the
+  // template, this drops "Save video as…" from the right-click menu. Both are
+  // deterrents only — the mp4 is still a plain URL under /assets/.
+  modalVideo.addEventListener("contextmenu", (e) => e.preventDefault());
+
+  closeBtn.addEventListener("click", closeModal);
 
   // close on overlay click
-  if(modal){
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) {
-        closeBtn.click();
-      }
-    });
-  }
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+  });
 });
 
+
+// zoomable image lightbox script
+// Opt in per picture with data-zoom-popup on the <a> that wraps it; the href is
+// the file the viewer loads, so it may be a bigger master than the src shown in
+// the column. That one attribute is the whole opt-in — nothing else is written
+// into templates/pages/*.html.twig, same rule as the video popup above: the
+// partials stay plain text + images for the owner's external editor
+// (docs/text-editor-app.md).
+// Deliberately NOT fslightbox (it IS bundled, inside plugin.js): the free build
+// has no zoom, and these diagrams are several times wider than the 1080px
+// column they sit in, so reading one means getting at its native pixels.
+document.addEventListener("DOMContentLoaded", () => {
+  const triggers = document.querySelectorAll("a[data-zoom-popup]");
+  if (!triggers.length) return;
+
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function lockScroll(locked) {
+    // ScrollSmoother transforms #smooth-content, so body{overflow:hidden} alone
+    // does not freeze the page — pause the smoother too (same as the video
+    // popup above and sitemap.js; see docs/scrolling.md).
+    const smoother = window.ScrollSmoother && window.ScrollSmoother.get();
+    if (smoother) smoother.paused(locked);
+    document.body.style.overflow = locked ? "hidden" : "";
+  }
+
+  let modal, stage, img, btnIn, btnOut, btnClose, lastFocus;
+  // Natural pixels of the loaded file, the scale that fits it on screen, the
+  // ceiling, and the live transform. Everything is driven through `transform`
+  // on a natural-size <img>: mixing a CSS-fitted box with transform maths is
+  // what makes hand-rolled viewers drift.
+  let natW = 0, natH = 0, fit = 1, max = 1, scale = 1, tx = 0, ty = 0;
+
+  function box() {
+    const r = stage.getBoundingClientRect();
+    return { w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+  }
+
+  function measure() {
+    const b = box();
+    if (!natW || !natH || !b.w || !b.h) return;
+    // The opening view is the whole picture and never an upscale of it.
+    fit = Math.min(b.w / natW, b.h / natH, 1);
+    // Ceiling: 1:1 native for anything bigger than the stage (fit < 1), 2x for
+    // a picture already smaller than it — past native there is no more detail,
+    // only bigger pixels.
+    max = fit < 1 ? 1 : 2;
+  }
+
+  function canZoom() {
+    return max > fit * 1.05;
+  }
+
+  function zoomed() {
+    return scale > fit * 1.02;
+  }
+
+  function clamp() {
+    // Pan only as far as there is picture off-screen; centred on either axis
+    // that still fits, so the image can never drift into a corner.
+    const b = box();
+    const overX = Math.max(0, (natW * scale - b.w) / 2);
+    const overY = Math.max(0, (natH * scale - b.h) / 2);
+    tx = Math.min(overX, Math.max(-overX, tx));
+    ty = Math.min(overY, Math.max(-overY, ty));
+  }
+
+  function apply(animate) {
+    // translate(-50%,-50%) uses the UNSCALED box, so it just recentres the
+    // element on the stage centre; the visible centre ends up at (tx,ty).
+    img.style.transition =
+      animate && !calm.matches ? "transform .25s cubic-bezier(.16, 1, .3, 1)" : "none";
+    img.style.transform =
+      "translate(-50%, -50%) translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
+    img.classList.toggle("is-zoomable", canZoom());
+    img.classList.toggle("is-zoomed", zoomed());
+    btnIn.disabled = scale >= max - 0.001;
+    btnOut.disabled = !zoomed();
+  }
+
+  function zoomTo(next, px, py, animate) {
+    const b = box();
+    next = Math.min(max, Math.max(fit, next));
+    if (typeof px !== "number") { px = b.cx; py = b.cy; }
+    // Keep whatever the pointer is over exactly where it is.
+    const k = next / scale;
+    tx = (px - b.cx) - k * (px - b.cx - tx);
+    ty = (py - b.cy) - k * (py - b.cy - ty);
+    scale = next;
+    clamp();
+    apply(animate);
+  }
+
+  function reset(animate) {
+    measure();
+    scale = fit;
+    tx = 0;
+    ty = 0;
+    apply(animate);
+  }
+
+  function toggle(px, py) {
+    if (!canZoom()) return;
+    if (zoomed()) zoomTo(fit, px, py, true);
+    else zoomTo(max, px, py, true);
+  }
+
+  function button(label, glyph, cls) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "imc-zoom-btn" + (cls ? " " + cls : "");
+    b.setAttribute("aria-label", label);
+    b.title = label;
+    b.textContent = glyph;
+    return b;
+  }
+
+  function build() {
+    if (modal) return;
+
+    modal = document.createElement("div");
+    modal.className = "imc-zoom-modal";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-label", "Immagine ingrandita");
+
+    stage = document.createElement("div");
+    stage.className = "imc-zoom-stage";
+
+    img = document.createElement("img");
+    img.className = "imc-zoom-img";
+    img.alt = "";
+    img.draggable = false; // or the browser's own image drag eats the pan
+    stage.appendChild(img);
+    modal.appendChild(stage);
+
+    const bar = document.createElement("div");
+    bar.className = "imc-zoom-bar";
+    btnOut = button("Riduci", "−");
+    btnIn = button("Ingrandisci", "+");
+    btnClose = button("Chiudi", "✕", "imc-zoom-btn-close");
+    bar.append(btnOut, btnIn, btnClose);
+    modal.appendChild(bar);
+
+    document.body.appendChild(modal);
+
+    img.addEventListener("load", () => {
+      natW = img.naturalWidth;
+      natH = img.naturalHeight;
+      img.style.width = natW + "px";
+      img.style.height = natH + "px";
+      reset(false);
+      img.classList.add("is-ready");
+    });
+
+    btnOut.addEventListener("click", () => zoomTo(scale / 1.6, null, null, true));
+    btnIn.addEventListener("click", () => zoomTo(scale * 1.6, null, null, true));
+    btnClose.addEventListener("click", close);
+
+    // Wheel and trackpad pinch both land here; not passive, we own the gesture.
+    modal.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      if (!canZoom()) return;
+      const unit = e.deltaMode === 1 ? 0.05 : 0.0015;
+      zoomTo(scale * Math.exp(-e.deltaY * unit), e.clientX, e.clientY, false);
+    }, { passive: false });
+
+    // One pointer pans (when zoomed), two pinch. A press that never travelled
+    // is a click, and a click is the zoom toggle.
+    const pts = new Map();
+    let pinchDist = 0, pinchScale = 1, pinched = false, moved = 0;
+
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (!pts.size) { moved = 0; pinched = false; }
+      stage.setPointerCapture(e.pointerId);
+      // Capture retargets every later pointer event to the stage, so whether
+      // the press began on the picture or on the backdrop has to be recorded
+      // now — by pointerup, e.target is always the stage.
+      pts.set(e.pointerId, {
+        x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, onImg: e.target === img,
+      });
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+        pinchScale = scale;
+        pinched = true;
+      }
+    });
+
+    stage.addEventListener("pointermove", (e) => {
+      const p = pts.get(e.pointerId);
+      if (!p) return;
+      const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      p.x = e.clientX;
+      p.y = e.clientY;
+      moved = Math.max(moved, Math.hypot(e.clientX - p.sx, e.clientY - p.sy));
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (pinchDist > 0) {
+          zoomTo(pinchScale * (d / pinchDist), (a.x + b.x) / 2, (a.y + b.y) / 2, false);
+        }
+        return;
+      }
+      if (zoomed()) {
+        img.classList.add("is-grabbing");
+        tx += dx;
+        ty += dy;
+        clamp();
+        apply(false);
+      }
+    });
+
+    function release(e) {
+      const p = pts.get(e.pointerId);
+      if (!p) return;
+      pts.delete(e.pointerId);
+      if (pts.size < 2) pinchDist = 0;
+      img.classList.remove("is-grabbing");
+      if (pts.size || e.type !== "pointerup" || pinched || moved >= 6) return;
+      if (p.onImg) toggle(e.clientX, e.clientY);
+      else close(); // the backdrop, at any zoom
+    }
+    stage.addEventListener("pointerup", release);
+    stage.addEventListener("pointercancel", release);
+
+    modal.addEventListener("keydown", (e) => {
+      const step = 80;
+      switch (e.key) {
+        case "Escape": close(); break;
+        case "+": case "=": zoomTo(scale * 1.6, null, null, true); break;
+        case "-": case "_": zoomTo(scale / 1.6, null, null, true); break;
+        case "0": reset(true); break;
+        case "ArrowLeft": case "ArrowRight": case "ArrowUp": case "ArrowDown":
+          if (!zoomed()) return;
+          tx += e.key === "ArrowLeft" ? step : e.key === "ArrowRight" ? -step : 0;
+          ty += e.key === "ArrowUp" ? step : e.key === "ArrowDown" ? -step : 0;
+          clamp();
+          apply(true);
+          break;
+        case "Tab": {
+          // Keep Tab inside the dialog: it sits on top of a page whose links
+          // are all still focusable.
+          const keys = [btnOut, btnIn, btnClose].filter((b) => !b.disabled);
+          const i = keys.indexOf(document.activeElement);
+          const next = e.shiftKey ? i - 1 : i + 1;
+          e.preventDefault();
+          keys[(next + keys.length) % keys.length].focus();
+          return;
+        }
+        default: return;
+      }
+      e.preventDefault();
+    });
+
+    window.addEventListener("resize", () => {
+      if (!modal.classList.contains("is-open")) return;
+      const wasFit = !zoomed();
+      measure();
+      if (wasFit) reset(false);
+      else { scale = Math.min(max, Math.max(fit, scale)); clamp(); apply(false); }
+    });
+  }
+
+  function open(href, alt, trigger) {
+    build();
+    // The trigger, not document.activeElement: a mouse click may not have
+    // focused anything, and focus has to land back on the picture on close.
+    lastFocus = trigger;
+    img.alt = alt || "";
+    if (img.getAttribute("src") !== href) {
+      img.classList.remove("is-ready");
+      natW = natH = 0;
+      img.removeAttribute("style");
+      img.src = href;
+    }
+    modal.classList.add("is-open");
+    lockScroll(true);
+    // A cached file may already be decoded, so `load` will not fire again.
+    if (natW) reset(false);
+    btnClose.focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (!modal || !modal.classList.contains("is-open")) return;
+    modal.classList.remove("is-open");
+    lockScroll(false);
+    reset(false); // reopen at fit, never mid-pan
+    // Focus goes back to the picture in the column; if that link is gone, at
+    // least get it off a control inside a dialog that is now display:none.
+    if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
+    else if (modal.contains(document.activeElement)) document.activeElement.blur();
+  }
+
+  triggers.forEach((a) => {
+    const href = a.getAttribute("href");
+    if (!href) return;
+    const thumb = a.querySelector("img");
+    a.addEventListener("click", (e) => {
+      // The bare href stays the no-JS fallback: without this listener the link
+      // just opens the file.
+      e.preventDefault();
+      open(a.getAttribute("data-zoom-popup") || href, thumb && thumb.alt, a);
+    });
+  });
+});
 
 /* ===============================
   FORM VALIDATION

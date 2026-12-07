@@ -8,13 +8,23 @@
         <title>{% block title %}Istituto MetaCultura{% endblock %}</title>
         <link rel="icon" href="{{ asset('assets/img/favicon.svg') }}" type="image/svg+xml">
 
+        {# Il font con cui è scritto tutto ciò che si vede nella prima schermata.
+           Senza questo preload il browser lo scopre solo dopo aver letto e
+           interpretato app.css: un livello in più nella catena critica.
+           `crossorigin` è obbligatorio sui font anche se stanno sul nostro
+           dominio — senza, il browser scarica il file due volte. Le altre facce
+           (corsivo, e Baskerville Display PT del banner) NON si precaricano: non
+           servono alla prima schermata e ruberebbero banda all'immagine. #}
+        <link rel="preload" href="{{ asset('assets/fonts/LibreBaskerville-Regular.woff2') }}" as="font" type="font/woff2" crossorigin>
+
         {# Marks that JS is active: CSS pre-hides the entrance-animated hero
            elements only under html.js (see assets/styles/sections.css) #}
         <script>document.documentElement.classList.add('js')</script>
 
-        <link href="https://cdn.jsdelivr.net/npm/@mdi/font/css/materialdesignicons.min.css" rel="stylesheet">
-        {# Vendor plugin CSS (Swiper etc.) — frozen static file, loads before our build #}
-        <link rel="stylesheet" href="{{ asset('assets/css/plugin.css') }}">
+        {# CSS di libreria, caricato SOLO dalle pagine che ne hanno bisogno: qui
+           dentro finisce roba che blocca il rendering, quindi non sta nel layout.
+           Vedi "CSS che blocca il rendering" in CLAUDE.md. #}
+        {% block vendor_stylesheets %}{% endblock %}
         {# Site CSS — built by Encore from assets/styles/ (theme tokens: assets/styles/theme.css) #}
         {% block stylesheets %}
             {{ encore_entry_link_tags('app') }}
@@ -27,11 +37,21 @@
             {% block content %}{% endblock %}
         </main>
 
-        <script src="{{ asset('assets/js/gsap-latest-beta.min.js') }}"></script>
-        <script src="{{ asset('assets/js/plugin.js') }}"></script>
-        <script src="{{ asset('assets/js/loader.js') }}"></script>
-        <script src="{{ asset('assets/js/main.js') }}"></script>
-        <script src="{{ asset('assets/js/active.js') }}"></script>
-        <script src="{{ asset('assets/js/contact.js') }}"></script>
+        <script src="{{ asset('assets/js/gsap-latest-beta.min.js') }}" defer></script>
+        {# Era plugin.js, 240 KB con dentro cinque librerie. Qui restano solo i
+           cinque plugin GSAP che loader.js registra su ogni pagina (83 KB):
+           Swiper e fsLightbox se li carica chi ne ha bisogno, col blocco qui
+           sotto. Tutti `defer`: si scaricano in parallelo e girano, in ordine
+           di documento, dopo che la pagina è stata interpretata. L'ordine
+           conta — plugin-core prima di loader.js che registra i plugin, e il
+           blocco qui sotto prima di main.js, che istanzia Swiper. #}
+        <script src="{{ asset('assets/js/plugin-core.js') }}" defer></script>
+        {% block vendor_scripts %}{% endblock %}
+        <script src="{{ asset('assets/js/loader.js') }}" defer></script>
+        <script src="{{ asset('assets/js/main.js') }}" defer></script>
+        <script src="{{ asset('assets/js/active.js') }}" defer></script>
+        {# JS della singola pagina. contact.js sta qui dentro, non nel layout:
+           il form esiste solo in contact.html.twig. #}
+        {% block page_scripts %}{% endblock %}
     </body>
 </html>

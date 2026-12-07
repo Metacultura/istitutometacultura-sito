@@ -35,7 +35,9 @@ unless noted. Structure: `<img>` (`z-[-1]`) → veil (`::after`) → `.container
 - **Type.** `--font-baskerville` (Baskerville Display PT) is applied via
   `[data-hero-section] :is(h1, h2)` — hero-scoped on purpose: the family has ONE
   cut (400 roman) and the demo pages' headings carry `font-semibold`, which
-  would render faux-bold. `--heading-scale: 1.15` on the section is an optical
+  would render faux-bold. Since 7 set 2026 the hero is no longer its only user:
+  `.page-banner-title` uses it too (see the banner section in CLAUDE.md), with
+  its own `font-weight: 400`. Both scopes are narrow; keep it that way. `--heading-scale: 1.15` on the section is an optical
   correction for its small x-height; `base.css`'s h1 ladder and `.hero-subtitle`
   both multiply their px by `var(--heading-scale, 1)` (default 1 = no change
   anywhere else), so ONE number scales both headings — never restate a ladder.
@@ -60,3 +62,15 @@ unless noted. Structure: `<img>` (`z-[-1]`) → veil (`::after`) → `.container
   the h2 is the headline's second line. Keeping the delay at position 0 leaves
   every downstream `"-=0.6"` (excerpt, image zoom, arrow, navbar drop) where it
   was. The arrow reuses the freed `data-button` slot.
+  Appended after the navbar drop: the site-map button (bottom-left, outside the
+  hero) slides up on the same 0.6/`power3.out` as the navbar, because on this
+  page alone it would otherwise pop onto the black fresco while the entrance is
+  still running. Last tween in the timeline, so it shifts nothing before it, and
+  its inline GSAP styles are what suppress the `.is-ready` class the other pages
+  use.
+  * It is selected by **`[data-sitemap-hero-entrance]`, not by the button
+    itself** — `sitemap.js` stamps that attribute only at desktop widths (below
+    `lg` the button waits for the first scroll instead). Stamping nothing is how
+    the mobile case opts out, which keeps the breakpoint out of `main.js`
+    entirely. `sitemap.js` is `defer`red, so it runs before `DOMContentLoaded`
+    and the attribute is always there by the time `initAnimations()` looks.

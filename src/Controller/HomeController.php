@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\News\NewsStore;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -496,14 +497,26 @@ final class HomeController extends AbstractController
         ];
     }
 
+    /**
+     * Quante notizie mostrare in home. Oltre questo numero compare il link
+     * all'archivio: la home è una vetrina, non l'elenco completo.
+     */
+    private const NEWS_IN_HOME = 4;
+
+    /**
+     * La home è apertura + News + footer, e nient'altro (5 set 2026). Le otto
+     * sezioni del template Riteflow che stavano in mezzo sono state tolte, e con
+     * loro i dati finti che le riempivano: getLogos()/getProcess()/getCases()/
+     * getTestimonials() NON sono stati cancellati perché index-2 li usa ancora.
+     */
     #[Route('/', name: 'app_index')]
-    public function index(): Response
+    public function index(NewsStore $news): Response
     {
+        $all = $news->all();
+
         return $this->render('index.html.twig', [
-            'logos' => $this->getLogos(),
-            'process' => $this->getProcess(),
-            'cases' => $this->getCases(),
-            'testimonials' => $this->getTestimonials(),
+            'news' => array_slice($all, 0, self::NEWS_IN_HOME),
+            'newsTotal' => count($all),
         ]);
     }
 

@@ -32,3 +32,9 @@ Round and small (32/36px outer, 28/32px inner disc, 14px arrow). The vendor's
 **The progress ring is written inline by JS**, so its colours live on `.progress`
 as `--progress-fill` / `--progress-track` (terracotta on the warm hairline) and
 `scrollToTop()` only supplies the percentage — never hardcode colours there.
+
+It slides **up** on reveal (`translateY`), not in from the right as the vendor
+had it. Below `lg` this button and the site-map button (`.sitemap-toggle`,
+`components.css`) come in on the same `scrollY > 100`, at the same height, one
+in each bottom corner — two different slide directions there read as a glitch,
+so change the two together or not at all.

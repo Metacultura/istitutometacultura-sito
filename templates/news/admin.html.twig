@@ -1,0 +1,147 @@
+{% extends 'news/admin_base.html.twig' %}
+{% block title %}{{ editing ? 'Modifica notizia' : 'Gestione News' }}{% endblock %}
+{% block body %}
+<header class="barra">
+  <strong>Gestione News</strong>
+  <span>
+    <a href="{{ path('app_news_index') }}">Vedi l'archivio pubblico</a>
+    &nbsp;·&nbsp;
+    <form method="post" action="{{ path('app_news_admin_logout') }}" style="display:inline">
+      <input type="hidden" name="_token" value="{{ csrf_token('news_admin') }}">
+      <button type="submit" class="secondario" style="color:#cfc8b8; border-color:#5a544b; padding:4px 12px;">Esci</button>
+    </form>
+  </span>
+</header>
+
+<main>
+  {% for message in app.flashes('news_ok') %}
+    <div class="avviso">{{ message }}</div>
+  {% endfor %}
+
+  {# Segnalazioni che NON hanno impedito il salvataggio: la notizia è stata
+     scritta lo stesso, ma c'è qualcosa da sapere (es. un'immagine già sul
+     server molto più grande di quanto serva). #}
+  {% for message in app.flashes('news_warn') %}
+    <div class="avviso">⚠️ {{ message }}</div>
+  {% endfor %}
+
+  {% if errors %}
+    <div class="avviso errore">
+      Non ho salvato niente, perché:
+      <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+  {% endif %}
+
+  <h1>{{ editing ? 'Modifica la notizia' : 'Pubblica una notizia' }}</h1>
+  <p class="guida">
+    {% if editing %}
+      Stai modificando una notizia già pubblicata. L'indirizzo
+      <code>/news/{{ editing.slug }}</code> non cambia, anche se correggi il titolo:
+      così i link già in giro continuano a funzionare.
+    {% else %}
+      Tre cose bastano: un titolo, la data e il testo. L'estratto per la home lo
+      ricavo da solo dalle prime righe, e l'immagine la converto e la ridimensiono io.
+    {% endif %}
+  </p>
+
+  {# enctype: senza questo il file non arriva affatto, e il modulo sembrerebbe
+     funzionare a metà senza dire perché. #}
+  <form method="post" enctype="multipart/form-data" class="principale"
+        action="{{ editing ? path('app_news_admin_edit', {id: editing.id}) : path('app_news_admin') }}">
+    <input type="hidden" name="_action" value="save">
+    <input type="hidden" name="_token" value="{{ csrf_token('news_admin') }}">
+
+    <div class="campo-doppio">
+      <div>
+        <label for="title">Titolo</label>
+        <input type="text" id="title" name="title" value="{{ form.title }}" required autofocus>
+      </div>
+      <div>
+        <label for="date">Data di pubblicazione</label>
+        <input type="date" id="date" name="date" value="{{ form.date }}" required>
+      </div>
+    </div>
+
+    <label for="cover">
+      Immagine di copertina
+      <span class="nota">— compare nell'elenco delle notizie, in home e nell'archivio: nella pagina della
+      notizia non c'è. JPEG, PNG, WebP, AVIF o GIF, fino a 25 MB: la riduco a 640px di larghezza e la
+      converto in AVIF. Non serve ridimensionarla prima.</span>
+    </label>
+    <input type="file" id="cover" name="cover" accept="image/*">
+
+    <label for="coverUrl">
+      …oppure, se l'immagine è già sul server, il suo indirizzo
+      <span class="nota">— per esempio <code>/img/nome.avif</code>, o l'indirizzo completo copiato dal
+      browser. Così non se ne fa una seconda copia: viene usata dov'è. Se compili tutti e due i campi vince
+      il file caricato qui sopra.</span>
+    </label>
+    <input type="text" id="coverUrl" name="coverUrl" value="{{ form.coverUrl }}"
+           placeholder="/img/nome.avif" spellcheck="false">
+
+    {% if editing and editing.imageCard %}
+      <p style="margin:12px 0 0; display:flex; gap:14px; align-items:center;">
+        <img src="{{ editing.imageCard }}?v={{ editing.updatedAt|default(editing.date)|date('U') }}"
+             alt="" style="width:120px; height:82px; object-fit:cover; border-radius:4px;">
+        <span class="nota">
+          Copertina attuale{% if editing.imageWidth is defined and editing.imageWidth %} ({{ editing.imageWidth }}×{{ editing.imageHeight }}px){% endif %}:
+          <code>{{ editing.imageCard }}</code>.<br>
+          Lasciando vuoti i due campi qui sopra resta questa.
+        </span>
+      </p>
+    {% endif %}
+
+    <label for="imageAlt">
+      Descrizione dell'immagine
+      <span class="nota">— una riga, per chi non la vede (lettori di schermo) e per quando non si carica. Facoltativa.</span>
+    </label>
+    <input type="text" id="imageAlt" name="imageAlt" value="{{ form.imageAlt }}">
+
+    <label for="excerpt">
+      Estratto per la home
+      <span class="nota">— facoltativo: se lo lasci vuoto lo ricavo dalle prime righe del testo.</span>
+    </label>
+    <textarea id="excerpt" name="excerpt" class="breve">{{ form.excerpt }}</textarea>
+
+    <label for="html">
+      Testo della notizia, in HTML
+      <span class="nota">— incolla qui il codice. Paragrafi con &lt;p&gt;…&lt;/p&gt;, grassetto con &lt;b&gt;, link con &lt;a href="…"&gt;, immagini interne con &lt;img src="…"&gt;.</span>
+    </label>
+    <textarea id="html" name="html" required spellcheck="false">{{ form.html }}</textarea>
+
+    <div class="azioni-modulo">
+      <button type="submit">{{ editing ? 'Salva le modifiche' : 'Pubblica' }}</button>
+      {% if editing %}<a href="{{ path('app_news_admin') }}" class="bottone" style="background:none;color:#8a4a32;border:1px solid #e2d5cb;">Annulla</a>{% endif %}
+    </div>
+  </form>
+
+  <h2>Notizie pubblicate ({{ news|length }})</h2>
+  {% if news is empty %}
+    <p class="guida">Ancora nessuna. La prima che pubblichi comparirà qui e in home, sotto l'immagine di apertura.</p>
+  {% else %}
+    <ul class="elenco">
+      {% for item in news %}
+        <li>
+          {% if item.imageCard %}
+            <img src="{{ item.imageCard }}?v={{ item.updatedAt|default(item.date)|date('U') }}" alt="">
+          {% else %}
+            <span class="senza-img"></span>
+          {% endif %}
+          <span class="corpo">
+            <span class="data">{{ item.date|date('d/m/Y') }}</span><br>
+            <a href="{{ path('app_news_show', {slug: item.slug}) }}">{{ item.title }}</a>
+          </span>
+          <span class="azioni">
+            <a href="{{ path('app_news_admin_edit', {id: item.id}) }}" class="bottone" style="background:none;color:#8a4a32;border:1px solid #e2d5cb;padding:6px 14px;">Modifica</a>
+            <form method="post" action="{{ path('app_news_admin_delete', {id: item.id}) }}"
+                  onsubmit="return confirm('Elimino «{{ item.title|e('js') }}»? Non si torna indietro.');">
+              <input type="hidden" name="_token" value="{{ csrf_token('news_admin') }}">
+              <button type="submit" class="pericolo" style="padding:6px 14px;">Elimina</button>
+            </form>
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</main>
+{% endblock %}

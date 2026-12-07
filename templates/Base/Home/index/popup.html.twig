@@ -1,9 +1,20 @@
-<div id="videoModal" class="fixed inset-0 z-[999999] hidden bg-black/60 backdrop-blur-2xl items-center justify-center">
+{# Shared video lightbox: included by index, index-2 and page.html.twig.
+   main.js (§ light box popup) opens it and, when the trigger names a file
+   (img[data-video-popup]), swaps the src — a src attribute wins over the
+   <source> below, which is the default. No autoplay/muted: it is opened by
+   a click, so it may have sound; preload="none" keeps this 4.6MB file off
+   every page load. controlslist/disablepictureinpicture drop the download,
+   speed and PiP items from the native controls (main.js also blocks the
+   right-click menu) — a deterrent, NOT protection: the file is still a plain
+   URL under /assets/. The closed state is `#videoModal` in components.css, NOT
+   Tailwind's `hidden`, so the open/close transition can run. #}
+<div id="videoModal" class="fixed inset-0 z-[999999] bg-black/60 backdrop-blur-2xl items-center justify-center">
     <video id="modalVideo"
             class="max-w-[90%] max-h-[90%] rounded-20 shadow-2xl"
             controls
-            autoplay
-            muted>
+            controlslist="nodownload noplaybackrate noremoteplayback"
+            disablepictureinpicture
+            preload="none">
         <source src="{{ asset('assets/img/home/about.mp4') }}" type="video/mp4">
     </video>
     <button id="closeVideoModal" class="absolute top-5 right-5 text-white text-3xl font-bold leading-none">

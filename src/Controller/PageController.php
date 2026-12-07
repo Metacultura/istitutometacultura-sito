@@ -19,6 +19,13 @@ use Symfony\Component\Routing\Attribute\Route;
 final class PageController extends AbstractController
 {
     private const PAGES = [
+        // L’Accademia — voce di menu aggiunta 2026-09-05. Le quattro pagine
+        // nascono VUOTE, da riempire come le altre 24 (vedi
+        // docs/text-editor-app.md); sono registrate qui subito perché la voce
+        // di menu esiste già e senza slug risponderebbe 404.
+        'accademia/il-sistema-dei-servizi-educativi-e-formativi' => ['title' => 'Il Sistema dei Servizi Educativi e Formativi'],
+        'accademia/il-piano-di-realizzazione' => ['title' => 'Il Piano di realizzazione'],
+        'accademia/articolazione-dei-servizi' => ['title' => 'L’Articolazione dei Servizi'],
         // Chi siamo
         'chi-siamo/il-team' => ['title' => 'Il Team'],
         'chi-siamo/la-missione' => ['title' => 'La Missione'],
@@ -46,7 +53,13 @@ final class PageController extends AbstractController
         'la-ricerca/la-didattica-multiprospettica-e-multiplanare' => ['title' => 'La Didattica Multiprospettica e Multiplanare'],
         'la-ricerca/editoria-reticolare-online' => ['title' => 'L’Editoria Reticolare Online'],
         // I Progetti
-        'progetti/software-ipermediale' => ['title' => 'Per il Software Ipermediale'],
+        'progetti/software-ipermediale' => ['title' => 'Il Software Ipermediale'],
+        'progetti/per-l-accademia' => ['title' => 'L’Accademia Umanistica dell\'Arte Narrativa e Compositiva'],
+        'chi-siamo/l-accademia' => ['title' => 'L\'Accademia Umanistica'],
+        'progetti/orchestra-giovanile-barocca' => ['title' => 'l’Orchestra Giovanile Barocca “MAiC Music Academy”'],
+        'progetti/scuola-di-narrazione' => ['title' => 'Scuola di Narrazione Artistica Poliespressiva “Charles Dickens”'],
+        'progetti/botteghe-umanistiche' => ['title' => 'Le Nuove Botteghe Umanistiche'],
+        'progetti/bibliomediateca-umanistica' => ['title' => 'La Bibliomediateca Umanistica dell\'Arte Narrativa'],
     ];
 
     /**

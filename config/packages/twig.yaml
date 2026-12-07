@@ -1,6 +1,20 @@
 twig:
     file_name_pattern: '*.twig'
 
+    # I CONTENUTI DELLE PAGINE SONO TEMPLATE TWIG, e l'editor esterno
+    # (HyperEdit, vedi docs/text-editor-app.md) li riscrive direttamente sul
+    # server. In prod Twig compila ogni template una volta sola e poi non
+    # guarda più il sorgente: il valore di default di auto_reload è
+    # %kernel.debug%, cioè false. Senza questa riga una pagina modificata
+    # continua a uscire com'era, finché qualcuno non lancia `cache:clear` —
+    # è successo il 18 set 2026, con tre pagine riscritte e invisibili.
+    # Con auto_reload Twig confronta la data del sorgente con quella del
+    # compilato a ogni richiesta e ricompila da sé quando serve (e invalida
+    # anche l'OPcache del file compilato). Costa una stat() per template per
+    # richiesta: irrilevante qui, ed è il prezzo per avere un sito in prod
+    # che resta modificabile dall'esterno.
+    auto_reload: true
+
 when@test:
     twig:
         strict_variables: true

@@ -1,5 +1,9 @@
 {% extends 'Base/base.html.twig' %}
 
+{% block page_scripts %}
+    <script src="{{ asset('assets/js/contact.js') }}" defer></script>
+{% endblock %}
+
 {% block content %}
 
 {% include 'Base/navbar.html.twig' %}
@@ -243,6 +247,9 @@
     
 <!-- templates/Base/Home/index/scrollTop.html.twig -->
 {% include 'Base/Home/index/scrollTop.html.twig' %}
+
+<!-- templates/Base/Home/index/siteMap.html.twig -->
+{% include 'Base/Home/index/siteMap.html.twig' %}
 
 <!-- templates/Base/Home/index/symbol.html.twig -->
 {% include 'Base/Home/index/symbol.html.twig' %}

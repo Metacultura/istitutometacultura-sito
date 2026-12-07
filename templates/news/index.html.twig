@@ -1,0 +1,101 @@
+{# Archivio completo delle News. Stessa impaginazione della home (titolo a
+   sinistra, copertina a destra, estratto sotto), ma senza limite di numero.
+   La struttura di pagina ricalca page.html.twig, che è il modello approvato
+   per le pagine di testo. #}
+{% extends 'Base/base.html.twig' %}
+
+{% block title %}News | Istituto MetaCultura{% endblock %}
+{% block meta_description %}Le notizie dell’Istituto MetaCultura, Accademia dell’Arte Narrativa.{% endblock %}
+
+{% block content %}
+  {% include 'Base/navbar.html.twig' %}
+
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <div class="header-innerHeight">
+        <div class="container">
+          <div class="border-container"></div>
+        </div>
+      </div>
+
+      <!-- templates/Base/banner.html.twig -->
+      {% include 'Base/banner.html.twig' with {title: 'News'} %}
+
+      <section class="section-bottom-border relative z-1 bg-secondary">
+        <div class="container">
+          <div class="border-container section-spacing-lg section-spacing-after-banner">
+            {# Il titolo "News" è dentro la banda del fregio qui sopra. #}
+            <div class="max-w-[1080px] mx-auto flex flex-col">
+              {% for item in news %}
+                <article
+                  class="border-t border-lineColor py-7 sm:py-8 first:border-t-0 first:pt-0"
+                >
+                  <div
+                    class="flex flex-col-reverse sm:flex-row items-start gap-5 sm:gap-8"
+                  >
+                    <div class="flex-1 min-w-0">
+                      <time
+                        datetime="{{ item.date }}"
+                        class="block text-sm text-offWhite/60 mb-2"
+                      >
+                        {{ item.dateLabel }}
+                      </time>
+                      <h3 class="text-xl sm:text-2xl !leading-snug">
+                        <a
+                          href="{{ path('app_news_show', {slug: item.slug}) }}"
+                          class="hover:text-primary duration-300"
+                        >
+                          {{ item.title }}
+                        </a>
+                      </h3>
+                      {% if item.excerpt %}
+                        <p class="mt-3 text-offWhite/80">
+                          {{ item.excerpt }}
+                          <a
+                            href="{{ path('app_news_show', {slug: item.slug}) }}"
+                            class="text-primary whitespace-nowrap hover:underline"
+                          >
+                            Leggi di più
+                          </a>
+                        </p>
+                      {% endif %}
+                    </div>
+
+                    {% if item.imageCard %}
+                      <a
+                        href="{{ path('app_news_show', {slug: item.slug}) }}"
+                        class="w-full sm:w-[220px] md:w-[260px] shrink-0 block overflow-hidden rounded-[10px]"
+                        tabindex="-1"
+                        aria-hidden="true"
+                      >
+                        <img
+                          src="{{ item.imageCard }}"
+                          alt="{{ item.imageAlt|default('') }}"
+                          {% if item.imageWidth is defined and item.imageWidth %}
+                            width="{{ item.imageWidth }}" height="{{ item.imageHeight }}"
+                          {% endif %}
+                          loading="lazy"
+                          decoding="async"
+                          class="w-full h-auto"
+                        />
+                      </a>
+                    {% endif %}
+                  </div>
+                </article>
+              {% else %}
+                <p class="text-offWhite/80">Non ci sono ancora notizie pubblicate.</p>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {% include 'Base/footer.html.twig' %}
+    </div>
+  </div>
+
+  {% include 'Base/Home/index/popup.html.twig' %}
+  {% include 'Base/Home/index/scrollTop.html.twig' %}
+  {% include 'Base/Home/index/siteMap.html.twig' %}
+  {% include 'Base/Home/index/symbol.html.twig' %}
+{% endblock %}

@@ -8,7 +8,7 @@
   <div class="container">
     <div class="border-container">
       <div
-        class="header-wrapper flex items-center justify-between gap-5 relative py-[15px] lg:py-0"
+        class="header-wrapper flex items-center justify-between gap-5 relative py-[15px] navbar:py-0"
       >
         <a href="{{ path('app_index') }}" class="logo">
           <img
@@ -22,184 +22,105 @@
           <ul class="">
             <li class="relative parent-parent-menu-item">
               <button
-                class="home-link flex items-center justify-between gap-3 cursor-pointer w-full megamenu-item-toogle text-base lg:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white"
+                class="home-link flex items-center justify-between gap-3 cursor-pointer w-full megamenu-item-toogle text-base navbar:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white"
+              >
+                L’Accademia
+              </button>
+              <ul class="sub-menu for-menu">
+                <li><a href="{{ path('app_index') }}" class="sub-menu-item">Home</a></li>
+                <li><a href="{{ path('app_page', {slug: 'accademia/il-sistema-dei-servizi-educativi-e-formativi'}) }}" class="sub-menu-item">Il Sistema dei Servizi Educativi e Formativi</a></li>
+                <li><a href="{{ path('app_page', {slug: 'accademia/il-piano-di-realizzazione'}) }}" class="sub-menu-item">Il Piano di realizzazione</a></li>
+                <li><a href="{{ path('app_page', {slug: 'accademia/articolazione-dei-servizi'}) }}" class="sub-menu-item">L’Articolazione dei Servizi</a></li>
+              </ul>
+            </li>
+            <li class="relative parent-parent-menu-item">
+              <button
+                class="home-link flex items-center justify-between gap-3 cursor-pointer w-full megamenu-item-toogle text-base navbar:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white"
               >
                 Chi siamo
               </button>
               <ul class="sub-menu for-menu">
-                <li>
-                  <a href="{{ path('app_index') }}" class="sub-menu-item">
-                    L’Accademia
-                  </a>
-                </li>
                 <li><a href="{{ path('app_page', {slug: 'chi-siamo/il-team'}) }}" class="sub-menu-item">Il Team</a></li>
                 <li><a href="{{ path('app_page', {slug: 'chi-siamo/la-missione'}) }}" class="sub-menu-item">La Missione</a></li>
                 <li><a href="{{ path('app_page', {slug: 'chi-siamo/la-storia'}) }}" class="sub-menu-item">La Storia</a></li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'chi-siamo/la-forma-associativa'}) }}" class="sub-menu-item">La Forma Associativa</a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'chi-siamo/perche-siamo-non-profit'}) }}" class="sub-menu-item">Perché siamo non profit</a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'chi-siamo/statuto-e-regolamento'}) }}" class="sub-menu-item">Statuto e Regolamento</a>
-                </li>
-                <li>
-                  <a href="#" class="sub-menu-item">
-                    Amministrazione trasparente
-                  </a>
-                </li>
+                <li><a href="{{ path('app_page', {slug: 'chi-siamo/la-forma-associativa'}) }}" class="sub-menu-item">La Forma Associativa</a></li>
+                <li><a href="{{ path('app_page', {slug: 'chi-siamo/perche-siamo-non-profit'}) }}" class="sub-menu-item">Perché siamo non profit</a></li>
+                <li><a href="{{ path('app_page', {slug: 'chi-siamo/statuto-e-regolamento'}) }}" class="sub-menu-item">Statuto e Regolamento</a></li>
+                <li><a href="{{ path('app_page', {slug: 'chi-siamo/l-accademia'}) }}" class="sub-menu-item">L'Accademia Umanistica</a></li>
+                <li><a href="#" class="sub-menu-item">Amministrazione trasparente</a></li>
               </ul>
             </li>
             <li class="relative parent-parent-menu-item">
               <button
-                class="home-link flex items-center justify-between gap-3 cursor-pointer w-full megamenu-item-toogle text-base lg:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white"
+                class="home-link flex items-center justify-between gap-3 cursor-pointer w-full megamenu-item-toogle text-base navbar:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white"
               >
                 L’Infrastruttura
               </button>
               <ul class="sub-menu for-menu">
-                <li>
-                  <a href="{{ path('app_page', {slug: 'infrastruttura/da-offline-a-online'}) }}" class="sub-menu-item">Da Offline a Online</a>
-                </li>
+                <li><a href="{{ path('app_page', {slug: 'infrastruttura/da-offline-a-online'}) }}" class="sub-menu-item">Da Offline a Online</a></li>
                 <li><a href="{{ path('app_page', {slug: 'infrastruttura/il-portale'}) }}" class="sub-menu-item">Il Portale</a></li>
                 <li><a href="{{ path('app_page', {slug: 'infrastruttura/funzionalita'}) }}" class="sub-menu-item">Funzionalità</a></li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'infrastruttura/come-operiamo-online'}) }}" class="sub-menu-item">Come operiamo Online</a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'infrastruttura/livelli-di-accesso'}) }}" class="sub-menu-item">Livelli di accesso</a>
-                </li>
+                <li><a href="{{ path('app_page', {slug: 'infrastruttura/come-operiamo-online'}) }}" class="sub-menu-item">Come operiamo Online</a></li>
+                <li><a href="{{ path('app_page', {slug: 'infrastruttura/livelli-di-accesso'}) }}" class="sub-menu-item">Livelli di accesso</a></li>
               </ul>
             </li>
             <li class="relative parent-parent-menu-item">
               <button
-                class="home-link flex items-center justify-between gap-3 cursor-pointer w-full megamenu-item-toogle text-base lg:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white"
+                class="home-link flex items-center justify-between gap-3 cursor-pointer w-full megamenu-item-toogle text-base navbar:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white"
               >
                 La Ricerca
               </button>
               <ul class="sub-menu for-menu">
-                <li>
-                  <a href="{{ path('app_page', {slug: 'la-ricerca/la-scienza-segreta-dell-arte-narrativa'}) }}" class="sub-menu-item">
-                    La Scienza Segreta dell’Arte Narrativa
-                  </a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'la-ricerca/presupposti-teorici'}) }}" class="sub-menu-item">I presupposti Teorici</a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'la-ricerca/le-aree-di-interesse'}) }}" class="sub-menu-item">Le Aree di interesse</a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'la-ricerca/la-nostra-elaborazione-teorica'}) }}" class="sub-menu-item">
-                    La nostra Elaborazione Teorica
-                  </a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'la-ricerca/ricerca-metodologica'}) }}" class="sub-menu-item">La Ricerca Metodologica</a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'la-ricerca/metodologia-e-tecnologia'}) }}" class="sub-menu-item">Metodologia e Tecnologia</a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'la-ricerca/la-manualistica-ipermediale'}) }}" class="sub-menu-item">
-                    La Manualistica Ipermediale
-                  </a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'la-ricerca/il-sistema-di-studio-reticolare'}) }}" class="sub-menu-item">
-                    Il Sistema di Studio Reticolare
-                  </a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'la-ricerca/esposizione-multimediale'}) }}" class="sub-menu-item">
-                    L’Esposizione Multimediale
-                  </a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'la-ricerca/la-lezione-spettacolo-ipermediale'}) }}" class="sub-menu-item">
-                    La Lezione-Spettacolo Ipermediale
-                  </a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'la-ricerca/la-didattica-multiprospettica-e-multiplanare'}) }}" class="sub-menu-item">
-                    La Didattica Multiprospettica e Multiplanare
-                  </a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'la-ricerca/editoria-reticolare-online'}) }}" class="sub-menu-item">
-                    L’Editoria Reticolare Online
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="sub-menu-item">
-                    La valorizzazione degli Archivi Autoriali
-                  </a>
-                </li>
+                <li><a href="{{ path('app_page', {slug: 'la-ricerca/la-scienza-segreta-dell-arte-narrativa'}) }}" class="sub-menu-item">La Scienza Segreta dell’Arte Narrativa</a></li>
+                <li><a href="{{ path('app_page', {slug: 'la-ricerca/presupposti-teorici'}) }}" class="sub-menu-item">I presupposti Teorici</a></li>
+                <li><a href="{{ path('app_page', {slug: 'la-ricerca/le-aree-di-interesse'}) }}" class="sub-menu-item">Le Aree di interesse</a></li>
+                <li><a href="{{ path('app_page', {slug: 'la-ricerca/la-nostra-elaborazione-teorica'}) }}" class="sub-menu-item">La nostra Elaborazione Teorica</a></li>
+                <li><a href="{{ path('app_page', {slug: 'la-ricerca/ricerca-metodologica'}) }}" class="sub-menu-item">La Ricerca Metodologica</a></li>
+                <li><a href="{{ path('app_page', {slug: 'la-ricerca/metodologia-e-tecnologia'}) }}" class="sub-menu-item">Metodologia e Tecnologia</a></li>
+                <li><a href="{{ path('app_page', {slug: 'la-ricerca/la-manualistica-ipermediale'}) }}" class="sub-menu-item">La Manualistica Ipermediale</a></li>
+                <li><a href="{{ path('app_page', {slug: 'la-ricerca/il-sistema-di-studio-reticolare'}) }}" class="sub-menu-item">Il Sistema di Studio Reticolare</a></li>
+                <li><a href="{{ path('app_page', {slug: 'la-ricerca/esposizione-multimediale'}) }}" class="sub-menu-item">L’Esposizione Multimediale</a></li>
+                <li><a href="{{ path('app_page', {slug: 'la-ricerca/la-lezione-spettacolo-ipermediale'}) }}" class="sub-menu-item">La Lezione-Spettacolo Ipermediale</a></li>
+                <li><a href="{{ path('app_page', {slug: 'la-ricerca/la-didattica-multiprospettica-e-multiplanare'}) }}" class="sub-menu-item">La Didattica Multiprospettica e Multiplanare</a></li>
+                <li><a href="{{ path('app_page', {slug: 'la-ricerca/editoria-reticolare-online'}) }}" class="sub-menu-item">L’Editoria Reticolare Online</a></li>
+                <li><a href="#" class="sub-menu-item">La valorizzazione degli Archivi Autoriali</a></li>
               </ul>
             </li>
             <li class="relative parent-parent-menu-item">
               <button
-                class="home-link flex items-center justify-between gap-3 cursor-pointer w-full megamenu-item-toogle text-base lg:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white"
+                class="home-link flex items-center justify-between gap-3 cursor-pointer w-full megamenu-item-toogle text-base navbar:text-lg !leading-none tracking-[0.3px] font-medium font-dmSans text-white"
               >
                 I Progetti
               </button>
               <ul class="sub-menu for-menu">
-                <li>
-                  <a href="#" class="sub-menu-item">
-                    per l’Accademia Umanistica
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="sub-menu-item">
-                    per la Scuola di Narrazione Artistica
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="sub-menu-item">
-                    per le Botteghe Umanistiche
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="sub-menu-item">
-                    per la Bibliomediateca Umanistica
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="sub-menu-item">
-                    per la Casa degli Umanisti
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="sub-menu-item">
-                    per il Magazine “L’Umanista”
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="sub-menu-item">
-                    per il Circolo dei Cercatori di Tesori Umanistici
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="sub-menu-item">
-                    per l’Orchestra Giovanile Barocca
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="sub-menu-item">
-                    per il Cartellone di Spettacoli e Mostre
-                  </a>
-                </li>
-                <li>
-                  <a href="#" class="sub-menu-item">
-                    per la Collana di Edizioni Digitali
-                  </a>
-                </li>
-                <li>
-                  <a href="{{ path('app_page', {slug: 'progetti/software-ipermediale'}) }}" class="sub-menu-item">
-                    per il Software Ipermediale
-                  </a>
-                </li>
+                <li><a href="{{ path('app_page', {slug: 'progetti/per-l-accademia'}) }}" class="sub-menu-item">per l’Accademia Umanistica</a></li>
+                <li><a href="{{ path('app_page', {slug: 'progetti/scuola-di-narrazione'}) }}" class="sub-menu-item">per la Scuola di Narrazione Artistica</a></li>
+                <li><a href="{{ path('app_page', {slug: 'progetti/botteghe-umanistiche'}) }}" class="sub-menu-item">per le Botteghe Umanistiche</a></li>
+                <li><a href="{{ path('app_page', {slug: 'progetti/bibliomediateca-umanistica'}) }}" class="sub-menu-item">per la Bibliomediateca Umanistica</a></li>
+                <li><a href="#" class="sub-menu-item">per la Casa degli Umanisti</a></li>
+                <li><a href="#" class="sub-menu-item">per il Magazine “L’Umanista”</a></li>
+                <li><a href="#" class="sub-menu-item">per il Circolo dei Cercatori di Tesori Umanistici</a></li>
+                <li><a href="{{ path('app_page', {slug: 'progetti/orchestra-giovanile-barocca'}) }}" class="sub-menu-item">per l’Orchestra Giovanile Barocca</a></li>
+                <li><a href="#" class="sub-menu-item">per il Cartellone di Spettacoli e Mostre</a></li>
+                <li><a href="#" class="sub-menu-item">per la Collana di Edizioni Digitali</a></li>
+                <li><a href="{{ path('app_page', {slug: 'progetti/software-ipermediale'}) }}" class="sub-menu-item">per il Software Ipermediale</a></li>
               </ul>
+            </li>
+            <li class="hidden navbar:block">
+              {# Copia compatta, SOLO per la riga desktop (scelta del committente
+                 2026-09-05): stesso testo e stesso fondo in terracotta delle
+                 altre due copie — resta riconoscibile come pulsante e distinto
+                 dalle voci di menu — ma con l’ingombro di una voce di menu
+                 anziché del "pulsantone". Le copie di tablet (.header-actions)
+                 e di mobile (dentro il pannello) restano quelle piene: lì lo
+                 spazio non manca e la struttura è già approvata. #}
+              <a
+                href="#"
+                style="font-weight: 400;"
+                class="button-primary menu-cta inline-flex items-center justify-center px-3 py-2 text-white font-medium text-sm leading-normal rounded-[12px] relative z-1 overflow-hidden text-center"
+              >
+                Accedi ai Servizi
+              </a>
             </li>
             <li class="block sm:hidden">
               <a
@@ -212,11 +133,16 @@
           </ul>
         </div>
         <div class="header-actions flex items-center gap-6">
+          {# Copia per tablet — da `sm` a `navbar`, cioè accanto all’hamburger.
+             Stesse misure della copia desktop qui sopra (scelta del committente
+             2026-09-05): px-3 py-2, rounded-[12px]. Resta piena e opaca solo la
+             copia dentro il pannello mobile, sotto `sm`, dove il pulsante è
+             l’ultima riga del menu e non ha vicini con cui accordarsi. #}
           <div class="hidden sm:block">
             <a
               href="#"
               style="font-weight: 400;"
-              class="button-primary inline-flex items-center justify-center px-[22px] py-3 text-white font-medium text-sm leading-normal rounded-[10px] relative z-1 overflow-hidden text-center"
+              class="button-primary menu-cta inline-flex items-center justify-center px-3 py-2 text-white font-medium text-sm leading-normal rounded-[12px] relative z-1 overflow-hidden text-center"
             >
               Accedi ai Servizi
             </a>

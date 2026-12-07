@@ -1,0 +1,16 @@
+{% extends 'news/admin_base.html.twig' %}
+{% block title %}Pannello non configurato{% endblock %}
+{% block body %}
+<header class="barra"><strong>Gestione News</strong></header>
+<main>
+  <h1>Il pannello non ha ancora una password</h1>
+  <p class="guida">
+    Finché <code>NEWS_ADMIN_PASSWORD</code> è vuota il pannello resta chiuso: senza
+    questo controllo sarebbe aperto a chiunque conosca l'indirizzo.
+  </p>
+  <div class="avviso">
+    Aggiungi la riga in <code>.env.local</code> (il file è già escluso da git), poi ricarica:
+    <pre style="margin:10px 0 0; white-space: pre-wrap;">NEWS_ADMIN_PASSWORD=una-password-lunga</pre>
+  </div>
+</main>
+{% endblock %}

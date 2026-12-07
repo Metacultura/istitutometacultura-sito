@@ -1,5 +1,18 @@
 {% extends 'Base/base.html.twig' %}
 
+{# L'unica pagina del sito con uno slider Swiper (il testimonial-slider), quindi
+   l'unica che carica il CSS di Swiper. Il layout non lo include più: toglierlo
+   di lì ha levato una richiesta bloccante a tutte le altre pagine. #}
+{% block vendor_stylesheets %}
+    <link rel="stylesheet" href="{{ asset('assets/css/plugin.css') }}">
+{% endblock %}
+
+{# L'unica pagina con uno slider: Swiper sta qui, non nel layout. #}
+{% block vendor_scripts %}
+    <script src="{{ asset('assets/js/plugin-swiper.js') }}" defer></script>
+    <script src="{{ asset('assets/js/plugin-lightbox.js') }}" defer></script>
+{% endblock %}
+
 {% block content %}
 
 {% include 'Base/navbar2.html.twig' %}
@@ -307,6 +320,9 @@
     
 <!-- templates/Base/Home/index/scrollTop.html.twig -->
 {% include 'Base/Home/index/scrollTop.html.twig' %}
+
+<!-- templates/Base/Home/index/siteMap.html.twig -->
+{% include 'Base/Home/index/siteMap.html.twig' %}
 
 <!-- templates/Base/Home/index/symbol.html.twig -->
 {% include 'Base/Home/index/symbol.html.twig' %}

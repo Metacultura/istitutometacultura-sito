@@ -1,0 +1,76 @@
+{# Una singola notizia. Il corpo è l'HTML scritto nel pannello e viene stampato
+   con |raw: è il punto stesso del modulo (si incolla del testo già impaginato).
+   Vale l'avvertenza in NewsAdminController: chi ha la password del pannello
+   può mettere qualunque markup in questa pagina.
+   <article class="article-content"> è la stessa cornice delle 24 pagine di
+   testo migrate, così le regole tipografiche della prosa valgono anche qui. #}
+{% extends 'Base/base.html.twig' %}
+
+{% block title %}
+  {{ item.title }} | Istituto MetaCultura
+{% endblock %}
+{% block meta_description %}
+  {{ item.excerpt }}
+{% endblock %}
+
+{% block content %}
+  {% include 'Base/navbar.html.twig' %}
+
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <div class="header-innerHeight">
+        <div class="container">
+          <div class="border-container"></div>
+        </div>
+      </div>
+
+      <!-- templates/Base/banner.html.twig -->
+      {% include 'Base/banner.html.twig' with {
+        title: item.title
+      } %}
+
+      <section class="section-bottom-border relative z-1 bg-secondary">
+        <div class="container">
+          <div
+            class="border-container section-spacing-lg section-spacing-after-banner"
+            data-sttr-wrapper
+          >
+            {# Il titolo della notizia è dentro la banda del fregio qui sopra
+               (7 set 2026). Qui restano il ritorno all'archivio e la data: la
+               data appartiene alla notizia, non all'intestazione della pagina,
+               e sulla banda scura competerebbe col titolo. #}
+            <div
+              class="max-w-[1080px] w-full mx-auto flex items-baseline justify-between gap-5"
+            >
+              <a
+                href="{{ path('app_index') }}"
+                class="text-primary text-sm hover:underline"
+              >
+                ← Torna alla Home
+              </a>
+              <time
+                datetime="{{ item.date }}"
+                class="text-sm text-offWhite/60 whitespace-nowrap"
+              >
+                {{ item.dateLabel }}
+              </time>
+            </div>
+
+            <div class="max-w-[1080px] mx-auto mt-8">
+              <article class="article-content">
+                {{ item.html|raw }}
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {% include 'Base/footer.html.twig' %}
+    </div>
+  </div>
+
+  {% include 'Base/Home/index/popup.html.twig' %}
+  {% include 'Base/Home/index/scrollTop.html.twig' %}
+  {% include 'Base/Home/index/siteMap.html.twig' %}
+  {% include 'Base/Home/index/symbol.html.twig' %}
+{% endblock %}

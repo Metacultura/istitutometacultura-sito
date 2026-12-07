@@ -12,6 +12,10 @@
   @media (width >= 769px) {
     padding-inline: calc(var(--spacing) * 6);
   }
+  /* Resta su `lg`, e non segue --breakpoint-navbar: è il gutter di TUTTE le
+     sezioni, non solo della barra. È però il gutter che la navbar si trova
+     addosso — fra 1100 e 1279px vale 48px per lato — quindi entra nel conto
+     della riga desktop: vedi la misura in theme.css. */
   @media (width >= theme(--breakpoint-lg)) {
     padding-inline: calc(var(--spacing) * 12);
   }
@@ -177,7 +181,7 @@ body.menu-overlay .header-shadow-inner {
    * The height still needs its transition gated to the animation window
      (--menu-surface-duration is 0s at rest) so the ResizeObserver's corrections
      stay instant instead of animating. */
-@media (width < theme(--breakpoint-lg)) {
+@media (width < theme(--breakpoint-navbar)) {
   .header-area {
     /* Height is set at ALL times, not only while the menu is open: a transition
        cannot interpolate from `auto` to a length, so a box that only gets its
@@ -241,42 +245,51 @@ body.menu-overlay .header-shadow-inner {
 /* The menu must never shrink or wrap once it is the desktop row (below `lg` it
    is absolutely positioned and takes no part in this row). The two sides give
    way instead. */
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-navbar)) {
   .header-wrapper > .main-menu {
     flex: 0 0 auto;
+    /* Right-aligned desktop row (user decision 2026-09-05): the whole menu —
+       "Accedi ai Servizi" now included as its last <li> — sits flush against
+       the container's right edge, and ALL the free space lands between the
+       logo and the menu. `margin-left: auto` and not `justify-content` because
+       the wrapper's stock `justify-between` also has to keep working below
+       `lg`, where .main-menu is absolutely positioned and out of this row. */
+    margin-left: auto;
   }
-}
-/* Wide desktop only: keep the menu on the bar's centre line no matter how wide
-   the logo or the right-hand actions are. `justify-between` alone can't do that
-   — it only distributes leftover space, so the middle lands off-centre as soon
-   as the two sides differ. Giving both sides an equal share (flex-basis 0,
-   grow 1) makes them mirror each other, so the middle is always centred.
-   No `min-width: 0`: the sides must not shrink below their content (preflight
-   gives images `max-width: 100%`, so the logo would scale down). If a side ever
-   outgrows half the free space, centring degrades instead of breaking.
+  /* …which requires the right-hand box to be gone, not merely empty: both its
+     children (the button copy and the hamburger) are already hidden at this
+     width, but the box would still be a flex item and .header-wrapper's
+     `gap-5` would push the menu 20px off the right edge. */
+  .header-wrapper > .header-actions {
+    display: none;
+  }
+  /* The "Accedi ai Servizi" button rides inside `> ul > li` now, so the generic
+     desktop item rule below lands on it too and has to be undone item by item.
+     `.main-menu > ul > li > a` is (0,1,3); adding the class here makes this
+     (0,2,3), so it wins without an `!important`.
 
-   `xl`, NOT `lg` (moved 2026-08-16): centring is not free — it makes each side
-   pay half the free space, so the WIDER side loses. The logo SVG is 280px and
-   the "Accedi ai Servizi" button ~162px, so the logo side eats that 118px
-   difference. Measured logo->menu gap when centred (menu block = 492px: four
-   items, all four with chevrons, 24px gaps): 50px at 1280, 26px at 1200, −24px
-   at 1100. Below `xl` the row therefore falls back to the vendor's stock
-   `justify-between` on .header-wrapper, which splits the free space evenly and
-   gives ~35px each side at 1100 (= `lg`, the narrowest this row ever renders).
-   If the logo, the button or the menu copy changes width materially, re-check
-   where this boundary belongs — it is a fit threshold, not a design
-   breakpoint. */
-@media (width >= theme(--breakpoint-xl)) {
-  .header-wrapper {
-    > .logo,
-    > .header-actions {
-      flex: 1 1 0;
-    }
-    > .header-actions {
-      justify-content: flex-end;
-    }
+     The `transition` line is the one that matters and the one that is easy to
+     miss: that generic rule declares an explicit transition-PROPERTY list —
+     colour, background-color, border-color, fill, stroke, the gradient stops —
+     and `background-position` is not on it. .button-primary animates precisely
+     `background-position` (its gradient is `background-size: auto 200%` and
+     hover slides it to `bottom right`), so inheriting that list did not slow
+     the hover down, it removed it: the gradient jumped in one frame. Restoring
+     the button's own `transition: all 0.4s ease-in-out` brings the slide back.
+     Any future property added to the button has the same trap waiting. */
+  .main-menu > ul > li > a.button-primary {
+    color: #fff;
+    gap: 0;
+    transition: all 0.4s ease-in-out;
   }
 }
+/* The `xl` centring block that used to live here was REMOVED on 2026-09-05,
+   when the menu became right-aligned (see the `lg` block above). It gave
+   .logo and .header-actions an equal share of the free space so the menu block
+   landed on the bar's centre line; with the menu flush right there is no middle
+   to hold, and .header-actions no longer exists at that width at all. Don't
+   reinstate it as a "wide screen" refinement — it would fight `margin-left:
+   auto`. Its measurements are kept in docs/navbar.md for the record. */
 /* Mobile: expanding the hamburger must give the BAR itself the same blurred
    surface as the panel below it, whether or not the page is sticky. */
 body.menu-overlay .header-area::before {
@@ -292,7 +305,7 @@ body.menu-animating {
 }
 /* …and its drop shadow has to go, or it draws a seam right where the panel
    unfolds. Faded via alpha rather than `none` so it interpolates. */
-@media (width < theme(--breakpoint-lg)) {
+@media (width < theme(--breakpoint-navbar)) {
   body.menu-overlay .header-area::before {
     box-shadow:
       0 4px 6px -1px rgb(0 0 0 / 0),
@@ -300,7 +313,7 @@ body.menu-animating {
   }
 }
 .menuToggle {
-  margin-top: 2px;
+  margin-top: 0px;
   margin-right: calc(10px * -1);
   margin-left: calc(var(--spacing) * -1);
   display: flex;
@@ -309,7 +322,7 @@ body.menu-animating {
   @media (width >= 640px) {
     margin-left: calc(var(--spacing) * -3);
   }
-  @media (width >= theme(--breakpoint-lg)) {
+  @media (width >= theme(--breakpoint-navbar)) {
     display: none;
   }
   .line {
@@ -343,7 +356,7 @@ body.menu-animating {
     }
   }
 }
-@media (width >= theme(--breakpoint-lg)) {
+@media (width >= theme(--breakpoint-navbar)) {
   .main-menu {
     > ul {
       display: flex;
@@ -361,9 +374,9 @@ body.menu-animating {
         /* Desktop only (>= `lg`): slightly more headroom above the menu items
            than below. Tablet/mobile keep the vendor's 25px — and below `lg` the
            mobile block's own `ul li` padding wins anyway. */
-        @media (width >= theme(--breakpoint-lg)) {
-          padding-top: 26px;
-          padding-bottom: 24px;
+        @media (width >= theme(--breakpoint-navbar)) {
+          padding-top: 18px;
+          padding-bottom: 16px;
         }
         > button,
         > a {
@@ -633,12 +646,12 @@ body.menu-animating {
     }
   }
 }
-@media screen and (min-width: theme(--breakpoint-lg)) {
+@media screen and (min-width: theme(--breakpoint-navbar)) {
   .menuToggle {
     display: none;
   }
 }
-@media (width < theme(--breakpoint-lg)) {
+@media (width < theme(--breakpoint-navbar)) {
   body {
     position: relative;
     &::before {
@@ -907,13 +920,13 @@ body.menu-animating {
     @media (width >= 640px) {
       padding-block: calc(var(--spacing) * 3);
     }
-    @media (width >= theme(--breakpoint-lg)) {
+    @media (width >= theme(--breakpoint-navbar)) {
       border-radius: 20px;
     }
-    @media (width >= theme(--breakpoint-lg)) {
+    @media (width >= theme(--breakpoint-navbar)) {
       padding-inline: calc(var(--spacing) * 3.5);
     }
-    @media (width >= theme(--breakpoint-lg)) {
+    @media (width >= theme(--breakpoint-navbar)) {
       padding-block: calc(var(--spacing) * 0);
     }
     background: linear-gradient(
@@ -925,7 +938,7 @@ body.menu-animating {
       border-radius: 12px;
       > ul {
         > li {
-          @media (width >= theme(--breakpoint-lg)) {
+          @media (width >= theme(--breakpoint-navbar)) {
             padding-block: calc(var(--spacing) * 5.5);
           }
         }
@@ -964,4 +977,450 @@ body.menu-animating {
 #success_page {
   background-color: #d1fae5;
   color: #059669;
+}
+
+/* ── Site-map modal (templates/Base/Home/index/siteMap.html.twig) ─────────────
+   A floating twin of the scroll-to-top button (`.progress` in sections.css):
+   same 32/36px round disc, same 2px `--color-lineColor` ring around a
+   `--color-navbarBackground` face, at the same `30px` / `2rem` offsets — simply
+   mirrored to the opposite bottom corner.
+   z-index 998 keeps it UNDER the navbar in all of that navbar's states — see
+   the ladder on `.sitemap-modal` below. That is deliberate: when the mobile menu
+   opens, `.header-area` grows by `--menu-height` down to near the viewport
+   bottom and must cover this button.
+   Unlike `.progress` it is always visible; it is navigation, not a scroll
+   affordance. */
+.sitemap-toggle {
+  position: fixed;
+  bottom: 30px;
+  left: 2rem;
+  z-index: 998;
+  width: 32px;
+  height: 32px;
+  padding: 2px;
+  border-radius: 9999px;
+  background: var(--color-lineColor);
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+  cursor: pointer;
+  /* Hover only. The entrance properties are transitioned separately below, and
+     deliberately NOT here — see the note on the `:not()` rule. */
+  transition: background-color 0.3s ease-in-out;
+}
+.sitemap-toggle-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--color-navbarBackground);
+  color: #fff;
+}
+.sitemap-toggle:hover {
+  background: var(--color-tertiary);
+}
+.sitemap-toggle:focus-visible {
+  outline: 2px solid var(--color-tertiary);
+  outline-offset: 3px;
+}
+@media (width >= theme(--breakpoint-md)) {
+  .sitemap-toggle {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Entrance. Same shape as `.progress`/`.setvissible` (sections.css): hidden,
+   offset 20px, revealed by a class — but sliding UP from below, not in from the
+   side. Scoped to html.js, so without JavaScript the button is simply there
+   (the `.sitemap-toggle` rule above already draws it).
+   WHEN it arrives is decided in one place, public/assets/js/sitemap.js, which
+   reads the lg breakpoint and picks one of three entrances:
+   * below lg — the first scroll (>100px) toggles `.is-ready`, exactly like
+     `.progress`; a phone viewport is too small to park a button over the hero.
+   * home, >= lg — the hero entrance timeline tweens it in with the navbar drop
+     (main.js §3.1) instead, so it never sits on the black fresco while the hero
+     animates. GSAP writes opacity/visibility/transform inline, which beat
+     `.is-ready`, so that one case never uses the class.
+   * anything else — `.is-ready` straight away, fading in with the body's own
+     anti-flash reveal. */
+html.js .sitemap-toggle {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+}
+/* The transition belongs ONLY to the class-driven entrances. In the hero case
+   GSAP writes opacity/visibility/transform inline on every frame, and a CSS
+   transition on those same properties re-eases each of those writes: the button
+   hangs almost still through the fade and then lurches into the slide. The
+   attribute main.js selects on is therefore also the opt-out. */
+html.js .sitemap-toggle:not([data-sitemap-hero-entrance]) {
+  transition:
+    opacity 0.3s ease-in-out,
+    visibility 0.3s ease-in-out,
+    transform 0.3s ease-in-out,
+    background-color 0.3s ease-in-out;
+}
+html.js .sitemap-toggle.is-ready {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* The dialog must sit above EVERYTHING. The navbar's `z-[999]` utility is not
+   the number to beat — this project's real z-index ladder is:
+
+     998      .sitemap-toggle (this file, above)
+     999      .header-area, #progress          (z-[999] in the templates)
+     9999     .sub-menu / .mega-menu           (this file)
+     99999    .header-area.sticky-header       (this file) — the navbar's z-index
+              JUMPS to this the moment you scroll, which is what buried an
+              earlier 1000 here
+     99999    .main-menu, the mobile menu panel (this file)
+     999999   #videoModal, .preloader-area     (z-[999999] in the templates)
+     999999   .imc-zoom-modal                  (this file) — the image lightbox
+
+   so this goes one clear step above the highest of them. Anything new that has
+   to cover the site belongs here too — check this list before picking a number. */
+/* Open/close is a pure CSS transition, driven by `.is-open` alone — sitemap.js
+   toggles the class and nothing else. Three details make that work:
+   * `transition-behavior: allow-discrete` lets `display` take part, so the box
+     stays `flex` for the whole 300ms of the CLOSE and you see it leave instead
+     of it vanishing on the first frame.
+   * `@starting-style` supplies the pre-open values. Without it the OPEN is
+     instant: an element arriving from `display:none` has no previous computed
+     style to transition from.
+   * the two durations must match, or `display:none` lands mid-panel-animation.
+   Browsers without `allow-discrete`/`@starting-style` simply get the old
+   instant show/hide — nothing breaks.
+   The panel moves with `transform`, never width/height: `offsetWidth` must stay
+   constant, or embed.js's ResizeObserver would refit the map on every frame. */
+.sitemap-modal {
+  --sitemap-modal-duration: 0.3s;
+  /* Decelerating, like the GSAP `power3.out` the page chrome enters on. */
+  --sitemap-modal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  display: none;
+  padding: 16px;
+  background: rgb(36 31 27 / 0.72);
+  opacity: 0;
+  /* Off while closing, so the fading backdrop cannot swallow a click. */
+  pointer-events: none;
+  transition:
+    opacity var(--sitemap-modal-duration) ease,
+    display var(--sitemap-modal-duration) ease;
+  transition-behavior: allow-discrete;
+}
+.sitemap-modal.is-open {
+  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+}
+@starting-style {
+  .sitemap-modal.is-open {
+    opacity: 0;
+  }
+}
+.sitemap-modal-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* svh, not vh: mobile browser chrome must not push the panel off-screen
+     (same reasoning as the hero — see docs/hero.md). */
+  height: calc(100svh - 32px);
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid var(--color-lineColor);
+  border-radius: 12px;
+  background: var(--color-secondary);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.35);
+  /* Closed state. It rises as it arrives, echoing the button that opened it. */
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition:
+    opacity var(--sitemap-modal-duration) var(--sitemap-modal-ease),
+    transform var(--sitemap-modal-duration) var(--sitemap-modal-ease);
+}
+.sitemap-modal.is-open .sitemap-modal-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+@starting-style {
+  .sitemap-modal.is-open .sitemap-modal-panel {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sitemap-modal {
+    --sitemap-modal-duration: 0.01s;
+  }
+  .sitemap-modal-panel,
+  .sitemap-modal.is-open .sitemap-modal-panel {
+    transform: none;
+  }
+}
+
+/* ── Video lightbox (#videoModal, templates/Base/Home/index/popup.html.twig) ──
+   Same open/close idiom as .sitemap-modal above, and for the same reasons:
+   `transition-behavior: allow-discrete` so `display` takes part (the box stays
+   `flex` for the whole close), `@starting-style` so the OPEN has values to
+   transition from, and matching durations. main.js toggles `.is-open` and
+   nothing else — the template deliberately no longer carries Tailwind's
+   `hidden`, because a JS-owned `display:none` would cut the fade off on its
+   first frame. Browsers without the two features get the old instant
+   show/hide. */
+#videoModal {
+  --video-modal-duration: 0.28s;
+  /* Same decelerating curve as the site-map modal. */
+  --video-modal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  display: none;
+  opacity: 0;
+  /* Off while closing, so the fading backdrop cannot swallow a click. */
+  pointer-events: none;
+  transition:
+    opacity var(--video-modal-duration) ease,
+    display var(--video-modal-duration) ease;
+  transition-behavior: allow-discrete;
+}
+#videoModal.is-open {
+  display: flex;
+  opacity: 1;
+  pointer-events: auto;
+}
+@starting-style {
+  #videoModal.is-open {
+    opacity: 0;
+  }
+}
+/* The player itself zooms up out of the backdrop, echoing the play button. */
+#videoModal video {
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity var(--video-modal-duration) var(--video-modal-ease),
+    transform var(--video-modal-duration) var(--video-modal-ease);
+}
+#videoModal.is-open video {
+  opacity: 1;
+  transform: scale(1);
+}
+@starting-style {
+  #videoModal.is-open video {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #videoModal {
+    --video-modal-duration: 0.01s;
+  }
+  #videoModal video,
+  #videoModal.is-open video {
+    transform: none;
+  }
+}
+
+/* ── Zoomable image lightbox (.imc-zoom-*, built by main.js § zoomable image
+   lightbox script from `<a data-zoom-popup>`) ─────────────────────────────────
+   Not fslightbox — plugin.js does bundle it, but the free build cannot zoom,
+   and the diagrams in templates/pages/ are several times wider than the 1080px
+   column, so the point of opening one is reaching its native pixels.
+   Same open/close idiom as #videoModal above (`allow-discrete` +
+   `@starting-style` + matching durations); 999999 is that same top tier of the
+   z-index ladder documented at .sitemap-modal. */
+.imc-zoom-modal {
+  --imc-zoom-duration: 0.28s;
+  --imc-zoom-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  opacity: 0;
+  /* Darker than the video backdrop on purpose: a diagram is read here. */
+  background: rgb(20 17 15 / 0.94);
+  /* Off while closing, so the fading backdrop cannot swallow a click. */
+  pointer-events: none;
+  transition:
+    opacity var(--imc-zoom-duration) ease,
+    display var(--imc-zoom-duration) ease;
+  transition-behavior: allow-discrete;
+}
+.imc-zoom-modal.is-open {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+}
+@starting-style {
+  .imc-zoom-modal.is-open {
+    opacity: 0;
+  }
+}
+/* The stage is the pan surface AND the hit area: it owns every pointer event,
+   so a drag that runs off the picture keeps panning instead of dropping. */
+.imc-zoom-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  /* The browser must not claim the gesture — main.js does the pinch and pan. */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* Laid out at its natural size and moved only by transform (main.js keeps the
+   scale/pan maths); left/top + the -50% in that transform centre it. */
+.imc-zoom-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  transform-origin: 50% 50%;
+  opacity: 0;
+  cursor: default;
+}
+.imc-zoom-img.is-ready {
+  opacity: 1;
+  transition: opacity var(--imc-zoom-duration) ease;
+}
+/* The magnifier is the affordance: zoom-in while the whole picture is on
+   screen, zoom-out once it is enlarged (click toggles either way), and grabbing
+   only for the moment a drag is actually moving it. */
+.imc-zoom-img.is-zoomable {
+  cursor: zoom-in;
+}
+.imc-zoom-img.is-zoomable.is-zoomed {
+  cursor: zoom-out;
+}
+.imc-zoom-img.is-grabbing,
+.imc-zoom-img.is-zoomable.is-zoomed.is-grabbing {
+  cursor: grabbing;
+}
+.imc-zoom-bar {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  gap: 6px;
+}
+/* Small, but a solid light chip rather than a tinted one: these sit over the
+   backdrop AND over whatever the picture pans underneath them, so a translucent
+   white-on-white button disappears exactly when it is needed. The shadow is
+   what keeps them off a pale diagram. */
+.imc-zoom-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: 0 1px 8px rgb(0 0 0 / 0.45);
+  color: rgb(20 17 15);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+.imc-zoom-btn:hover,
+.imc-zoom-btn:focus-visible {
+  background: #fff;
+}
+.imc-zoom-btn:disabled {
+  /* Still readable — dimmed, not hidden. */
+  opacity: 0.45;
+  cursor: default;
+}
+.imc-zoom-btn-close {
+  margin-left: 4px;
+}
+@media (max-width: 600px) {
+  .imc-zoom-bar {
+    top: 10px;
+    right: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .imc-zoom-modal {
+    --imc-zoom-duration: 0.01s;
+  }
+}
+/* In the column: the same magnifier, so the picture reads as openable before
+   anything is clicked. */
+a[data-zoom-popup],
+a[data-zoom-popup] img {
+  cursor: zoom-in;
+}
+.sitemap-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: none;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-lineColor);
+}
+.sitemap-modal-title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  color: var(--color-offWhite);
+}
+.sitemap-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--color-offWhite);
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+}
+.sitemap-close:hover {
+  background: var(--color-charcoalBlue);
+  color: var(--color-tertiary);
+}
+.sitemap-close:focus-visible {
+  outline: 2px solid var(--color-tertiary);
+  outline-offset: 2px;
+}
+
+/* The map fills this box, so the box is what owns the height. min-height:0 lets
+   the flex child actually shrink instead of overflowing the panel; it overrides
+   the 320px min-height /sitemap/style.css puts on .markmap-embed. */
+.sitemap-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* markmap reads these off the SVG it owns, and it sets its own defaults on
+   `.markmap` (0,1,0) — hence the two-class selectors here, which outrank them
+   whatever the source order. `--markmap-active-color` drives both the current
+   node and the highlighted links to it (see /sitemap/style.css). */
+.sitemap-modal .markmap-embed,
+.sitemap-modal .markmap-embed-svg {
+  --markmap-text-color: var(--color-offWhite);
+  --markmap-a-color: var(--color-primary);
+  --markmap-a-hover-color: var(--color-tertiary);
+  --markmap-circle-open-bg: var(--color-secondary);
+  --markmap-active-color: var(--color-tertiary);
+  --markmap-crosslink-color: var(--color-lineColor);
+  --markmap-font: 400 15px/1.35 var(--font-dmSans);
+}
+
+/* Belt-and-braces with ScrollSmoother.paused() in sitemap.js: the smoother
+   stops moving #smooth-content, this stops a native scroll underneath it. */
+body.sitemap-open {
+  overflow: hidden;
 }

@@ -78,7 +78,7 @@ final class BlogController extends AbstractController
     ];
 
     #[Route('/blog-details/{slug?}', name: 'app_blog_details')]
-    public function details(string $slug = null): Response
+    public function details(?string $slug = null): Response
     {
         $article = null;
 
